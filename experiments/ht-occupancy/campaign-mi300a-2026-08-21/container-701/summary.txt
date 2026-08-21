@@ -1,0 +1,16 @@
+== vazao de compressao (mediana [Q1-Q3]) ==
+  1cea1b3                 13.32 GB/s  [13.29 - 13.36]  n=30
+  062800d                175.22 GB/s  [174.43 - 175.76]  n=30  13.156x vs anterior
+  35a6442                175.53 GB/s  [175.01 - 176.02]  n=30  1.002x vs anterior
+  ganho total 35a6442 / 1cea1b3: 13.18x
+
+== portao: bytes exatos por arquivo da escada ==
+  !! synth_binary_1mb             1cea1b3=18668170 062800d=18677218 35a6442=18677218
+     synth_random_1mb             1cea1b3=61056832 062800d=61056832 35a6442=61056832
+     synth_zeros_1mb              1cea1b3=247776 062800d=247776 35a6442=247776
+  !! tti_64x64x64_mid             1cea1b3=61047262 062800d=61056774 35a6442=61056774
+     tti_rsf_64x64x64_t000        1cea1b3=247776 062800d=247776 35a6442=247776
+  !! tti_rsf_64x64x64_t050        1cea1b3=61056658 062800d=61056832 35a6442=61056832
+
+('!!' = bytes mudaram entre commits: compare com a linha de base da
+ tentativa antes de aceitar; mudanca de razao e o sinal de falha silenciosa)

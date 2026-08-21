@@ -860,3 +860,20 @@ por contadores da mecanica de residencia, na quarta arquitetura. Metade dos
 acessos do kernel herdado iam ao L2; no ponto final, 3 %. A curada e
 byte-a-byte identica ao v10 tambem nos contadores, como previsto (mesmo
 caminho de kernel no wave64).
+
+**E18 fecho: userspace nao e variavel.** Job batch 568107 (primeiro sbatch
+autonomo no SDumont, submetido automaticamente quando a imagem aterrissou)
+re-mediu v1/v10/curada na MESMA imagem 7.0.1 das colunas G5K:
+
+| build | nativo 7.0.2 | container 7.0.1 |
+|---|---|---|
+| v1 | 13.37 | 13.32 |
+| v10 | 174.81 | 175.22 |
+| curada | 175.14 | 175.53 |
+
+Deltas <= 0.4 %, dentro do ruido, bytes por familia identicos. Consequencias:
+(1) as colunas nativas do SDumont sao diretamente comparaveis as colunas em
+container do G5K; (2) a mesma imagem roda nos dois sitios, o ambiente de
+medicao e portavel; (3) o fluxo batch Slurm esta validado ponta a ponta
+(fila -> build no container -> medicao -> resultado na home) sem presenca.
+Dados em `campaign-mi300a-2026-08-21/container-701/`.
