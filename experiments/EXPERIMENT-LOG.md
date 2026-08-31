@@ -900,9 +900,9 @@ Hurricane/Miranda ficam para uma rodada com login Globus.
 | NYX | lz4 | x4.65 | x1.20 | **x34.4** | x1.76 |
 | NYX | cascaded | x2.33 | x0.97 | x3.47 | x1.38 |
 | NYX | snappy | x1.00 | x1.39 | x1.00 | x1.16 |
-| TTI | lz4 | x5.01 | x1.46 | (1b em andamento) | |
-| TTI | cascaded | x2.21 | x1.46 | | |
-| TTI | snappy | x1.00 | x1.30 | | |
+| TTI | lz4 | x5.01 | x1.46 | **x27.3** | x1.64 |
+| TTI | cascaded | x2.21 | x1.46 | x3.13 | x1.49 |
+| TTI | snappy | x1.00 | x1.30 | x1.00 | x1.15 |
 
 Os fatores replicam os das campanhas sinteticas/TTI nos mesmos regimes: a
 transferencia para dado real e direta.
@@ -916,7 +916,7 @@ argumento medido, agora em dado publico comparavel com a literatura, para o
 caminho lossy do RTM/FWI no mamute.
 
 Comparativo completo: `experiments/sdrbench/results/COMPARATIVO.md`.
-Pendencias: rodada 1b (TTI na MI210, rodando), coluna MI300A (aguarda VPN/
+Pendencias: coluna MI300A (aguarda VPN/
 alocacao), Hurricane+Miranda via login Globus, e o parser de wave32 do
 runner corrigido (a opcao CMake e a interface certa; o define via FLAGS
 tropeça no assert de largura unica do aggregate).

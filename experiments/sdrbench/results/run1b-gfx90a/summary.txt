@@ -1,0 +1,21 @@
+campo                      codec     ref         ratio  comp GB/s  decomp GB/s
+nyx_baryon_density         cascaded  5c60be3         ?     116.04       325.08
+nyx_baryon_density         cascaded  a2902c6         ?      33.42       238.47
+nyx_baryon_density         lz4       5c60be3         ?      79.87       218.49
+nyx_baryon_density         lz4       a2902c6         ?       2.32       124.32
+nyx_baryon_density         snappy    5c60be3         ?      26.35       138.60
+nyx_baryon_density         snappy    a2902c6         ?      26.45       119.21
+tti_wavefield              cascaded  5c60be3         ?     110.12       334.81
+tti_wavefield              cascaded  a2902c6         ?      35.18       225.31
+tti_wavefield              lz4       5c60be3         ?      64.96       167.30
+tti_wavefield              lz4       a2902c6         ?       2.38       101.73
+tti_wavefield              snappy    5c60be3         ?      25.30       114.32
+tti_wavefield              snappy    a2902c6         ?      25.37        99.59
+
+== zfp (linha unica por config; ratio e vazoes do CSV) ==
+  5c60be3_zfp-acc1e-2_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-4_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-rate16_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-2_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-4_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-rate16_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
