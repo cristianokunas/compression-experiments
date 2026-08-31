@@ -877,3 +877,46 @@ container do G5K; (2) a mesma imagem roda nos dois sitios, o ambiente de
 medicao e portavel; (3) o fluxo batch Slurm esta validado ponta a ponta
 (fila -> build no container -> medicao -> resultado na home) sem presenca.
 Dados em `campaign-mi300a-2026-08-21/container-701/`.
+
+---
+
+## E19 — SDRBench: os ganhos se sustentam em campos cientificos reais (2026-08-31)
+
+Primeira campanha sobre dados reais da comunidade de compressao cientifica,
+harness em `experiments/sdrbench/`. Dois refs por no, tudo em container
+7.0.1: `baseline/post-hipify-2026-08` (a2902c6) vs `bench/sdrbench-2026-08`
+(5c60be3, tip do opt/aggregate; verificado por ancestralidade que contem os
+10 commits da nossa linhagem LZ4, com as mudancas pos-curadoria tocando so
+descompressao). Campos: NYX baryon_density 512^3 f32 (Zenodo, bytes
+identicos ao SDRBench) e o wavefield TTI 686 MB; manifesto com sha256 e
+faixa por campo. Nota de fonte: o espelho Globus do SDRBench passou a exigir
+login e a UCAR aposentou os links diretos do ISABEL (migracao GDEX), entao
+Hurricane/Miranda ficam para uma rodada com login Globus.
+
+**Ganhos otimizado/baseline em campo real (mediana de 30 reps):**
+
+| campo | codec | gfx1100 comp | gfx1100 decomp | gfx90a comp | gfx90a decomp |
+|---|---|---|---|---|---|
+| NYX | lz4 | x4.65 | x1.20 | **x34.4** | x1.76 |
+| NYX | cascaded | x2.33 | x0.97 | x3.47 | x1.38 |
+| NYX | snappy | x1.00 | x1.39 | x1.00 | x1.16 |
+| TTI | lz4 | x5.01 | x1.46 | (1b em andamento) | |
+| TTI | cascaded | x2.21 | x1.46 | | |
+| TTI | snappy | x1.00 | x1.30 | | |
+
+Os fatores replicam os das campanhas sinteticas/TTI nos mesmos regimes: a
+transferencia para dado real e direta.
+
+**O resultado que fecha a narrativa da tese:** nos campos reais densos a
+razao lossless e ~1.00-1.04 (byte-level nao paga, como o ICCSA ja mostrava
+no regime denso), enquanto o **ZFP com erro limitado entrega 5.58x a erro
+relativo 1e-2 (PSNR 72.5 dB, ~30 GB/s) e 2.73x a 1e-4 (PSNR 108.6 dB)** no
+NYX, identico bit a bit entre os dois refs e entre as duas GPUs. E o
+argumento medido, agora em dado publico comparavel com a literatura, para o
+caminho lossy do RTM/FWI no mamute.
+
+Comparativo completo: `experiments/sdrbench/results/COMPARATIVO.md`.
+Pendencias: rodada 1b (TTI na MI210, rodando), coluna MI300A (aguarda VPN/
+alocacao), Hurricane+Miranda via login Globus, e o parser de wave32 do
+runner corrigido (a opcao CMake e a interface certa; o define via FLAGS
+tropeça no assert de largura unica do aggregate).

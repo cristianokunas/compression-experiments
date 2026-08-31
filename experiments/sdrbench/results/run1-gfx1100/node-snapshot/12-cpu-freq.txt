@@ -1,0 +1,11 @@
+smt: on
+boost: 1 no_turbo: 
+policy0: governor=performance cur=1948361 min=1800000 max=3800000
+policy1: governor=performance cur=4532756 min=1800000 max=3800000
+policy10: governor=performance cur=4541364 min=1800000 max=3800000
+policy11: governor=performance cur=4314286 min=1800000 max=3800000
+policy12: governor=performance cur=3627618 min=1800000 max=3800000
+policy13: governor=performance cur=3629181 min=1800000 max=3800000
+policy14: governor=performance cur=4537835 min=1800000 max=3800000
+policy15: governor=performance cur=3626068 min=1800000 max=3800000
+(politicas: 48)

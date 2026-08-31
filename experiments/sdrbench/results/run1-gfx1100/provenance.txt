@@ -1,0 +1,9 @@
+date=2026-08-31T13:03:24-03:00
+host=lunaris
+gfx=gfx1100
+sif=/ssd/cakunas/images/arcto_toolchain_rocm701.sif
+rocm=7.0.1
+refs=baseline/post-hipify-2026-08 bench/sdrbench-2026-08
+reps=30
+manifest_sha=12e68fed50edd0bd9d98fe88e54c957eea14b1146a94190dfbafcd0bec9f39ef
+HIP_VISIBLE_DEVICES=0

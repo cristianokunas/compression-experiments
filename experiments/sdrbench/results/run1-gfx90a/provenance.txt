@@ -1,0 +1,9 @@
+date=2026-08-31T17:54:38+02:00
+host=larochette-7.luxembourg.grid5000.fr
+gfx=gfx90a
+sif=/home/ckunas/arcto_toolchain.sif
+rocm=7.0.1
+refs=baseline/post-hipify-2026-08 bench/sdrbench-2026-08
+reps=30
+manifest_sha=6eb43985e1f765479d4f9ba79daff4ab392b70623ed9a100872b0e9c6a50f3d5
+HIP_VISIBLE_DEVICES=0

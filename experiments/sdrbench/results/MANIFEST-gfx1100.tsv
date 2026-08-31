@@ -1,0 +1,3 @@
+name	path	dims	dtype	sha256	min	max
+nyx_baryon_density	/ssd/cakunas/sdrbench/data/nyx_baryon_density.f32	512,512,512	f32	a0c13ad659aefae9b836773dfcf35301cc6a57d34f8d86106194b49a1dca6cf2	-1.2290326356887817	4.505353927612305
+tti_wavefield	/ssd/cakunas/sdrbench/data/tti_wavefield.f32	0,0,0	f32	f246fcff6253a9613b96a0272352ea94b78a4d402028ed64f73efb257b7f28f2	-0.009363967925310135	0.008111059665679932

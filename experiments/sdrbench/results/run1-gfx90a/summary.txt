@@ -1,0 +1,15 @@
+campo                      codec     ref         ratio  comp GB/s  decomp GB/s
+nyx_baryon_density         cascaded  5c60be3      1.00     116.01       327.99
+nyx_baryon_density         cascaded  a2902c6      1.00      33.41       238.37
+nyx_baryon_density         lz4       5c60be3      1.00      79.90       218.48
+nyx_baryon_density         lz4       a2902c6      1.00       2.32       124.26
+nyx_baryon_density         snappy    5c60be3      0.99      26.36       138.69
+nyx_baryon_density         snappy    a2902c6      0.99      26.44       119.29
+
+== zfp (linha unica por config) ==
+  5c60be3_zfp-acc1e-2_nyx_baryon_density               ratio    5.58  comp   31.58 GB/s  decomp   55.08 GB/s  maxerr 9.8076e-03  PSNR 72.50 dB
+  5c60be3_zfp-acc1e-4_nyx_baryon_density               ratio    2.73  comp   23.47 GB/s  decomp   34.58 GB/s  maxerr 1.4763e-04  PSNR 108.59 dB
+  5c60be3_zfp-rate16_nyx_baryon_density                ratio    2.00  comp   29.38 GB/s  decomp   27.47 GB/s  maxerr 5.5254e-05  PSNR 136.19 dB
+  a2902c6_zfp-acc1e-2_nyx_baryon_density               ratio    5.58  comp   31.42 GB/s  decomp   55.78 GB/s  maxerr 9.8076e-03  PSNR 72.50 dB
+  a2902c6_zfp-acc1e-4_nyx_baryon_density               ratio    2.73  comp   23.48 GB/s  decomp   33.87 GB/s  maxerr 1.4763e-04  PSNR 108.59 dB
+  a2902c6_zfp-rate16_nyx_baryon_density                ratio    2.00  comp   30.09 GB/s  decomp   27.76 GB/s  maxerr 5.5254e-05  PSNR 136.19 dB
