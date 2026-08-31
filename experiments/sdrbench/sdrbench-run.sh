@@ -14,7 +14,7 @@
 set -u
 set -o pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SIF="" SRC="" DATA="" OUTDIR="" REPS=30
+SIF="" SRC="" DATA="" OUTDIR="" REPS=30 ONLY="."
 REFS="baseline/post-hipify-2026-08 bench/sdrbench-2026-08"
 while [ $# -gt 0 ]; do case "$1" in
   --sif) SIF="$2"; shift 2 ;;
@@ -23,6 +23,7 @@ while [ $# -gt 0 ]; do case "$1" in
   --out) OUTDIR="$2"; shift 2 ;;
   --refs) REFS="$2"; shift 2 ;;
   --reps) REPS="$2"; shift 2 ;;
+  --only) ONLY="$2"; shift 2 ;;
   *) echo "arg desconhecido: $1" >&2; exit 2 ;;
 esac; done
 [ -n "$SIF" ] && [ -n "$SRC" ] && [ -n "$DATA" ] && [ -n "$OUTDIR" ] || { echo "obrigatorios: --sif --source --data --out" >&2; exit 2; }
@@ -64,6 +65,7 @@ for REF in $REFS; do
   { echo "commit=$(git rev-parse HEAD)"; echo "describe=$(git describe --tags --always)"; } > "$B/ATTEMPT"
 
   tail -n +2 "$MF" | while IFS=$'\t' read -r NAME PATH_ DIMS DTYPE SHA MN MX; do
+    echo "$NAME" | grep -qE "$ONLY" || continue
     for CODEC in lz4 snappy cascaded; do
       inSIF "cd $WORK/arcto && LD_LIBRARY_PATH=$B/lib:/opt/rocm/lib \
         ARCTO_PER_REP_CSV=$OUTDIR/perrep.csv ARCTO_PER_REP_TAG=${TAG}_${CODEC}_${NAME} \
