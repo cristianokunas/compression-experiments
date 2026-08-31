@@ -14,13 +14,16 @@ Refs: baseline `a2902c6` (baseline/post-hipify-2026-08) vs otimizado `5c60be3` (
 | tti_wavefield | snappy | 1.03 | 26.31 | 26.35 | **x1.00** | 75.89 | 98.95 | x1.30 |
 | tti_wavefield | cascaded | 1.03 | 60.63 | 133.98 | **x2.21** | 173.96 | 253.59 | x1.46 |
 
-ZFP (mesmo kernel nos dois refs; ganho e do caminho de host):
+ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
-| campo | config | ratio | PSNR (dB) | comp otim GB/s | decomp otim GB/s |
-|---|---|---:|---:|---:|---:|
-| nyx_baryon_density | zfp-acc1e-2 | 5.58 | 72.50 | 29.81 | 46.14 |
-| nyx_baryon_density | zfp-acc1e-4 | 2.73 | 108.59 | 20.29 | 27.80 |
-| nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 22.36 | 21.49 |
+| campo | config | ratio | PSNR (dB) | comp base | comp otim | decomp base | decomp otim |
+|---|---|---:|---:|---:|---:|---:|---:|
+| nyx_baryon_density | zfp-acc1e-2 | 5.58 | 72.50 | 29.78 | 29.81 | 46.29 | 46.14 |
+| tti_frame64 | zfp-acc1e-2 | 16.94 | 76.04 | 1.19 | 1.61 | 2.31 | 2.23 |
+| nyx_baryon_density | zfp-acc1e-4 | 2.73 | 108.59 | 20.17 | 20.29 | 27.80 | 27.80 |
+| tti_frame64 | zfp-acc1e-4 | 5.43 | 112.76 | 1.14 | 1.55 | 2.13 | 2.10 |
+| nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 22.06 | 22.36 | 21.49 | 21.49 |
+| tti_frame64 | zfp-rate16 | 2.00 | 145.86 | 1.40 | 2.08 | 2.04 | 1.97 |
 
 ## MI210 (gfx90a, wave64)
 
@@ -33,11 +36,14 @@ ZFP (mesmo kernel nos dois refs; ganho e do caminho de host):
 | tti_wavefield | snappy | 1.03 | 25.37 | 25.30 | **x1.00** | 99.59 | 114.32 | x1.15 |
 | tti_wavefield | cascaded | 1.03 | 35.18 | 110.12 | **x3.13** | 225.31 | 334.81 | x1.49 |
 
-ZFP (mesmo kernel nos dois refs; ganho e do caminho de host):
+ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
-| campo | config | ratio | PSNR (dB) | comp otim GB/s | decomp otim GB/s |
-|---|---|---:|---:|---:|---:|
-| nyx_baryon_density | zfp-acc1e-2 | 5.58 | 72.50 | 31.31 | 54.40 |
-| nyx_baryon_density | zfp-acc1e-4 | 2.73 | 108.59 | 22.98 | 34.36 |
-| nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 29.06 | 27.46 |
+| campo | config | ratio | PSNR (dB) | comp base | comp otim | decomp base | decomp otim |
+|---|---|---:|---:|---:|---:|---:|---:|
+| nyx_baryon_density | zfp-acc1e-2 | 5.58 | 72.50 | 31.47 | 31.31 | 55.42 | 54.40 |
+| tti_frame64 | zfp-acc1e-2 | 16.94 | 76.04 | 2.91 | 3.30 | 4.82 | 4.84 |
+| nyx_baryon_density | zfp-acc1e-4 | 2.73 | 108.59 | 23.55 | 22.98 | 34.33 | 34.36 |
+| tti_frame64 | zfp-acc1e-4 | 5.43 | 112.76 | 2.50 | 2.78 | 3.81 | 3.73 |
+| nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 30.15 | 29.06 | 27.54 | 27.46 |
+| tti_frame64 | zfp-rate16 | 2.00 | 145.86 | 2.95 | 3.42 | 3.31 | 3.32 |
 

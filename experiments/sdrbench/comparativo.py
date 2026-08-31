@@ -40,13 +40,20 @@ for spec in sys.argv[1:]:
             print(f"| {f} | {c} | {ratio(OPT, c, f)} | {cb:.2f} | {co:.2f} | **x{co/cb:.2f}** | {db:.2f} | {do_:.2f} | x{do_/db:.2f} |")
     zs = sorted(glob.glob(os.path.join(d, f"{OPT}_zfp-*_*.csv")))
     if zs:
-        print(f"\nZFP (mesmo kernel nos dois refs; ganho e do caminho de host):\n")
-        print("| campo | config | ratio | PSNR (dB) | comp otim GB/s | decomp otim GB/s |")
-        print("|---|---|---:|---:|---:|---:|")
+        print(f"\nZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):\n")
+        print("| campo | config | ratio | PSNR (dB) | comp base | comp otim | decomp base | decomp otim |")
+        print("|---|---|---:|---:|---:|---:|---:|---:|")
+        def vals(path):
+            try:
+                r = list(csv.reader(open(path))); h = [c.strip() for c in r[0]]
+                return lambda n: r[1][h.index(n)].strip() if n in h else "?"
+            except Exception:
+                return lambda n: "?"
         for z in zs:
             base = os.path.basename(z)[:-4]
             _, cfg, name = base.split("_", 2)
-            r = list(csv.reader(open(z))); h = [c.strip() for c in r[0]]
-            v = lambda n: r[1][h.index(n)].strip() if n in h else "?"
-            print(f"| {name} | {cfg} | {v('Compression ratio')} | {v('PSNR (dB)')} | {v('Compression throughput (uncompressed) in GB/s')} | {v('Decompression throughput (uncompressed) in GB/s')} |")
+            vo = vals(z); vb = vals(os.path.join(d, f"{BASE}_{cfg}_{name}.csv"))
+            ct = "Compression throughput (uncompressed) in GB/s"
+            dt = "Decompression throughput (uncompressed) in GB/s"
+            print(f"| {name} | {cfg} | {vo('Compression ratio')} | {vo('PSNR (dB)')} | {vb(ct)} | {vo(ct)} | {vb(dt)} | {vo(dt)} |")
     print()
