@@ -2,10 +2,10 @@
 
 ======================================= ROCm System Management Interface =======================================
 ================================================= Concise Info =================================================
-Device  Node  IDs              Temp    Power  Partitions          SCLK  MCLK   Fan  Perf  PwrCap  VRAM%  GPU%  
-[3m              (DID,     GUID)  (Edge)  (Avg)  (Mem, Compute, ID)                                               [0m
+Device  Node  IDs              Temp    Power  Partitions          SCLK   MCLK   Fan  Perf  PwrCap  VRAM%  GPU%  
+[3m              (DID,     GUID)  (Edge)  (Avg)  (Mem, Compute, ID)                                                [0m
 ================================================================================================================
-0       2     0x744c,   647    33.0°C  11.0W  N/A, N/A, 0         0Mhz  96Mhz  0%   auto  274.0W  0%     0%    
-1       1     0x744c,   45221  34.0°C  6.0W   N/A, N/A, 0         0Mhz  96Mhz  0%   auto  274.0W  0%     0%    
+0       2     0x744c,   647    32.0°C  9.0W   N/A, N/A, 0         23Mhz  96Mhz  0%   auto  274.0W  0%     1%    
+1       1     0x744c,   45221  30.0°C  10.0W  N/A, N/A, 0         19Mhz  96Mhz  0%   auto  274.0W  0%     1%    
 ================================================================================================================
 ============================================= End of ROCm SMI Log ==============================================

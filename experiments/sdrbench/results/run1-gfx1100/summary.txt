@@ -1,4 +1,22 @@
 campo                      codec     ref         ratio  comp GB/s  decomp GB/s
+miranda_density            cascaded  5c60be3         ?     135.96       221.15
+miranda_density            cascaded  a2902c6         ?      59.90       204.10
+miranda_density            lz4       5c60be3         ?       8.55        21.79
+miranda_density            lz4       a2902c6         ?       4.58        25.32
+miranda_density            snappy    5c60be3         ?       4.58        26.20
+miranda_density            snappy    a2902c6         ?       4.59        23.75
+miranda_pressure           cascaded  5c60be3         ?     132.44       284.11
+miranda_pressure           cascaded  a2902c6         ?      59.19       295.70
+miranda_pressure           lz4       5c60be3         ?      32.02       246.35
+miranda_pressure           lz4       a2902c6         ?       7.30       193.56
+miranda_pressure           snappy    5c60be3         ?      26.50       144.45
+miranda_pressure           snappy    a2902c6         ?      26.49       103.98
+miranda_velocityx          cascaded  5c60be3         ?     132.68       287.08
+miranda_velocityx          cascaded  a2902c6         ?      59.17       295.54
+miranda_velocityx          lz4       5c60be3         ?      31.61       248.30
+miranda_velocityx          lz4       a2902c6         ?       7.43       208.17
+miranda_velocityx          snappy    5c60be3         ?      26.60       145.45
+miranda_velocityx          snappy    a2902c6         ?      26.60       104.51
 nyx_baryon_density         cascaded  5c60be3         ?     134.89       280.17
 nyx_baryon_density         cascaded  a2902c6         ?      57.94       288.56
 nyx_baryon_density         lz4       5c60be3         ?      35.12       229.88
@@ -13,9 +31,45 @@ tti_wavefield              snappy    5c60be3         ?      26.35        98.95
 tti_wavefield              snappy    a2902c6         ?      26.31        75.89
 
 == zfp (linha unica por config; ratio e vazoes do CSV) ==
+  5c60be3.build.log_zfp-acc1e-2_tti_frame64: erro ao ler (list index out of range)
+  5c60be3.build.log_zfp-acc1e-4_tti_frame64: erro ao ler (list index out of range)
+  5c60be3.build.log_zfp-rate16_tti_frame64: erro ao ler (list index out of range)
+  5c60be3.configure.log_zfp-acc1e-2_tti_frame64: erro ao ler (list index out of range)
+  5c60be3.configure.log_zfp-acc1e-4_tti_frame64: erro ao ler (list index out of range)
+  5c60be3.configure.log_zfp-rate16_tti_frame64: erro ao ler (list index out of range)
+  5c60be3_zfp-acc1e-2_miranda_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-2_miranda_pressure: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-2_miranda_velocityx: erro ao ler (could not convert string to float: '?')
   5c60be3_zfp-acc1e-2_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-2_tti_frame64: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-4_miranda_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-4_miranda_pressure: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-4_miranda_velocityx: erro ao ler (could not convert string to float: '?')
   5c60be3_zfp-acc1e-4_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-acc1e-4_tti_frame64: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-rate16_miranda_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-rate16_miranda_pressure: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-rate16_miranda_velocityx: erro ao ler (could not convert string to float: '?')
   5c60be3_zfp-rate16_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  5c60be3_zfp-rate16_tti_frame64: erro ao ler (could not convert string to float: '?')
+  a2902c6.build.log_zfp-acc1e-2_tti_frame64: erro ao ler (list index out of range)
+  a2902c6.build.log_zfp-acc1e-4_tti_frame64: erro ao ler (list index out of range)
+  a2902c6.build.log_zfp-rate16_tti_frame64: erro ao ler (list index out of range)
+  a2902c6.configure.log_zfp-acc1e-2_tti_frame64: erro ao ler (list index out of range)
+  a2902c6.configure.log_zfp-acc1e-4_tti_frame64: erro ao ler (list index out of range)
+  a2902c6.configure.log_zfp-rate16_tti_frame64: erro ao ler (list index out of range)
+  a2902c6_zfp-acc1e-2_miranda_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-2_miranda_pressure: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-2_miranda_velocityx: erro ao ler (could not convert string to float: '?')
   a2902c6_zfp-acc1e-2_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-2_tti_frame64: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-4_miranda_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-4_miranda_pressure: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-4_miranda_velocityx: erro ao ler (could not convert string to float: '?')
   a2902c6_zfp-acc1e-4_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-acc1e-4_tti_frame64: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-rate16_miranda_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-rate16_miranda_pressure: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-rate16_miranda_velocityx: erro ao ler (could not convert string to float: '?')
   a2902c6_zfp-rate16_nyx_baryon_density: erro ao ler (could not convert string to float: '?')
+  a2902c6_zfp-rate16_tti_frame64: erro ao ler (could not convert string to float: '?')

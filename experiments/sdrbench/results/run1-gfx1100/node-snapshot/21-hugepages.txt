@@ -1,6 +1,6 @@
 thp: [always] madvise never
 thp-defrag: always defer defer+madvise [madvise] never
-AnonHugePages:    126976 kB
+AnonHugePages:    137216 kB
 ShmemHugePages:        0 kB
 FileHugePages:         0 kB
 HugePages_Total:       0

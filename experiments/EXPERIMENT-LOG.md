@@ -920,3 +920,30 @@ Pendencias: coluna MI300A (aguarda VPN/
 alocacao), Hurricane+Miranda via login Globus, e o parser de wave32 do
 runner corrigido (a opcao CMake e a interface certa; o define via FLAGS
 tropeça no assert de largura unica do aggregate).
+
+### E19 (fecho) — matriz completa: 3 GPUs x 5 campos x 4 codecs (2026-08-31)
+
+Miranda (SDRBENCH oficial, f64, obtido via login Globus do usuario; sha256
+dos campos identicos entre os downloads independentes de lunaris e lyon)
+somado a NYX/TTI, e a coluna gfx906 (neowise-8) medida por inteiro.
+`results/COMPARATIVO.md` e a tabela canonica. Sintese:
+
+- **LZ4 comp nos campos densos (ratio~1): x4.3-5.0 (gfx1100), x27-34
+  (gfx90a), x11-13 (gfx906)** — replica exata das campanhas de kernel.
+- **Cascaded comp: x2.2-2.5 / x3.1-3.5 / x2.3-2.5**; Snappy comp neutro,
+  decomp x1.1-1.5 em toda a matriz.
+- **miranda_density e o unico campo lossless-compressivel (LZ4 1.36,
+  Snappy 1.62)** e expoe em dado real o trade documentado da vetorizacao de
+  copias na decomp LZ4: x0.86/x0.81/x0.55. E o caso "words" da matriz real;
+  o flag de build para desligar existe e o comparativo anota.
+- **ZFP no Miranda e o destaque de razao: 15.6-21.4x a erro rel 1e-2
+  (PSNR 78-80 dB) e 8.2-10.8x a 1e-4 (PSNR ~117 dB)**, com vazao de ate
+  46/96 GB/s (comp/decomp MI210). Turbulencia suave comprime como o
+  wavefield: o argumento lossy da tese em dado publico e em dupla precisao
+  de origem (campos f64, o regime do mamute).
+
+Post-mortem de processo: a corrida de instancias do runner na larochette-7
+(3 lancadores redundantes armados por mim) custou uma re-execucao do
+Miranda; regra registrada: UM vigia com efeito colateral por alvo, nunca
+dois. Deteccao funcionou (log parado + dois benchmarks concorrentes na
+mesma GPU), limpeza cirurgica do perrep preservou as 360 linhas boas.

@@ -121,10 +121,10 @@ GPU: 0
     CLOCK:
         SYS:
             CURRENT_LEVEL: 1
-            CURRENT_FREQUENCY: 114MHz
+            CURRENT_FREQUENCY: 115MHz
             FREQUENCY_LEVELS:
                 LEVEL 0: 500 MHz
-                LEVEL 1: 114 MHz
+                LEVEL 1: 115 MHz
                 LEVEL 2: 2129 MHz
         MEM:
             CURRENT_LEVEL: 0
@@ -303,10 +303,10 @@ GPU: 1
     CLOCK:
         SYS:
             CURRENT_LEVEL: 1
-            CURRENT_FREQUENCY: 48MHz
+            CURRENT_FREQUENCY: 136MHz
             FREQUENCY_LEVELS:
                 LEVEL 0: 500 MHz
-                LEVEL 1: 48 MHz
+                LEVEL 1: 136 MHz
                 LEVEL 2: 2129 MHz
         MEM:
             CURRENT_LEVEL: 0
@@ -317,8 +317,8 @@ GPU: 1
                 LEVEL 2: 772 MHz
                 LEVEL 3: 1249 MHz
         DF:
-            CURRENT_LEVEL: 2
-            CURRENT_FREQUENCY: 1200MHz
+            CURRENT_LEVEL: 1
+            CURRENT_FREQUENCY: 1000MHz
             FREQUENCY_LEVELS:
                 LEVEL 0: 601 MHz
                 LEVEL 1: 1000 MHz
@@ -330,10 +330,10 @@ GPU: 1
                 LEVEL 7: 2301 MHz
         SOC:
             CURRENT_LEVEL: 1
-            CURRENT_FREQUENCY: 750MHz
+            CURRENT_FREQUENCY: 600MHz
             FREQUENCY_LEVELS:
                 LEVEL 0: 500 MHz
-                LEVEL 1: 750 MHz
+                LEVEL 1: 600 MHz
                 LEVEL 2: 1500 MHz
         DCEF:
             CURRENT_LEVEL: 0

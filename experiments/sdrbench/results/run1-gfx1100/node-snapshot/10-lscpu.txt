@@ -13,7 +13,7 @@ Core(s) per socket:                      24
 Socket(s):                               1
 Stepping:                                2
 Frequency boost:                         enabled
-CPU(s) scaling MHz:                      50%
+CPU(s) scaling MHz:                      45%
 CPU max MHz:                             7022.9409
 CPU min MHz:                             1800.0000
 BogoMIPS:                                7585.85

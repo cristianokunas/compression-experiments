@@ -13,7 +13,7 @@ CPU family:                              6
 Model:                                   207
 Model name:                              INTEL(R) XEON(R) PLATINUM 8568Y+
 Stepping:                                2
-CPU MHz:                                 3740.542
+CPU MHz:                                 3786.454
 CPU max MHz:                             4000.0000
 CPU min MHz:                             800.0000
 BogoMIPS:                                4600.00

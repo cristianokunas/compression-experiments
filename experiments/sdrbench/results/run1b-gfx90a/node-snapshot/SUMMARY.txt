@@ -1,4 +1,4 @@
-host:    larochette-7.luxembourg.grid5000.fr  (2026-08-31T18:09:47+02:00)
+host:    larochette-7.luxembourg.grid5000.fr  (2026-08-31T21:18:31+02:00)
 so:      Debian GNU/Linux 11 (bullseye)  kernel 5.10.0-38-amd64
 cpu:     INTEL(R) XEON(R) PLATINUM 8568Y+  x192
 mem:     503 GiB
