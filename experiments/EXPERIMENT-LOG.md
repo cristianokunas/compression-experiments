@@ -947,3 +947,26 @@ Post-mortem de processo: a corrida de instancias do runner na larochette-7
 Miranda; regra registrada: UM vigia com efeito colateral por alvo, nunca
 dois. Deteccao funcionou (log parado + dois benchmarks concorrentes na
 mesma GPU), limpeza cirurgica do perrep preservou as 360 linhas boas.
+
+---
+
+## E20 — Passo 0 da integracao mamute: interop OMP-offload x HIP (2026-09-05)
+
+Probe em `experiments/mamute-arcto/probe/` rodado no sdumont2nd4014 (MI300A,
+rocm/7.0.2 nativo, libarcto gfx942 do tip `bench/sdrbench-2026-08`):
+
+- **P1 PASS**: ponteiro `omp_target_alloc` aceito por hipMemcpy E pelo ARCTO
+  (LZ4 batched comprime DE um ponteiro OMP e descomprime PARA outro,
+  round-trip bit-exato). O CkptStore pode consumir os ponteiros que o mamute
+  ja tem; o plano B (hipMalloc no pool) fica dispensado.
+- **P2 PASS**: ponteiro hipMalloc em kernel `omp target is_device_ptr`
+  (a direcao inversa tambem vale).
+- **P3 PASS**: hipMemcpyAsync device->host pinado sobreposto a compute OMP:
+  copia 0.61 ms + kernel 1.09 ms executam juntos em 1.03 ms, overlap real,
+  o staging assincrono que a banca pediu e viavel como desenhado.
+- **P4 PASS**: link amdclang++ -fopenmp --offload-arch=gfx942 + libarcto
+  (hipcc) com lld, sem conflito de tabela de offload.
+
+Consequencia: o passo 1 (CkptStore + baseline none bit-exato) prossegue sem
+mudanca de desenho. Incidental: LZ4 otimizado deu 13.2x no campo suave
+sintetico do probe.
