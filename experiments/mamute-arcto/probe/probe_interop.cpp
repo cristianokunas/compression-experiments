@@ -363,6 +363,135 @@ int main(int argc, char **argv) {
     verdict("P6 copias para pool pinado grande (ver numeros acima)", true);
   }
 
+  // ---------------------------------------------------------------- P6b
+  // Fidelidade das copias para o pool pinado, fatia a fatia ate o fim do pool: escreve cada
+  // fatia pela GPU (D2H) com um padrao que identifica a fatia, confere do lado do host, e
+  // depois rele cada fatia pela GPU (H2D) e confere de novo. Reporta o primeiro offset que
+  // falha em cada direcao. Depois repete com duas alocacoes separadas de metade do tamanho,
+  // para separar "limite por alocacao" de "limite acumulado de memoria pinada".
+  {
+    const size_t slice = size_t(16) << 20;   // 16 MiB = 2 Mi doubles
+    const size_t nsl = slice / sizeof(double);
+    double *d_buf = nullptr;
+    HIPCHK(hipMalloc(&d_buf, slice));
+    hipStream_t stream;
+    HIPCHK(hipStreamCreateWithFlags(&stream, hipStreamNonBlocking));
+    std::vector<double> h_tmp(nsl);
+    auto check_pool = [&](const char *label, unsigned char *pool, size_t pool_bytes, size_t base_id) {
+      const size_t nslices = pool_bytes / slice;
+      size_t bad_d2h = 0, first_d2h = size_t(-1), bad_h2d = 0, first_h2d = size_t(-1);
+      for (size_t s = 0; s < nslices; ++s) {
+        const double tag = double(base_id + s);
+        for (size_t i = 0; i < nsl; ++i) h_tmp[i] = tag * 4194304.0 + double(i);
+        HIPCHK(hipMemcpy(d_buf, h_tmp.data(), slice, hipMemcpyHostToDevice));
+        // sincrono de proposito: a stream non-blocking nao ordena com o H2D do null stream acima
+        HIPCHK(hipMemcpy(pool + s * slice, d_buf, slice, hipMemcpyDeviceToHost));
+        const double *h = reinterpret_cast<const double *>(pool + s * slice);
+        if (s == 0) {
+          std::vector<double> chk(nsl);
+          HIPCHK(hipMemcpy(chk.data(), d_buf, slice, hipMemcpyDeviceToHost));
+          std::printf("     [debug s=0] esperado h[0]=%.1f h[4097]=%.1f | pool h[0]=%.1f h[4097]=%.1f | d_buf->host chk[0]=%.1f chk[4097]=%.1f\n",
+                      tag * 4194304.0, tag * 4194304.0 + 4097.0, h[0], h[4097], chk[0], chk[4097]);
+        }
+        bool ok = true;
+        for (size_t i = 0; i < nsl; i += 4097) if (h[i] != tag * 4194304.0 + double(i)) { ok = false; break; }
+        if (!ok) { ++bad_d2h; if (first_d2h == size_t(-1)) first_d2h = s; }
+      }
+      for (size_t s = 0; s < nslices; ++s) {
+        const double tag = double(base_id + s);
+        HIPCHK(hipMemset(d_buf, 0, slice));
+        HIPCHK(hipMemcpy(d_buf, pool + s * slice, slice, hipMemcpyHostToDevice));
+        HIPCHK(hipMemcpy(h_tmp.data(), d_buf, slice, hipMemcpyDeviceToHost));
+        bool ok = true;
+        for (size_t i = 0; i < nsl; i += 4097) if (h_tmp[i] != tag * 4194304.0 + double(i)) { ok = false; break; }
+        if (!ok) { ++bad_h2d; if (first_h2d == size_t(-1)) first_h2d = s; }
+      }
+      std::printf("     %-22s %5zu fatias de 16 MiB: D2H ruins %zu (primeira no offset %.2f GiB), "
+                  "H2D ruins %zu (primeira no offset %.2f GiB)\n",
+                  label, nslices, bad_d2h,
+                  first_d2h == size_t(-1) ? -1.0 : double(first_d2h * slice) / double(1ULL << 30),
+                  bad_h2d,
+                  first_h2d == size_t(-1) ? -1.0 : double(first_h2d * slice) / double(1ULL << 30));
+      return bad_d2h + bad_h2d;
+    };
+    const size_t pool_bytes = size_t(g_pool_mb) << 20;
+    unsigned char *pool = nullptr;
+    HIPCHK(hipHostMalloc(reinterpret_cast<void **>(&pool), pool_bytes, hipHostMallocDefault));
+    const size_t bad_one = check_pool("uma alocacao", pool, pool_bytes, 0);
+    hipHostFree(pool);
+    unsigned char *pa = nullptr, *pb = nullptr;
+    HIPCHK(hipHostMalloc(reinterpret_cast<void **>(&pa), pool_bytes / 2, hipHostMallocDefault));
+    HIPCHK(hipHostMalloc(reinterpret_cast<void **>(&pb), pool_bytes / 2, hipHostMallocDefault));
+    const size_t bad_a = check_pool("metade A", pa, pool_bytes / 2, 100000);
+    const size_t bad_b = check_pool("metade B", pb, pool_bytes / 2, 200000);
+    hipHostFree(pa); hipHostFree(pb);
+    // pool em pedacos de 1 GiB (o que o store passa a fazer): todos os pedacos tem que copiar
+    const size_t piece = size_t(1) << 30;
+    const size_t npieces = pool_bytes / piece;
+    std::vector<unsigned char *> pieces(npieces, nullptr);
+    size_t bad_pieces = 0;
+    for (size_t k = 0; k < npieces; ++k)
+      HIPCHK(hipHostMalloc(reinterpret_cast<void **>(&pieces[k]), piece, hipHostMallocDefault));
+    for (size_t k = 0; k < npieces; ++k)
+      bad_pieces += check_pool(k == 0 ? "pedacos de 1 GiB (k=0)" : "  ... k>0", pieces[k], piece, 300000 + 1000 * k);
+    for (size_t k = 0; k < npieces; ++k) hipHostFree(pieces[k]);
+    std::printf("     %zu pedacos de 1 GiB somando %zu GiB: fatias ruins %zu\n", npieces, pool_bytes >> 30, bad_pieces);
+    hipStreamDestroy(stream);
+    hipFree(d_buf);
+    verdict("P6b pool pinado inteiro copia sem perda (alocacao unica)", bad_one + bad_a + bad_b == 0);
+    verdict("P6c pool pinado em pedacos de 1 GiB copia sem perda", bad_pieces == 0);
+  }
+
+  // ---------------------------------------------------------------- P7
+  // Coerencia do take-out: um kernel OMP escreve o nivel e LOGO EM SEGUIDA o store copia com
+  // hipMemcpyAsync D2D. Se a copia do HIP a partir do ponteiro OMP nao enxerga as linhas ainda
+  // sujas no L2 do kernel, o nivel copiado mistura valores da iteracao anterior. Compara TODOS
+  // os elementos, em varias iteracoes com valores diferentes, para tres formas de take-out.
+  {
+    auto *d_omp = static_cast<double *>(omp_target_alloc(bytes, omp_dev));
+    double *d_dst = nullptr;
+    HIPCHK(hipMalloc(&d_dst, bytes));
+    hipStream_t stream;
+    HIPCHK(hipStreamCreateWithFlags(&stream, hipStreamNonBlocking));
+    std::vector<double> host(N);
+    const int iters = 20;
+    struct Way { const char *name; int id; };
+    const Way ways[] = {{"hipMemcpyAsync D2D (store v1)", 0},
+                        {"omp_target_memcpy D2D", 1},
+                        {"kernel OMP is_device_ptr", 2}};
+    for (const Way &w : ways) {
+      size_t bad_total = 0, bad_iters = 0;
+      for (int it = 1; it <= iters; ++it) {
+        const double base = 1000.0 * it;
+#pragma omp target teams distribute parallel for is_device_ptr(d_omp) device(omp_dev)
+        for (size_t i = 0; i < N; ++i)
+          d_omp[i] = base + double(i & 4095);
+        // (a regiao acima e sincrona: ao voltar, o kernel terminou do ponto de vista do host)
+        if (w.id == 0) {
+          HIPCHK(hipMemcpyAsync(d_dst, d_omp, bytes, hipMemcpyDeviceToDevice, stream));
+          HIPCHK(hipStreamSynchronize(stream));
+        } else if (w.id == 1) {
+          omp_target_memcpy(d_dst, d_omp, bytes, 0, 0, omp_dev, omp_dev);
+        } else {
+#pragma omp target teams distribute parallel for is_device_ptr(d_omp, d_dst) device(omp_dev)
+          for (size_t i = 0; i < N; ++i)
+            d_dst[i] = d_omp[i];
+        }
+        HIPCHK(hipMemcpy(host.data(), d_dst, bytes, hipMemcpyDeviceToHost));
+        size_t bad = 0;
+        for (size_t i = 0; i < N; ++i)
+          if (host[i] != base + double(i & 4095)) ++bad;
+        bad_total += bad;
+        if (bad) ++bad_iters;
+      }
+      std::printf("     %-32s iteracoes com erro %zu/%d, elementos errados %zu de %zu\n", w.name,
+                  bad_iters, iters, bad_total, size_t(N) * iters);
+      if (w.id == 0) verdict("P7 take-out hipMemcpyAsync D2D coerente com kernel OMP", bad_total == 0);
+    }
+    hipStreamDestroy(stream);
+    hipFree(d_dst); omp_target_free(d_omp, omp_dev);
+  }
+
   verdict("P4 link amdclang++ OMP-offload + libarcto(hipcc)", true, "(este binario)");
   std::printf(g_fail ? "== PROBE: FALHOU ==\n" : "== PROBE: TUDO PASSOU ==\n");
   return g_fail;

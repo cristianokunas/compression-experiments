@@ -1284,3 +1284,53 @@ alocados uma vez no store, chamada assincrona), antes do prefetch.
 TR vs checkpoint exato no med (borda random): max|err| 2.27e-6 (1.56e-3
 do range), Pearson 0.9999994; na rodada 1 foi 2.44e-6 (1.67e-3). Mesma
 ordem, a claim das alternativas se mantem.
+
+### O bug que a GPU discreta expos: pool pinado de 4 GiB ou mais perde dados em silencio
+
+Ao colher o c5_med_lz4 do lunaris, a imagem tinha 24 NaN e maximo 20x o da
+MI300A. Cadeia de discriminacao, toda no proprio no (a GPU livre, com o gate
+rodando na outra):
+
+1. `none` repetido e bit-exato (deterministico); os inputs do med sao
+   byte-identicos aos da MI300A, inclusive o `dobs` que a modelagem na GPU
+   gera (md5 igual, diferenca numerica zero): os kernels de propagacao do
+   gfx1100 estao certos. (Os inputs *quick* diferem entre os nos porque o
+   gate4 usa o `inputs` pre-existente e o gate5 gera outro; a comparacao
+   entre nos no quick era invalida e foi descartada.)
+2. quick lz4, snappy e cascaded, com chunk de 32, 64 e 256 KB, com e sem
+   SDMA: **todos** diferem do `none` (max 2.8e-3 do range, mediana 8e-4,
+   todas as celulas). Tres codecs distintos afastam bug de codec; tres chunks
+   afastam o chunk parcial.
+3. Probe P7: hipMemcpyAsync D2D logo apos um kernel OMP e coerente (0 erros
+   em 80 M elementos, tres caminhos). Afasta a hipotese de L2 sujo.
+4. Hook `MAMUTE_CKPT_VERIFY=<stride>` no store (copia host do nivel no
+   take-out, comparacao byte a byte no restore, mais os `arctoStatus` por
+   chunk): niveis 0 a 276 voltam identicos; **todo nivel a partir do 280
+   volta com 257 dos 292 chunks em status de erro**, em todos os shots, e o
+   scratch fica com os bytes do nivel anterior. 280 x 19.2 MB = 5 GiB de
+   offset no pool pinado de 8.96 GB.
+5. Probe P6b/P6c (copias verificadas fatia a fatia): uma alocacao
+   `hipHostMalloc` de 8 GiB perde as copias (na maioria das rodadas desde o
+   offset 0, numa delas a partir de 3.98 GiB); 4 GiB tambem; 2 e 3 GiB
+   passam; **8 pedacos de 1 GiB somando 8 GiB passam inteiros**. Nao e GTT
+   (135 GB), nao e memlock (ilimitado), e o driver nao registra nada.
+
+Duas falhas somadas: a plataforma (RX 7900 XT, ROCm 7.0.1 no container sobre
+driver do host 7.2.3) descarta em silencio copias contra uma alocacao pinada
+unica de 4 GiB ou mais, e o restore v1 nao conferia os status por chunk, entao
+o adjunto correlacionou o nivel anterior deixado no scratch: uma imagem quase
+certa em toda parte, o pior tipo de erro. A MI300A nunca mostrou nada porque
+na APU o caminho e outro (todos os gates la eram bit-exatos de verdade, mas
+por sorte de plataforma, nao por construcao).
+
+Correcao, `mamute@4e7f7b07`: `GpuCkptPinnedPool` aloca o pool em pedacos de
+ate 1 GiB (nenhum slot atravessa dois pedacos) e os dois stores usam isso; o
+restore batched le os status e os tamanhos descomprimidos de cada nivel e
+aborta no primeiro chunk falho; o hook de verificacao fica, desligado por
+padrao. Prova no lunaris, quick lz4 64 KB: pool de 8.96 GB em 10 pedacos,
+126 niveis verificados, 0 divergencias, imagem bit-exata contra `none`.
+Consequencias: o `c5_med_lz4` da rodada anterior (168.7 s/shot, imagem com
+NaN) e invalido e sai da tabela; a matriz da MI300A e refeita com o store
+corrigido (gate4b com prefixo `m4f_`), e o gate 5 e refeito como
+`gate5b-capacidade-fix.sh` (quick com todos os codecs contra `none`, med
+lz4 e zfp, verificacao 1/8). Os numeros entram abaixo quando fecharem.
