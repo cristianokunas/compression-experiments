@@ -17,7 +17,7 @@ git -C repo fetch -q "$W/mamute.bundle" "+feat/arcto-gpu-ckpt:refs/heads/tip" 2>
 git -C repo checkout -q tip
 echo "tip: $(git -C repo rev-parse --short HEAD)"
 if [ ! -x build/src/interfaces/mamute ]; then
-  inSIF "cd $W && cmake -S repo -B build -D CMAKE_CXX_COMPILER=/opt/rocm/bin/amdclang++ -D GPUAPI=OMP \
+  inSIF "cd $W && cmake -S repo -B build -D CMAKE_C_COMPILER=/opt/rocm/bin/amdclang -D CMAKE_CXX_COMPILER=/opt/rocm/bin/amdclang++ -D CMAKE_PREFIX_PATH=/opt/rocm -D GPUAPI=OMP \
     -D CMAKE_HIP_ARCHITECTURES=gfx1100 -D CMAKE_BUILD_TYPE=RelWithDebInfo \
     -D MPI=OFF -D FFTW=OFF -D CI_TEST=ON -D NATIVE=OFF -D SCRIPTS=OFF \
     -D ARCTO=ON -D ARCTO_DIR=$ARCTO_SRC -D ARCTO_LIB_DIR=$ARCTO_LIBD > build.cfg.log 2>&1 \
