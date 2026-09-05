@@ -13,6 +13,11 @@ git -C repo checkout -q --detach 2>/dev/null || true
 git -C repo fetch -q ~/mamute.bundle "+feat/arcto-gpu-ckpt:refs/heads/step3"
 git -C repo checkout -q step3
 echo "tip: $(git -C repo rev-parse --short HEAD)"
+cmake -S repo -B build_br -D CMAKE_CXX_COMPILER=amdclang++ -D GPUAPI=OMP \
+  -D CMAKE_HIP_ARCHITECTURES=gfx942 -D CMAKE_BUILD_TYPE=RelWithDebInfo \
+  -D MPI=OFF -D FFTW=OFF -D CI_TEST=ON -D NATIVE=OFF -D SCRIPTS=OFF \
+  -D ARCTO=ON -D ARCTO_DIR="$ARCTO_SRC" -D ARCTO_LIB_DIR="$ARCTO_LIBD" \
+  > build_br.cfg3.log 2>&1 || { tail -8 build_br.cfg3.log; exit 1; }   # reconfigure: file(GLOB) nao ve .cpp novo
 cmake --build build_br -j "$(nproc)" > build_br.bld3.log 2>&1 || { grep -m3 -B2 "error:" build_br.bld3.log | head -20; exit 1; }
 echo "== build ok =="
 
