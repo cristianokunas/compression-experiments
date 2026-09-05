@@ -58,8 +58,12 @@ A rodada 1 fechou fidelidade, alternativas, portabilidade e capacidade. O
 que sobrou é o custo da v1 (síncrona por nível), e ele tem causas diferentes
 nas duas classes de GPU:
 
-- **APU (MI300A)**: os kernels andam a 175 GB/s; o custo é a sincronização
-  por nível e os round-trips. Prefetch assíncrono resolve a maior parte.
+- **APU (MI300A)**: os kernels andam a 175 GB/s; o custo tinha duas
+  partes, medidas na matriz repetida com `HSA_ENABLE_SDMA=0` (E25): a cópia
+  D2D por nível pelo engine SDMA (~0.6 s/shot no med, some com o knob; o
+  time-reversal, que não copia nível, não muda) e a sincronização por nível
+  (fica: lz4 ainda custa 1.16 s/shot sobre um baseline de 0.41). O zfp não
+  responde ao knob: 4.3 ms por operação, tudo dentro do wrapper.
 - **GPU discreta (RX 7900 XT, e por extensão MI210 via PCIe)**: o custo é o
   codec no regime denso (lz4 descomprime a 4 GB/s na razão 1.33) mais o
   PCIe; tudo serializado. O step da RTM é 8x menor que o trabalho do store
@@ -68,11 +72,18 @@ nas duas classes de GPU:
 
 Itens, em ordem de retorno por esforço, cada um com o número que o motiva:
 
-1. `HSA_ENABLE_SDMA=0` no ambiente de execução (gates e docs): 3.2x no
-   lunaris, 1.55x na MI300A, imagem bit-exata. Knob de runtime, não
-   mecanismo fechado; o P6 do probe descarta a cópia isolada como causa.
-2. zfp como codec de referência para a dGPU: move 3.9x menos bytes e a
-   descompressão não depende do conteúdo. O c5_med_zfp diz quanto.
+1. `HSA_ENABLE_SDMA=0` no ambiente de execução (gates e docs). **Medido na
+   matriz inteira da MI300A** (`gate4b-nosdma.sh`): baseline residente
+   2.2-2.4x, lz4 1.5-2.1x, zfp e time-reversal inalterados, fidelidade
+   idêntica. No lunaris 3.2x no quick lz4. Knob de runtime, não mecanismo
+   fechado; o P6 do probe descarta a cópia isolada como causa na dGPU.
+2. Caminho zfp persistente: hoje cada nível abre stream, cabeçalho e índice
+   no wrapper e o backend HIP do zfp aloca, copia e sincroniza por chamada
+   (4.3 ms por operação na MI300A, 4.5x o lz4, insensível ao SDMA). Buffers
+   de device e de índice alocados uma vez no store, chamada assíncrona na
+   stream do store. É o item de maior retorno na APU. Na dGPU o zfp segue
+   sendo o codec natural (3.9x menos bytes, descompressão independente do
+   conteúdo); o c5_med_zfp diz quanto custa hoje.
 3. Compactação do slot antes do D2H: hoje move `slot_bytes` (pior caso),
    1.33x a mais no lz4 e ~4x no zfp batched. Kernel de pack por prefix-sum
    dos tamanhos, D2H só do total comprimido.

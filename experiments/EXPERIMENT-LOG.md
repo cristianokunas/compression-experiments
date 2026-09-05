@@ -1239,3 +1239,48 @@ O que a rodada 2 ataca, agora com numero e em ordem de retorno por esforco:
    32 MB).
 5. Prefetch assincrono do nivel ti-1: ganho limitado ao step, vale mais em
    grade de producao (steps de dezenas de ms) do que nestes casos.
+
+### Rodada 2, item 1, medido: a matriz inteira da MI300A com `HSA_ENABLE_SDMA=0`
+
+`experiments/mamute-arcto/gate4b-nosdma.sh` (deriva do gate4 por sed:
+prefixo `m4s_`, variavel exportada apos a escolha do device; mesmos
+inputs); logs e imagens em
+`experiments/mamute-arcto/results/matriz-r2-nosdma-mi300a/`. Fidelidade
+identica a rodada 1 em todas as celulas (mesma computacao, so muda o engine
+de copia); lz4 bit-exato nos dois casos. Tempos medios por shot:
+
+| caso | store | rodada 1 (SDMA) | rodada 2 (blit) | ganho |
+|---|---|---|---|---|
+| quick | none (residente) | 0.299 s | **0.136 s** | 2.2x |
+| quick | lz4 | 1.473 s | **0.967 s** | 1.5x |
+| quick | zfp 1e-3..1e-6 | 1.73-2.22 s | 1.78-1.82 s | nenhum |
+| quick | ckpt residente, borda random | 0.497 s | 0.336 s | 1.5x |
+| quick | time-reversal | 0.363 s | 0.352 s | nenhum |
+| med | none (residente) | 0.977 s | **0.407 s** | 2.4x |
+| med | lz4 | 3.267 s | **1.567 s** | 2.1x |
+| med | zfp 1e-3..1e-6 | 5.55-7.04 s | 5.55-5.64 s | nenhum |
+| med | ckpt residente, borda random | 1.525 s | 0.920 s | 1.7x |
+| med | time-reversal | 1.056 s | 1.012 s | nenhum |
+
+O padrao diz o mecanismo, e corrige a primeira leitura (que atribuia o
+ganho do baseline as transferencias por passo do mamute): o time-reversal,
+que nao guarda nivel nenhum, nao muda; tudo que faz uma copia
+device-to-device de 18-54 MB por nivel (o store residente, o take-out do
+lz4) ganha ~0.6 s/shot no med, que e o que 601 x 54 MB custam num engine
+SDMA a ~60 GB/s contra um blit kernel a TB/s. Na APU, portanto, o custo do
+E24 tinha duas partes: a copia D2D por SDMA (some com o knob) e a
+sincronizacao por nivel (fica). O custo do lz4 sobre o baseline cai de
+2.29 para 1.16 s/shot no med (0.97 ms por operacao de 54 MB, 55 GB/s
+efetivos), e agora e 3.9x o baseline em vez de 3.3x porque o baseline caiu
+mais.
+
+O zfp nao mexe: 4.3 ms por operacao no med, 4.5x o lz4, inteiramente dentro
+do wrapper (`arcto/src/lowlevel/ZFPBatch.cpp` abre stream, cabecalho e
+indice por chamada, e o backend HIP do zfp aloca, copia e sincroniza por
+chamada). Isso reordena a rodada 2 para a APU: o item de maior retorno
+passa a ser o caminho zfp persistente (buffers de device e de indice
+alocados uma vez no store, chamada assincrona), antes do prefetch.
+
+TR vs checkpoint exato no med (borda random): max|err| 2.27e-6 (1.56e-3
+do range), Pearson 0.9999994; na rodada 1 foi 2.44e-6 (1.67e-3). Mesma
+ordem, a claim das alternativas se mantem.

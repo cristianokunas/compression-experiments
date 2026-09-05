@@ -1,0 +1,30 @@
+gpu_ckpt_zfp_tolerance = "1e-6"
+gpu_ckpt_compress = "zfp"
+border_type = "damping"
+gpu_api = "omp"
+nx = 89
+ny = 89
+nz = 89
+T = 0.3
+border = 50
+dx = 5.0
+dy = 5.0
+dz = 5.0
+velocity_filename = "data/velocity_model.bin"
+fpeak = 30
+dt = 0.0005
+amplitude = 1
+n_src = 20
+proj_dir = "./projects/example"
+ox = 0.0
+oy = 0.0
+oz = 0.0
+ft_config = "./projects/example/ft/ft.json"
+bounds = "1000.0:3500.0"
+max_fn = 10
+max_iter = 5
+filter_type = "laplace"
+
+# Output formation/conditioning. Tables must stay at the end of the file.
+[imaging]
+zeroes_nplanes = 0
