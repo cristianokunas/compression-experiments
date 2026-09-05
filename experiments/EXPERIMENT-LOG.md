@@ -1065,3 +1065,73 @@ Branch `feat/arcto-gpu-ckpt`: 6 commits (build AMD, store+none, log de
 politica, 3 lossless, zfp, e os gates versionados aqui). Falta: passo 4
 (matriz fidelidade x capacidade x custo x alternativas) e a validacao
 portavel na GH200.
+
+## E24 — Passo 4, rodada 1: a matriz na MI300A (2026-09-05)
+
+`experiments/mamute-arcto/gate4-matriz.sh`; dados brutos (run.log de todas
+as 16 configuracoes + imagens migradas) em
+`experiments/mamute-arcto/results/matriz-r1-mi300a/`. Dois casos: quick
+(31^3 interior, 131^3 expandido, 18.2 MB/nivel, 501 passos) e med (89^3
+interior, 189^3 expandido, 54 MB/nivel, 601 passos, 20 shots). Referencia
+de fidelidade = store residente (bit-exato ao CPU). Erro relativo = max|err|
+dividido pelo range da imagem migrada (a moldura que a banca pediu).
+
+### Fidelidade (ZFP, bound absoluto, modo fixed-accuracy, niveis 1D)
+
+| caso | bound | razao | max|err| | rel. ao range | Pearson |
+|---|---|---|---|---|---|
+| quick | 1e-3 | 3.93 | 1.10e-4 | 3.3e-3 | 0.999986 |
+| quick | 1e-4 | 3.89 | 6.42e-6 | 1.9e-4 | 0.99999993 |
+| quick | 1e-5 | 3.83 | 1.08e-6 | 3.2e-5 | 1.000000000 |
+| quick | 1e-6 | 3.77 | 1.75e-7 | 5.2e-6 | 1.000000000 |
+| med | 1e-3 | 3.92 | 1.21e-5 | 7.7e-3 | 0.999961 |
+| med | 1e-4 | 3.87 | 3.64e-7 | 2.3e-4 | 0.99999982 |
+| med | 1e-5 | 3.82 | 1.05e-7 | 6.7e-5 | 0.999999997 |
+| med | 1e-6 | 3.76 | 1.56e-8 | 9.9e-6 | 1.000000000 |
+
+Monotonico nos dois casos; razao ~3.8-3.9x independente do caso e quase
+independente do bound (o wavefield suave e o que paga). lz4 bit-exato nos
+dois casos (razao 1.33 quick, 1.26 med).
+
+### Alternativas (borda random: time-reversal vs checkpoint exato, mesma fisica)
+
+| caso | TR vs exato: max|err| | rel. ao range | Pearson | custo TR | custo ckpt |
+|---|---|---|---|---|---|
+| quick | 1.79e-5 | **5.3e-4** | 0.99999991 | 0.363 s/shot | 0.497 s/shot |
+| med | 2.44e-6 | **1.7e-3** | 0.9999993 | 1.056 s/shot | 1.525 s/shot |
+
+**A claim mais forte da campanha**: o time-reversal, o metodo padrao sem
+memoria, introduz erro de 5e-4 a 1.7e-3 do range na imagem. O ZFP com bound
+1e-4 introduz 1.9e-4 a 2.3e-4: **o checkpoint comprimido a 3.9x e MAIS fiel
+que a reconstrucao por time-reversal**, e a 1e-5/1e-6 e uma a duas ordens
+mais fiel ainda. E faz isso mantendo o adjunto exato, que vale tambem sob
+borda dissipativa, onde o TR nem e aplicavel. E a resposta medida ao eixo
+das alternativas que a banca pediu.
+
+### Custo (media por shot, forward+backward, MI300A, v1 dos stores)
+
+| caso | none | lz4 | zfp (1e-3..1e-6) | ckpt random | TR random |
+|---|---|---|---|---|---|
+| quick | 0.299 s | 1.473 s (4.9x) | 1.7-2.3 s (6-7.5x) | 0.497 s | 0.363 s |
+| med | 0.977 s | 3.267 s (3.3x) | 5.6-7.0 s (5.7-7.2x) | 1.525 s | 1.056 s |
+
+Leitura honesta: a v1 dos stores custa caro em tempo. Por nivel, lz4 soma
+~2.3 ms (quick) e ~3.8 ms (med), zfp ~3 ms e ~7.7 ms: vazoes efetivas de
+7-14 GB/s, uma ordem abaixo dos kernels (lz4 175 GB/s nesta APU). O custo
+NAO e o kernel de compressao: e a sincronizacao por nivel (level() sincrono,
+zfp sincrono nas duas direcoes, round-trips host-device, chamadas batched
+de 292-1000 chunks por nivel). Dois sinais apontam a solucao: a fracao de
+overhead cai do quick para o med (lz4 4.9x -> 3.3x) porque o step fica mais
+caro enquanto o custo por nivel e quase fixo, e o probe P3 mostrou que a
+copia some atras do compute quando ha overlap. A v2 (prefetch do nivel
+ti-1 durante o step do backward, zfp assincrono, compactacao do pool) e a
+otimizacao de aplicacao que a banca antecipou com a pergunta do
+assincronismo. Em grades de producao (steps de dezenas de ms) o custo
+fixo por nivel vira fracao pequena; medir isso e a rodada 2.
+
+### Pendentes da matriz
+
+Capacidade (OOM do residente vs comprimido) fica para o lunaris (device de
+24 GB, onde o teto e real; na APU unificada o pool worst-case do zfp ainda
+ocupa a mesma memoria, compactacao e v2). Validacao portavel na GH200
+(build CUDA, ARCTO=OFF) em andamento.

@@ -1,0 +1,50 @@
+[2026-09-05 17:39:46.532] [[32minfo[0m] [0] Simulation time (T) set to 0.3 s (ns = 601 time steps, dt = 0.0005 s).
+[2026-09-05 17:39:46.550] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-05 17:39:46.732] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-05 17:39:46.732] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-05 17:39:46.732] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-05 17:39:46.732] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-05 17:39:46.735] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-05 17:39:46.735] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-05 17:39:46.738] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 17:39:46.738] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-05 17:39:46.738] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 17:39:46.745] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-05 17:39:46.785] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-05 17:39:46.785] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 17:39:46.785] [[32minfo[0m] [0] --------------------- 3D MODELING ---------------------
+[2026-09-05 17:39:46.785] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-05 17:39:46.785] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Border (x, y, z):   (695, 695, 695) m.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Grid size w/border: 6751269 cells.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Domain w/border:    (945, 945, 945) m.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Original grid size: 704969 cells.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Original domain:    (445, 445, 445) m.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-05 17:39:46.808] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 17:39:47.087] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_0.bin".
+[2026-09-05 17:39:47.335] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_1.bin".
+[2026-09-05 17:39:47.604] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_2.bin".
+[2026-09-05 17:39:47.865] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_3.bin".
+[2026-09-05 17:39:48.146] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_4.bin".
+[2026-09-05 17:39:48.397] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_5.bin".
+[2026-09-05 17:39:48.645] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_6.bin".
+[2026-09-05 17:39:48.906] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_7.bin".
+[2026-09-05 17:39:49.169] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_8.bin".
+[2026-09-05 17:39:49.430] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_9.bin".
+[2026-09-05 17:39:49.692] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_10.bin".
+[2026-09-05 17:39:49.959] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_11.bin".
+[2026-09-05 17:39:50.240] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_12.bin".
+[2026-09-05 17:39:50.483] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_13.bin".
+[2026-09-05 17:39:50.726] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_14.bin".
+[2026-09-05 17:39:50.969] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_15.bin".
+[2026-09-05 17:39:51.213] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_16.bin".
+[2026-09-05 17:39:51.467] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_17.bin".
+[2026-09-05 17:39:51.724] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_18.bin".
+[2026-09-05 17:39:51.979] [[32minfo[0m] [0] Saved data to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/inputs_med/./projects/example/data/dobs_19.bin".
+Total execution time: 5.45444 seconds.
