@@ -999,3 +999,33 @@ Descobertas que valem processo e codigo:
 
 Proximo: passo 2, o CkptStoreLz4 (ARCTO batched, double-buffer assincrono,
 pool host pinado), portao identico (bit-exato + politica + negativo).
+
+## E22 — Passo 2 mamute: lz4, snappy e cascaded bit-exatos no RTM GPU (2026-09-05)
+
+Commit `ddd257d9` (mamute fork): um store generico
+(`GpuCkptStoreBatched<Ops>`) serve os tres codecs batched do ARCTO por uma
+tabela de encaminhamento (APIs de forma identica, so as structs de opts
+variam). Escrita: retirada D2D sincrona curta + compressao e copia para o
+pool host pinado escondidas atras do proximo step no stream proprio
+(padrao validado no probe P3), staging duplo guardado por evento. Leitura:
+volta + descompressao no scratch, sincrona nesta versao. `reset()` no fim
+do backward loga a razao por shot.
+
+Portao na MI300A (quick-start RTM completo, 4 configuracoes do mesmo
+insumo, 54 binarios comparados por codec):
+
+| codec | veredicto | razao no wavefield | working set device | pool host |
+|---|---|---|---|---|
+| lz4 | **54/54 bit-exato** | 1.33 | 72.96 MB | 8.96 GB |
+| snappy | **54/54 bit-exato** | 1.32 | 75.90 MB | 10.42 GB |
+| cascaded | **54/54 bit-exato** | 1.21 | 72.85 MB | 8.93 GB |
+
+A claim de capacidade materializada em log de producao: **~73 MB de device
+contra os 8.9 GB do pool residente (122x)**, com os niveis vivendo no host
+pinado (na APU, mesma HBM). Surpresa positiva: cascaded rende 1.21 no
+wavefield double com borda damping (zonas suaves alimentam delta+RLE),
+acima do ~1.0 previsto. Predicoes de razao: lz4 1.33 dentro do previsto
+(>1 modesto), snappy 1.32 acima do previsto (~1).
+
+Proximo: passo 3, ZFP com tolerancia obrigatoria (a regua vira a imagem
+migrada, nao mais bit-exatidao) e depois a matriz do passo 4.
