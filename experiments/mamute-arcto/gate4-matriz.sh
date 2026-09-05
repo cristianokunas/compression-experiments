@@ -64,8 +64,10 @@ run_case() { # inputs outdir extra_lines...
   local L K
   for L in "$@"; do
     K=${L%% *}
-    sed -i "/^${K} *=/d" "$OUT/rtm.toml"   # chave duplicada derruba o toml11
-    sed -i "1i $L" "$OUT/rtm.toml"
+    # remove qualquer linha da mesma chave (tolera espaco/CR), depois prepende
+    grep -vE "^[[:space:]]*${K}[[:space:]]*=" "$OUT/rtm.toml" > "$OUT/rtm.toml.tmp"
+    printf '%s\n' "$L" | cat - "$OUT/rtm.toml.tmp" > "$OUT/rtm.toml"
+    rm -f "$OUT/rtm.toml.tmp"
   done
   ( cd "$OUT" && "$MAM" rtm rtm.toml > run.log 2>&1 ) || { echo "FALHOU: $OUT"; tail -6 "$OUT/run.log"; return 1; }
   local SHOTS MEAN
