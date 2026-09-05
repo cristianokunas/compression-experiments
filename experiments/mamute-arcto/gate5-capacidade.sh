@@ -82,13 +82,15 @@ run_case() { # inputs outdir extra_lines...   (amostra VRAM a cada 2 s; nao abor
     grep -vE "^[[:space:]]*${K}[[:space:]]*=" "$OUT/rtm.toml" > "$OUT/rtm.toml.tmp"
     printf '%s\n' "$L" | cat - "$OUT/rtm.toml.tmp" > "$OUT/rtm.toml"; rm -f "$OUT/rtm.toml.tmp"
   done
-  ( while true; do rocm-smi --showmemuse 2>/dev/null | grep -m1 "GPU\[0\].*VRAM Total Used" ; sleep 2; done ) > "$OUT/vram.log" 2>/dev/null &
+  # rocm-smi reporta "GPU Memory Allocated (VRAM%)" em percentual nesta versao; guardamos o maximo
+  ( while true; do rocm-smi --showmemuse 2>/dev/null | grep -m1 "GPU\[0\].*VRAM%" ; sleep 2; done ) > "$OUT/vram.log" 2>/dev/null &
   local SAMP=$!
   local RC=0
   ( cd "$OUT" && mam rtm rtm.toml > run.log 2>&1 ) || RC=$?
   kill $SAMP 2>/dev/null; wait $SAMP 2>/dev/null
   local PEAK
-  PEAK=$(grep -oE "[0-9]+ *%?$" "$OUT/vram.log" 2>/dev/null | grep -oE "[0-9]+" | sort -n | tail -1)
+  PEAK=$(grep -oE "[0-9]+[[:space:]]*$" "$OUT/vram.log" 2>/dev/null | grep -oE "[0-9]+" | sort -n | tail -1)
+  [ -n "$PEAK" ] && PEAK="${PEAK}%VRAM"
   local MEAN
   MEAN=$(grep -oE "time=[0-9.]+" "$OUT/run.log" | sed 's/time=//' | python3 -c "import sys; v=[float(x) for x in sys.stdin]; print(f'{sum(v)/len(v):.3f}' if v else 'nan')")
   grep -m1 "shot ratio" "$OUT/run.log" || true
