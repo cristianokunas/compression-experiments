@@ -61,8 +61,12 @@ run_case() { # inputs outdir extra_lines...
   rm -rf "$OUT" && mkdir -p "$OUT"
   cp "$IN"/*.toml "$IN"/*.json "$OUT/" 2>/dev/null || true
   cp -r "$IN/projects" "$OUT/projects"
-  local L
-  for L in "$@"; do sed -i "1i $L" "$OUT/rtm.toml"; done
+  local L K
+  for L in "$@"; do
+    K=${L%% *}
+    sed -i "/^${K} *=/d" "$OUT/rtm.toml"   # chave duplicada derruba o toml11
+    sed -i "1i $L" "$OUT/rtm.toml"
+  done
   ( cd "$OUT" && "$MAM" rtm rtm.toml > run.log 2>&1 ) || { echo "FALHOU: $OUT"; tail -6 "$OUT/run.log"; return 1; }
   local SHOTS MEAN
   MEAN=$(grep -oE "time=[0-9.]+" "$OUT/run.log" | sed 's/time=//' | \
