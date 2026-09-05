@@ -1029,3 +1029,39 @@ acima do ~1.0 previsto. Predicoes de razao: lz4 1.33 dentro do previsto
 
 Proximo: passo 3, ZFP com tolerancia obrigatoria (a regua vira a imagem
 migrada, nao mais bit-exatidao) e depois a matriz do passo 4.
+
+## E23 — Passo 3 mamute: ZFP com erro limitado, a claim medida (2026-09-05)
+
+Commit `dee61f5b` (mamute fork): `gpu_ckpt_compress=zfp` com
+`gpu_ckpt_zfp_tolerance` OBRIGATORIA (bound absoluto, modo fixed-accuracy,
+niveis 1D nesta versao; a forma 3D so melhora razao, nunca o bound).
+Portao de fidelidade na MI300A (quick-start RTM completo, referencia =
+store residente bit-exato):
+
+| bound | razao | max|err| imagem | RMSE | Pearson |
+|---|---|---|---|---|
+| 1e-2 | 3.94 | 1.30e-3 | 3.09e-4 | 0.998156 |
+| 1e-4 | 3.89 | 6.42e-6 | 1.36e-6 | 0.99999993 |
+| 1e-6 | 3.77 | 1.75e-7 | 2.37e-8 | 1.000000000 |
+
+(range da imagem 3.36e-2; 53 binarios nao-imagem IDENTICOS nas tres
+tolerancias, raio de explosao = so a correlacao de imagem, como previsto;
+negativo sem bound aborta na factory.)
+
+Leituras:
+- **Escalonamento monotonico perfeito**: 4 ordens de bound viram ~4 ordens
+  de erro na imagem, com Pearson indo a 1. E a resposta medida ao pedido da
+  banca (erro avaliado pelo impacto no resultado final do RTM).
+- **Razao ~3.8-3.9x quase constante** pelo bound: no wavefield suave o
+  fixed-accuracy paga quase o mesmo em qualquer tolerancia deste intervalo,
+  3x o melhor lossless (1.33), ainda em 1D.
+- **Nota honesta para a matriz**: a amplitude do wavefield do quick-start e
+  ~9e-3, entao o bound 1e-2 EXCEDE a amplitude do campo, e mesmo assim a
+  imagem correlaciona 0.998. Impressionante, mas manda a matriz do passo 4
+  expressar tolerancias RELATIVAS ao range do campo (como no E19), com o
+  harness derivando o absoluto por caso.
+
+Branch `feat/arcto-gpu-ckpt`: 6 commits (build AMD, store+none, log de
+politica, 3 lossless, zfp, e os gates versionados aqui). Falta: passo 4
+(matriz fidelidade x capacidade x custo x alternativas) e a validacao
+portavel na GH200.
