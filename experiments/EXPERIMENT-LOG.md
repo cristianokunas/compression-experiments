@@ -970,3 +970,32 @@ rocm/7.0.2 nativo, libarcto gfx942 do tip `bench/sdrbench-2026-08`):
 Consequencia: o passo 1 (CkptStore + baseline none bit-exato) prossegue sem
 mudanca de desenho. Incidental: LZ4 otimizado deu 13.2x no campo suave
 sintetico do probe.
+
+## E21 — Passo 1 mamute: CkptStore com baseline bit-exato na MI300A (2026-09-05)
+
+Branch `feat/arcto-gpu-ckpt` (mamute fork): `896aaf07` build(omp-gpu) AMD
+offload + `313df217` store + `fd090918` log de politica. Portao no
+sdumont2nd4014, RTM quick-start completo (modeling + 20 shots), amdclang++
+OMP-offload gfx942, tres provas:
+
+1. **Caminho provado**: "RTM GPU forward-field recovery: checkpoint store"
+   no run.log (linha de politica agora permanente no codigo).
+2. **Bit-exato**: 32 binarios de saida (imagem, parciais QC, seismogramas)
+   byte-identicos entre o pool direto (baseline) e o CkptStore.
+3. **Negativo**: `gpu_ckpt_compress="xxx"` aborta com o erro da factory,
+   provando que a config e consultada no caminho real.
+
+Descobertas que valem processo e codigo:
+- **O build OMP-GPU do mamute so existia para nvptx**; o commit build(omp-gpu)
+  habilita amdgcn pela CMAKE_HIP_ARCHITECTURES preservando o caminho NVIDIA
+  intacto (contrato portatil; GH200 no sdumont2nd3013 para validar depois).
+- **`gpu_api` tem default "none"**: um portao anterior "passou" comparando
+  duas execucoes de CPU. A licao virou regra: portao sem prova de caminho
+  executado nao e portao; a linha de politica no log e o teste negativo sao
+  agora parte do procedimento.
+- Fixture reprodutivel do quick-start (modelo em camadas f32, coordenadas do
+  src_rcv.json, Ricker identico ao gerador oficial) em
+  `experiments/mamute-arcto/` junto do gate.sh.
+
+Proximo: passo 2, o CkptStoreLz4 (ARCTO batched, double-buffer assincrono,
+pool host pinado), portao identico (bit-exato + politica + negativo).
