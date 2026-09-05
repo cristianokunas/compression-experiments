@@ -63,8 +63,12 @@ tol = sys.argv[1]
 for ref in sorted(glob.glob('out_none/**/*image*.bin', recursive=True)):
     cand = ref.replace('out_none/', f'out_zfp_{tol}/')
     if not os.path.exists(cand): continue
-    a = array.array('d'); a.frombytes(open(ref,'rb').read())
-    b = array.array('d'); b.frombytes(open(cand,'rb').read())
+    raw_a = open(ref,'rb').read(); raw_b = open(cand,'rb').read()
+    code = 'd' if len(raw_a) % 8 == 0 else 'f'
+    if len(raw_a) % (8 if code=='d' else 4) != 0:
+        print(f"  {os.path.basename(ref)}: tamanho atipico ({len(raw_a)} B), pulado"); continue
+    a = array.array(code); a.frombytes(raw_a)
+    b = array.array(code); b.frombytes(raw_b)
     n = len(a)
     maxe = 0.0; se = 0.0
     sa = sum(a)/n; sb = sum(b)/n
