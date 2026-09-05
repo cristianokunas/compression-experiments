@@ -1,0 +1,32 @@
+-- [32mUsing linker: gold[m
+-- [32mGPU_MAX_DEVICES set to 10.[m
+-- [32mSetting build with CI_TEST.[m
+-- [32mSetting build type to 'RelWithDebInfo'.[m
+-- [32mEnabling GNU aggressive optimizations flags: -ffast-math -fno-cx-limited-range -funroll-all-loops -fno-finite-math-only.[m
+-- [32mOpenMP 4.5 found & enabled.[m
+-- [32mSetting build with CUDA.[m
+-- [1;33mFFTW was disabled. Using nearest-neighbour interpolation.[m
+-- [32mDamping, CPML and Random borders enabled.[m
+-- [32mModeling with density enabled.[m
+-- [32mVisco-acoustic modeling enabled.[m
+-- [32mDouble precision enabled.[m
+-- [32mQuality Control level MIDDLE enabled.[m
+-- [32mtoml11 not found on system. Downloading and building toml11 v4.4.0 automatically.[m
+-- [32mMPI is OFF: using the bundled header-only ScheDIS fallback (STATIC scheduler only).[m
+-- Adding library: boundary
+-- Adding library: gradient
+-- Adding library: hpc
+-- Adding library: model
+-- Adding library: preconditioning
+-- Adding library: seismicdata
+-- Adding library: wavefield
+-- Adding library: modeling
+-- Adding library: bm
+-- Adding library: rtm
+-- Adding library: fwi
+-- Adding library: lsm
+-- Adding library: interface
+-- [32mGTest fetched & enabled[m
+-- Configuring done (0.4s)
+-- Generating done (1.0s)
+-- Build files have been written to: /petrobr/parceirosbr/home/cristiano.kunas/mamute-work/build_gh200

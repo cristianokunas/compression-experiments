@@ -1,0 +1,20 @@
+[2026-09-05 19:00:05.859] [[32minfo[0m] [0] Simulation time (T) set to 0.25 s (ns = 501 time steps, dt = 0.0005 s).
+[2026-09-05 19:00:06.086] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-05 19:00:06.092] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-05 19:00:06.092] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-05 19:00:06.092] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 19:00:06.092] [[32minfo[0m] [0] -------------------- MODELING CUDA --------------------
+[2026-09-05 19:00:06.092] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 19:00:06.092] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-05 19:00:06.092] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-05 19:00:06.094] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-05 19:00:06.094] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-05 19:00:06.097] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-05 19:00:06.097] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-05 19:00:06.205] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-05 19:00:06.205] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-05 19:00:06.205] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-05 19:00:06.205] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-05 19:00:06.205] [[32minfo[0m] [0] GPU checkpoint store: lz4.
+Error: 'gpu_ckpt_compress = lz4' requires a build with -D ARCTO=ON

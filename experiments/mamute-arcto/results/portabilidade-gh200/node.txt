@@ -1,0 +1,6 @@
+no: sdumont2nd3013 (fila ict-gh200, job 595186)
+nvcc: Build cuda_13.2.r13.2/compiler.37668154_0
+gpu: NVIDIA GH200 120GB
+tip: 0bbc528ed
+build: GPUAPI=CUDA, CMAKE_CUDA_ARCHITECTURES=90, ARCTO=OFF, RelWithDebInfo
+referencia MI300A: m4_quick_none (gate4, sdumont2nd4014, OMP-offload)

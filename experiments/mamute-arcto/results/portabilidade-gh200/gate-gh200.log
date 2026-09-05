@@ -1,0 +1,9 @@
+nvcc: Build cuda_13.2.r13.2/compiler.37668154_0
+gpu: NVIDIA GH200 120GB
+tip: 0bbc528ed
+== build CUDA ok ==
+[2026-09-05 19:00:03.392] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-05 19:00:03.392] [[32minfo[0m] [0] GPU checkpoint store: none.
+GH200(CUDA) vs MI300A(OMP) imagem: max|err|=0.000e+00 pearson=1.000000000
+negativo ok: lz4 sem ARCTO aborta ('requires a build with -D ARCTO=ON')
+GATE-GH200 DONE

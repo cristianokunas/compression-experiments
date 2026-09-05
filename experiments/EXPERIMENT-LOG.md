@@ -1132,6 +1132,110 @@ fixo por nivel vira fracao pequena; medir isso e a rodada 2.
 ### Pendentes da matriz
 
 Capacidade (OOM do residente vs comprimido) fica para o lunaris (device de
-24 GB, onde o teto e real; na APU unificada o pool worst-case do zfp ainda
+20 GB, onde o teto e real; na APU unificada o pool worst-case do zfp ainda
 ocupa a mesma memoria, compactacao e v2). Validacao portavel na GH200
-(build CUDA, ARCTO=OFF) em andamento.
+(build CUDA, ARCTO=OFF) em andamento. Os dois eixos fecham no E25.
+
+## E25 — Passo 4, rodada 1 (fecho): portabilidade na GH200, capacidade e custo na GPU discreta (2026-09-05)
+
+### Portabilidade (GH200 120 GB, CUDA 13.2, GPUAPI=CUDA, ARCTO=OFF)
+
+`experiments/mamute-arcto/gate-gh200-portabilidade.sh`; logs em
+`experiments/mamute-arcto/results/portabilidade-gh200/`. O build CUDA do
+`dev` upstream nao linka nesta toolchain (`makeImagingRange` indefinido em
+`CUDAKernels.cu:840/872/906`, archive estatico fora de ordem); conferido no
+`dev` f45ea6d7 sem nenhuma alteracao nossa, falha identica. A primeira
+tentativa (ciclo de archives no CMake) quebrou o nvlink; a que ficou e
+`mamute@0bbc528e`, a funcao vira `inline` no header, sem depender de ordem
+de archive. Tres provas no mesmo log: a linha de politica ("forward-field
+recovery: checkpoint store" / "GPU checkpoint store: none"), a imagem
+migrada do caso quick **bit-identica** a da MI300A em OMP-offload
+(max|err| = 0, Pearson = 1.000000000), e o negativo: pedir `lz4` num build
+sem ARCTO aborta com "requires a build with -D ARCTO=ON" em vez de cair em
+`none` em silencio. O caminho portavel segue funcional, e a imagem identica
+entre CUDA/NVIDIA e OMP/AMD diz de quebra que o kernel de imagem e
+deterministico entre fornecedores neste caso.
+
+### Capacidade (lunaris, RX 7900 XT 20 GB, ROCm 7.0.1 no container, OMP-offload gfx1100)
+
+`experiments/mamute-arcto/gate5-capacidade.sh`; logs em
+`experiments/mamute-arcto/results/capacidade-lunaris/`. A libarcto e a do
+`bench/sdrbench-2026-08` (5c60be3, Release, gfx1100, wave32), a mesma da
+campanha SDRBench.
+
+| caso | store | resultado |
+|---|---|---|
+| quick (18.2 MB/nivel, 501 passos) | none | OK, 0.614 s/shot |
+| med (53.7 MB/nivel, 601 passos, 25 shots) | none | **FALHOU rc=134**, `HSA_STATUS_ERROR_INVALID_ALLOCATION`: 32.5 GB residentes num device de 20 GB |
+| med | lz4 | working set de device **215 MB** (2 stages + slot + scratch), pool pinado no host 31.67 GB; 168.7 s/shot; em andamento (shot 10/25 ao registrar) |
+| med | zfp 1e-4 | na fila do gate |
+
+A metade negativa da claim ja esta: o residente nao cabe. A positiva vem
+do mesmo caso terminando com o store, o que os shots ja processados mostram
+(a imagem e conferida ao fim pelo gate). O ponto que interessa para a
+tese: o que o device precisa manter e o working set do store, 215 MB, e
+nao os 32.5 GB de niveis; os niveis vivem comprimidos no host.
+
+### O custo na GPU discreta nao e o mesmo custo da APU
+
+168.7 s/shot no med com lz4 e 50x o que a MI300A gasta no mesmo caso
+(3.27 s). Diagnostico feito no caso quick, na segunda GPU do lunaris (o
+gate seguia rodando na primeira), com o probe de interop
+(`probe/probe_interop.cpp`, agora com P5 e P6 e cronometros) e com o
+rocprofv3 do container.
+
+Reproducao: quick lz4 24.4 s/shot contra 0.62 s sem store (39x). As
+primitivas isoladas sao rapidas nesta GPU: compress LZ4 10.6 GB/s e
+decompress 31 GB/s no campo sintetico do probe, D2H pinado 26 GB/s (P1/P3).
+O que o probe P5 achou: o take-out D2D a partir de um ponteiro
+`omp_target_alloc` anda a 54 GB/s (0.62 ms por 32 MB) contra 655 GB/s
+(0.05 ms) entre dois ponteiros HIP, 12x, embora `hipPointerGetAttributes`
+reconheca o ponteiro como device; uma copia por kernel OMP `is_device_ptr`
+faz o mesmo em 0.10 ms. E um D2H direto de ponteiro OMP para host pinado
+leva 1553 ms por 32 MB (20 MB/s): o store nao usa esse caminho, mas fica
+registrado como armadilha da interop OMP x HIP em GPU discreta.
+
+`HSA_ENABLE_SDMA=0` (copias por kernel blit em vez do engine SDMA): quick
+lz4 cai de 24.4 para **7.74 s/shot** no lunaris (3.2x) e de 1.47 para
+**0.946 s/shot** na MI300A (1.55x), imagem bit-exata nos dois. O P6
+descarta a copia isolada como causa: fatias de 18 MB para regioes frias de
+um pool pinado de 4 GB andam a 10-12 GB/s com SDMA ligado ou desligado,
+coerente ou nao. A patologia e a combinacao SDMA + quatro esperas por
+nivel (hipotese: conclusao de copia SDMA sinalizada por interrupcao, ms de
+latencia cada). Fica como knob de ambiente documentado, nao como mecanismo
+fechado.
+
+rocprofv3 (quick lz4, SDMA=0, 20 shots x 501 niveis, 18.2 MB/nivel), tudo
+serializado na GPU porque a v1 sincroniza por nivel:
+
+| trabalho | chamadas | media | por shot |
+|---|---|---|---|
+| lz4DecompressBatchKernel | 10020 | **4.47 ms** (4.1 GB/s) | 2.24 s |
+| lz4CompressBatchKernel | 10020 | 2.41 ms (7.6 GB/s) | 1.20 s |
+| D2H slot -> pool pinado | 10020 | 2.28 ms (8 GB/s) | 1.14 s |
+| H2D (slot + tamanhos) | 20040 | 0.69 ms | 0.69 s |
+| laplacian (RTM, fwd+bwd) | 20040 | 0.435 ms | 0.44 s |
+| soma | | | 5.7 s (medido sob o profiler: 5.65 s/shot) |
+
+Leitura, e ela inverte a do E24: na APU o custo era a sincronizacao (os
+kernels andam a 175 GB/s la); na GPU discreta o custo **e o codec no regime
+denso** (descompressao a 4 GB/s na razao 1.33, compressao a 7.6 GB/s) mais
+o PCIe. E o regime em que o ICCSA ja mostrava que o lossless byte a byte
+rende pouco. E a v2 assincrona sozinha nao resolve aqui: o step da RTM
+(0.435 ms) e 8x menor que o trabalho do store por nivel (~3.7 ms), entao o
+overlap esconde no maximo 0.435 ms. O piso do lz4 v1 na dGPU e ~5 s/shot no
+quick contra 0.62: um habilitador de capacidade, nao de velocidade.
+
+O que a rodada 2 ataca, agora com numero e em ordem de retorno por esforco:
+
+1. `HSA_ENABLE_SDMA=0` no ambiente dos gates: 3.2x no lunaris, 1.55x na
+   MI300A, gratis.
+2. Codec com menos bytes e descompressao independente do conteudo: o zfp
+   move 3.9x menos que o lz4 e e o candidato natural da dGPU; o c5_med_zfp
+   em andamento diz quanto.
+3. Compactacao do slot: o D2H move `slot_bytes` (pior caso), 1.33x mais que
+   o comprimido no lz4 e ~4x no zfp batched.
+4. Take-out por kernel OMP em vez de `hipMemcpyAsync` (0.62 -> 0.10 ms por
+   32 MB).
+5. Prefetch assincrono do nivel ti-1: ganho limitado ao step, vale mais em
+   grade de producao (steps de dezenas de ms) do que nestes casos.
