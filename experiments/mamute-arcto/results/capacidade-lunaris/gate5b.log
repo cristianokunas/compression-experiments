@@ -1,0 +1,31 @@
+tip: 4e7f7b07  gpu(ROCR)=0  HSA_ENABLE_SDMA=0  MAMUTE_CKPT_VERIFY=8
+===== quick (inputs_quick): todos os codecs contra none =====
+RESULT c6_quick_none OK tempo_shot=0.514s wall=11s
+t store [gpu 0]: 501 levels of 18.20 MB in 292 chunks of 64 KB; device working set 72.99 MB, pinned host pool 8.96 GB in 10 pieces.
+t store: shot ratio 1.33477 (8.90 GB -> 6.67 GB across the restored levels).
+t store VERIFY: 63 levels checked, 0 with mismatches (0 bytes).
+RESULT c6_quick_lz4 OK tempo_shot=3.145s wall=65s
+c6_quick_lz4: imagem BIT-EXATA vs c6_quick_none
+oint store [gpu 0]: 501 levels of 18.20 MB in 292 chunks of 64 KB; device working set 75.90 MB, pinned host pool 10.42 GB in 11 pieces.
+oint store: shot ratio 1.31672 (8.90 GB -> 6.76 GB across the restored levels).
+oint store VERIFY: 63 levels checked, 0 with mismatches (0 bytes).
+RESULT c6_quick_snappy OK tempo_shot=3.172s wall=66s
+c6_quick_snappy: imagem BIT-EXATA vs c6_quick_none
+kpoint store [gpu 0]: 501 levels of 18.20 MB in 292 chunks of 64 KB; device working set 72.85 MB, pinned host pool 8.93 GB in 9 pieces.
+kpoint store: shot ratio 1.21447 (8.90 GB -> 7.33 GB across the restored levels).
+kpoint store VERIFY: 63 levels checked, 0 with mismatches (0 bytes).
+RESULT c6_quick_cascaded OK tempo_shot=2.035s wall=43s
+c6_quick_cascaded: imagem BIT-EXATA vs c6_quick_none
+t store [gpu 0]: 501 levels of 18.20 MB, absolute error bound 0.0001; device working set 18.20 MB, host pool up to 11.65 GB in 12 pinned pieces.
+t store: shot ratio 3.88669 (8.90 GB -> 2.29 GB, error bound 0.0001).
+RESULT c6_quick_zfp1e-4 OK tempo_shot=2.825s wall=59s
+  rtm_image.bin: max|err|=3.770e-06 (1.83e-04 do range) rmse=9.183e-07 pearson=0.999999945
+===== med (inputs_med): o residente estoura (E25); o comprimido tem que completar =====
+t store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 215.24 MB, pinned host pool 31.67 GB in 34 pieces.
+t store: shot ratio 1.25919 (31.51 GB -> 25.02 GB across the restored levels).
+t store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+RESULT c6_med_lz4 OK tempo_shot=8.354s wall=172s
+t store [gpu 0]: 601 levels of 53.69 MB, absolute error bound 0.0001; device working set 53.69 MB, host pool up to 41.23 GB in 43 pinned pieces.
+t store: shot ratio 3.86945 (31.51 GB -> 8.14 GB, error bound 0.0001).
+RESULT c6_med_zfp1e-4 OK tempo_shot=7.169s wall=149s
+GATE5B DONE

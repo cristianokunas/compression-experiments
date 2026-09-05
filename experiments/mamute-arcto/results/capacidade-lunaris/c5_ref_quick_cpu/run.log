@@ -1,0 +1,122 @@
+[2026-09-05 20:16:42.101] [[32minfo[0m] [0] Simulation time (T) set to 0.25 s (ns = 501 time steps, dt = 0.0005 s).
+[2026-09-05 20:16:42.103] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-05 20:16:42.133] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-05 20:16:42.133] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-05 20:16:42.133] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 20:16:42.133] [[32minfo[0m] [0] -------------------- MODELING CPU ---------------------
+[2026-09-05 20:16:42.133] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 20:16:42.138] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-05 20:16:42.138] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-05 20:16:42.147] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-05 20:16:42.147] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-05 20:16:42.148] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-05 20:16:42.148] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-05 20:16:42.296] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-05 20:16:42.305] [[33mwarning[0m] [0] SLURM detected but no memory limit could be determined; falling back to total system memory.
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] ============== Mamute Memory Allocation ===============
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] Requested memory for Mamute: 201.22 GB
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] Total system memory:         251.53 GB
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] Current process usage:       289.69 MB
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] Memory for Wave-fields:      200.94 GB
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] =======================================================
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] ======== Memory/Disk for wave-field management ========
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0]   Memory available: 200.94 GB
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0]   Buffer size:      232.74 KB
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0]   Total Data:       113.87 MB in 501 buffers.
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0]   Memory usage:     113.87 MB in 501 buffers.
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0]   Disk usage:       0 B  in 0 buffers.
+[2026-09-05 20:16:42.305] [[32minfo[0m] [0] =======================================================
+[2026-09-05 20:16:42.315] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-05 20:16:42.315] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-05 20:16:42.320] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 5 from fpeak=30 sim_dt=0.0005).
+[2026-09-05 20:16:42.320] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (10, 10, 10) m.
+[2026-09-05 20:16:42.320] [[32minfo[0m] [0] Running RTM.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Number of coordinates: 25 coords.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Trace duration:        0.25 s (501 samples).
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] *******************************************************
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Number of coordinates: 441 coords.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Number of traces:      441 traces.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0]   Trace duration:        0.25 s (501 samples).
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] *******************************************************
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Border (x, y, z):   (405, 405, 405) m.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Grid size w/border: 2248091 cells.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Domain w/border:    (655, 655, 655) m.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Original grid size: 29791 cells.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Original domain:    (155, 155, 155) m.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-05 20:16:42.332] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-05 20:16:42.364] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:43.523] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:44.224] [[32minfo[0m] [0] Processed shot 0, memory=437.91 MB, time=1.88151s.
+[2026-09-05 20:16:44.234] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:44.879] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:45.718] [[32minfo[0m] [0] Processed shot 1, memory=438.04 MB, time=1.49085s.
+[2026-09-05 20:16:45.728] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:46.377] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:47.075] [[32minfo[0m] [0] Processed shot 2, memory=438.04 MB, time=1.3528s.
+[2026-09-05 20:16:47.085] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:47.797] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:48.495] [[32minfo[0m] [0] Processed shot 3, memory=438.04 MB, time=1.41687s.
+[2026-09-05 20:16:48.505] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:49.153] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:49.851] [[32minfo[0m] [0] Processed shot 4, memory=438.04 MB, time=1.35233s.
+[2026-09-05 20:16:49.861] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:50.516] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:51.212] [[32minfo[0m] [0] Processed shot 5, memory=438.04 MB, time=1.35753s.
+[2026-09-05 20:16:51.222] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:51.869] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:52.626] [[32minfo[0m] [0] Processed shot 6, memory=438.04 MB, time=1.4097s.
+[2026-09-05 20:16:52.635] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:53.281] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:53.981] [[32minfo[0m] [0] Processed shot 7, memory=438.04 MB, time=1.35139s.
+[2026-09-05 20:16:53.990] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:54.635] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:55.338] [[32minfo[0m] [0] Processed shot 8, memory=438.04 MB, time=1.35429s.
+[2026-09-05 20:16:55.348] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:56.000] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:56.697] [[32minfo[0m] [0] Processed shot 9, memory=438.04 MB, time=1.35456s.
+[2026-09-05 20:16:56.706] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:57.399] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:58.162] [[32minfo[0m] [0] Processed shot 10, memory=438.04 MB, time=1.46168s.
+[2026-09-05 20:16:58.171] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:16:58.823] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:16:59.663] [[32minfo[0m] [0] Processed shot 11, memory=438.04 MB, time=1.49753s.
+[2026-09-05 20:16:59.682] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:02.167] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:14.554] [[32minfo[0m] [0] Processed shot 12, memory=438.04 MB, time=14.8846s.
+[2026-09-05 20:17:14.570] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:15.756] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:17.068] [[32minfo[0m] [0] Processed shot 13, memory=438.04 MB, time=2.50634s.
+[2026-09-05 20:17:17.078] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:18.441] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:20.104] [[32minfo[0m] [0] Processed shot 14, memory=438.04 MB, time=3.03197s.
+[2026-09-05 20:17:20.114] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:21.952] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:23.583] [[32minfo[0m] [0] Processed shot 15, memory=438.04 MB, time=3.47564s.
+[2026-09-05 20:17:23.599] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:24.793] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:25.819] [[32minfo[0m] [0] Processed shot 16, memory=438.04 MB, time=2.22923s.
+[2026-09-05 20:17:25.830] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:27.545] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:28.891] [[32minfo[0m] [0] Processed shot 17, memory=438.04 MB, time=3.06792s.
+[2026-09-05 20:17:28.907] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:30.451] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:31.840] [[32minfo[0m] [0] Processed shot 18, memory=438.04 MB, time=2.94481s.
+[2026-09-05 20:17:31.850] [[32minfo[0m] [0]   [fwd] step 0/501.
+[2026-09-05 20:17:45.048] [[32minfo[0m] [0]   [fwd] step 500/501.
+[2026-09-05 20:17:46.391] [[32minfo[0m] [0] Processed shot 19, memory=438.04 MB, time=14.5478s.
+[2026-09-05 20:17:46.526] [[32minfo[0m] [0] Writing RTM image to "/ssd/cakunas/mamute-work/c5_ref_quick_cpu/./projects/example/data/rtm_image.bin".
+Total execution time: 64.4306 seconds.

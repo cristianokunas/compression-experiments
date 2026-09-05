@@ -1,0 +1,49 @@
+tip: 4e7f7b073  prefixo: m4f_
+===== CASO quick =====
+TEMPO_MEDIO_SHOT m4f_quick_none 0.142 s
+[2026-09-05 20:31:14.046] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33221 (8.90 GB -> 6.68 GB across the restored levels).
+TEMPO_MEDIO_SHOT m4f_quick_lz4 0.966 s
+lz4: imagem bit-exata
+[2026-09-05 20:31:37.503] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.92644 (8.90 GB -> 2.27 GB, error bound 0.001).
+TEMPO_MEDIO_SHOT m4f_quick_zfp1e-3 1.803 s
+  rtm_image.bin: max|err|=1.104e-04 (3.29e-03 do range) rmse=4.094e-05 pearson=0.999985802
+[2026-09-05 20:32:16.681] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.88507 (8.90 GB -> 2.29 GB, error bound 0.0001).
+TEMPO_MEDIO_SHOT m4f_quick_zfp1e-4 1.791 s
+  rtm_image.bin: max|err|=6.415e-06 (1.91e-04 do range) rmse=1.362e-06 pearson=0.999999926
+[2026-09-05 20:32:55.643] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.8325 (8.90 GB -> 2.32 GB, error bound 1e-05).
+TEMPO_MEDIO_SHOT m4f_quick_zfp1e-5 1.809 s
+  rtm_image.bin: max|err|=1.082e-06 (3.22e-05 do range) rmse=1.580e-07 pearson=1.000000000
+[2026-09-05 20:33:34.946] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.76626 (8.90 GB -> 2.36 GB, error bound 1e-06).
+TEMPO_MEDIO_SHOT m4f_quick_zfp1e-6 1.800 s
+  rtm_image.bin: max|err|=1.751e-07 (5.22e-06 do range) rmse=2.374e-08 pearson=1.000000000
+--- alternativas (borda random, mesma fisica nos dois caminhos) ---
+TEMPO_MEDIO_SHOT m4f_quick_ckptr 0.336 s
+TEMPO_MEDIO_SHOT m4f_quick_tr 0.350 s
+[2026-09-05 20:34:17.511] [[32minfo[0m] [0] RTM GPU forward-field recovery: time reversal.
+TR vs checkpoint exato (mesma borda random):
+  rtm_image.bin: max|err|=1.926e-05 (5.72e-04 do range) rmse=1.804e-06 pearson=0.999999873
+===== CASO med =====
+TEMPO_MEDIO_SHOT m4f_med_none 0.415 s
+[2026-09-05 20:34:44.742] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25708 (31.51 GB -> 25.07 GB across the restored levels).
+TEMPO_MEDIO_SHOT m4f_med_lz4 1.582 s
+lz4: imagem bit-exata
+[2026-09-05 20:35:29.903] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.92317 (31.51 GB -> 8.03 GB, error bound 0.001).
+TEMPO_MEDIO_SHOT m4f_med_zfp1e-3 5.440 s
+  rtm_image.bin: max|err|=1.212e-05 (7.70e-03 do range) rmse=1.244e-06 pearson=0.999960939
+[2026-09-05 20:37:28.737] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86945 (31.51 GB -> 8.14 GB, error bound 0.0001).
+TEMPO_MEDIO_SHOT m4f_med_zfp1e-4 5.489 s
+  rtm_image.bin: max|err|=3.638e-07 (2.31e-04 do range) rmse=5.261e-08 pearson=0.999999818
+[2026-09-05 20:39:28.837] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.81624 (31.51 GB -> 8.26 GB, error bound 1e-05).
+TEMPO_MEDIO_SHOT m4f_med_zfp1e-5 5.585 s
+  rtm_image.bin: max|err|=1.051e-07 (6.68e-05 do range) rmse=7.968e-09 pearson=0.999999997
+[2026-09-05 20:41:30.479] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.75505 (31.51 GB -> 8.39 GB, error bound 1e-06).
+TEMPO_MEDIO_SHOT m4f_med_zfp1e-6 5.505 s
+  rtm_image.bin: max|err|=1.560e-08 (9.92e-06 do range) rmse=1.049e-09 pearson=1.000000000
+--- alternativas (borda random, mesma fisica nos dois caminhos) ---
+TEMPO_MEDIO_SHOT m4f_med_ckptr 0.916 s
+TEMPO_MEDIO_SHOT m4f_med_tr 1.014 s
+[2026-09-05 20:43:37.817] [[32minfo[0m] [0] RTM GPU forward-field recovery: time reversal.
+TR vs checkpoint exato (mesma borda random):
+  rtm_image.bin: max|err|=2.429e-06 (1.67e-03 do range) rmse=8.620e-08 pearson=0.999999488
+GATE4 DONE
+GATE4B DONE

@@ -96,3 +96,23 @@ Itens, em ordem de retorno por esforço, cada um com o número que o motiva:
 Armadilha registrada: D2H direto de ponteiro `omp_target_alloc` para host
 pinado anda a 20 MB/s na dGPU (1553 ms por 32 MB). O store não usa esse
 caminho; nunca passar a usar.
+
+## Restrições de projeto que a GPU discreta impôs (E25, mamute@4e7f7b07)
+
+- **Pool pinado sempre em pedaços de ≤ 1 GiB** (`GpuCkptPinnedPool`, usado
+  pelo batched e pelo zfp). Numa RX 7900 XT com ROCm 7.0.1 uma alocação
+  `hipHostMalloc` de 4 GiB ou mais perde cópias em silêncio; pedaços de 1 GiB
+  copiam íntegros. A APU não mostra o problema, então validar só na MI300A
+  não prova nada sobre isso.
+- **O restore nunca devolve nível que o codec não reconstruiu**: status e
+  tamanho por chunk lidos a cada nível, exceção no primeiro falho. O custo
+  (uns KB de D2H por nível) é nada perto do que evita: uma imagem "quase
+  certa" montada com o nível anterior deixado no scratch.
+- **`MAMUTE_CKPT_VERIFY=<stride>`** fica como diagnóstico permanente: copia
+  host do nível no take-out, comparação byte a byte no restore. É o primeiro
+  teste a rodar em qualquer plataforma nova, antes de qualquer número.
+- Toda comparação entre nós exige inputs byte-idênticos (o `gate4` usa o
+  `inputs` pré-existente no quick e o `gate5` gera outro; só o med é
+  comparável entre lunaris e MI300A). Com inputs iguais, a cadeia inteira é
+  determinística entre gfx1100, gfx942 e GH200/CUDA: imagens bit-idênticas
+  com residente, lz4 e zfp.

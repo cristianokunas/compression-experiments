@@ -1167,14 +1167,14 @@ campanha SDRBench.
 |---|---|---|
 | quick (18.2 MB/nivel, 501 passos) | none | OK, 0.614 s/shot |
 | med (53.7 MB/nivel, 601 passos, 25 shots) | none | **FALHOU rc=134**, `HSA_STATUS_ERROR_INVALID_ALLOCATION`: 32.5 GB residentes num device de 20 GB |
-| med | lz4 | working set de device **215 MB** (2 stages + slot + scratch), pool pinado no host 31.67 GB; 168.7 s/shot; em andamento (shot 10/25 ao registrar) |
-| med | zfp 1e-4 | na fila do gate |
+| med | lz4 | working set de device **215 MB** (2 stages + slot + scratch), pool pinado no host 31.67 GB; 168.7 s/shot; **INVALIDA** (pool numa alocacao unica, ver o bug abaixo; guardada em `results/capacidade-lunaris/invalido-pool-unico/`) |
+| med | zfp 1e-4 | idem, nao completou um shot em 45 min com o pool quebrado |
 
-A metade negativa da claim ja esta: o residente nao cabe. A positiva vem
-do mesmo caso terminando com o store, o que os shots ja processados mostram
-(a imagem e conferida ao fim pelo gate). O ponto que interessa para a
-tese: o que o device precisa manter e o working set do store, 215 MB, e
-nao os 32.5 GB de niveis; os niveis vivem comprimidos no host.
+A metade negativa da claim ja esta: o residente nao cabe. A positiva so
+vale com o store corrigido (secao "Capacidade, fechada", abaixo). O ponto
+que interessa para a tese: o que o device precisa manter e o working set
+do store, 215 MB, e nao os 32.5 GB de niveis; os niveis vivem comprimidos
+no host.
 
 ### O custo na GPU discreta nao e o mesmo custo da APU
 
@@ -1334,3 +1334,56 @@ NaN) e invalido e sai da tabela; a matriz da MI300A e refeita com o store
 corrigido (gate4b com prefixo `m4f_`), e o gate 5 e refeito como
 `gate5b-capacidade-fix.sh` (quick com todos os codecs contra `none`, med
 lz4 e zfp, verificacao 1/8). Os numeros entram abaixo quando fecharem.
+
+### Capacidade, fechada (lunaris, store corrigido, gate5b, `HSA_ENABLE_SDMA=0`, verificacao 1/8)
+
+`experiments/mamute-arcto/gate5b-capacidade-fix.sh`; logs e imagens em
+`experiments/mamute-arcto/results/capacidade-lunaris/` (`c6_*`, `gate5b.log`).
+
+| caso | store | resultado | por shot |
+|---|---|---|---|
+| quick | none | referencia | 0.514 s |
+| quick | lz4 | bit-exato vs none; 63 niveis verificados, 0 divergencias | 3.145 s |
+| quick | snappy | bit-exato vs none; 63/0 | 3.172 s |
+| quick | cascaded | bit-exato vs none; 63/0 | 2.035 s |
+| quick | zfp 1e-4 | max|err| 3.77e-6 (1.83e-4 do range), Pearson 0.99999995 | 2.825 s |
+| med | none | **nao aloca**: 32.5 GB residentes num device de 20 GB (rc=134) | |
+| med | lz4 | **completa**: working set de device 215 MB, pool no host 31.67 GB em 34 pedacos; 76 niveis verificados, 0 divergencias | 8.354 s |
+| med | zfp 1e-4 | **completa**: working set 53.7 MB, pool ate 41.2 GB em 43 pedacos | 7.169 s |
+
+E o que fecha o eixo de vez: sobre inputs byte-identicos, a imagem do med
+lz4 do lunaris e **bit-identica** a do residente da MI300A (m4_med_none), e a
+do med zfp 1e-4 e **bit-identica** a do zfp 1e-4 da MI300A (mesmos max|err|
+3.638e-7, rmse 5.261e-8, Pearson 0.999999818 contra o residente). Ou seja:
+num device onde o residente nem aloca, o store comprimido reproduz bit a bit
+a imagem que a APU de 128 GB produz com tudo residente, com e sem perda. A
+claim de capacidade nao depende de "parecido": e igualdade.
+
+Custo na dGPU com o store certo: lz4 8.35 s/shot no med contra 1.58 s na
+MI300A (5.3x, PCIe e codec no regime denso, como o perfil do rocprofv3
+antecipou); o 168.7 s/shot da corrida invalida era o pool quebrado (copias
+falhando sao tambem copias lentas). O zfp, que na APU custa 3.5x o lz4, na
+dGPU custa 0.86x: move 3.9x menos bytes pelo PCIe, e e o codec natural da
+GPU discreta, como previsto no plano da rodada 2.
+
+### Matriz da MI300A refeita com o store corrigido (`gate4b`, prefixo `m4f_`, `HSA_ENABLE_SDMA=0`)
+
+`experiments/mamute-arcto/results/matriz-r2-fix-mi300a/`. Fidelidade
+identica as duas rodadas anteriores em todas as celulas (o pool em pedacos
+nao muda um byte). Tempos por shot, contra a rodada `m4s_` (mesmo knob, store
+anterior):
+
+| caso | store | m4s_ | m4f_ (corrigido) |
+|---|---|---|---|
+| quick | none | 0.136 s | 0.142 s |
+| quick | lz4 | 0.967 s | 0.966 s |
+| quick | zfp 1e-3..1e-6 | 1.78-1.82 s | 1.79-1.81 s |
+| quick | ckpt residente random / TR | 0.336 / 0.352 s | 0.336 / 0.350 s |
+| med | none | 0.407 s | 0.415 s |
+| med | lz4 | 1.567 s | 1.582 s |
+| med | zfp 1e-3..1e-6 | 5.55-5.64 s | 5.44-5.59 s |
+| med | ckpt residente random / TR | 0.920 / 1.012 s | 0.916 / 1.014 s |
+
+Na APU o pool em pedacos e o check de status por nivel custam nada
+mensuravel (diferencas de 1-2%, dentro do ruido). Esta e a tabela de custo
+que vale daqui em diante; as duas anteriores ficam como historia da rodada.
