@@ -1387,3 +1387,55 @@ anterior):
 Na APU o pool em pedacos e o check de status por nivel custam nada
 mensuravel (diferencas de 1-2%, dentro do ruido). Esta e a tabela de custo
 que vale daqui em diante; as duas anteriores ficam como historia da rodada.
+
+## E26 — O caso grande do RTM na MI300A: 81 GB residentes, imagem dimensionada para imagear (2026-09-14)
+
+`experiments/mamute-arcto/gate6-imagem.sh`; logs e imagens em
+`experiments/mamute-arcto/results/caso-grande-mi300a/` (`m6_*`, `gate6.log`, e a calibracao
+`gate6c.log`). Job 612492, sdumont2nd4010, mamute 4e7f7b07, `HSA_ENABLE_SDMA=0`.
+
+Fixture: 89^3 interior (189^3 com halo, 54.0 MB por nivel em double), dx = 12.5 m (cubo de
+1.1 km), T = 1.2 s a dt = 0.8 ms (1501 niveis, **81.1 GB residentes**), tres camadas (1500,
+2200, 3000 m/s) com a segunda interface inclinada de 55 % a 70 % da profundidade e uma lente de
+2600 m/s, Ricker de 12 Hz (o mamute impoe dx <= vmin/(10 fpeak); a 15 Hz o limite era 10 m),
+36 tiros em grade 6x6 a z = dx, 625 receptores em toda a superficie, `[imaging]` com
+`illumination = "both"` e `zeroes_nplanes = 10`, filtro Laplaciano. Modelagem e RTM na GPU.
+
+| store | por shot | imagem migrada (normalizada pela iluminacao) |
+|---|---|---|
+| residente (81 GB) | 0.998 s | referencia |
+| lz4 | 3.656 s | **bit-exata** |
+| zfp 1e-4 | 13.96 s | max err 7.07e-3 do range, Pearson 0.99985 |
+| zfp 1e-6 | 13.80 s | max err 8.02e-5 do range, Pearson 0.99999999 |
+| zfp 1e-9 | 13.43 s | max err 8.70e-8 do range, Pearson 1.000000000 |
+| ckpt exato, borda random | 1.467 s | referencia do TR |
+| time-reversal, borda random | 1.734 s | max err 1.00e-3 do range, Pearson 0.999999027 |
+
+Tres leituras:
+
+1. **Capacidade com um caso que nao cabe em lugar nenhum a nao ser na APU.** 81 GB de niveis
+   residentes alocam na MI300A de 128 GB unificados; o lz4 reproduz a imagem bit a bit passando
+   os mesmos 81 GB comprimidos a ~1.3x pelo host, e e o que roda esse caso em MI210 (64 GB),
+   MI50 (16 GB) e RX 7900 XT (20 GB) quando houver no.
+2. **A metrica depende de em qual imagem se mede.** Na calibracao de 4 tiros, o mesmo zfp 1e-6
+   deu 6.1e-6 do range sem normalizacao e 2.1e-4 com `illumination = "both"`; na matriz de 36
+   tiros, o zfp 1e-4 fica em 7.1e-3 na imagem normalizada, **pior que o time-reversal**
+   (1.0e-3), enquanto no caso curto sem normalizacao (E24) ficava em 2.3e-4, melhor que o TR
+   (1.6e-3). A normalizacao divide pela iluminacao e amplifica a diferenca onde a iluminacao e
+   fraca (bordas e fundo). O zfp 1e-6 (8.0e-5) e o 1e-9 (8.7e-8, o numero da literatura) ficam
+   abaixo do TR em qualquer imagem. Para o artigo: dizer em qual imagem a fidelidade foi medida,
+   e de preferencia reportar as duas (a bruta exige `filter_type = "none"` e
+   `illumination = "none"` ou o build QC que escreve `partials/`; este build CI_TEST nao
+   escreveu o `partials/`).
+3. **Legibilidade e limitada por resolucao, nao por tempo.** Com 10 pontos por comprimento de
+   onda, cada refletor tem >= 10 celulas de espessura e o cubo de 89 celulas comporta 8
+   comprimentos de onda: a primeira interface aparece como uma faixa larga, a inclinada como
+   uma faixa tenue (visivel no corte x-z, de z = 55 a 62), a lente nao. Uma imagem legivel pede
+   150 a 200 celulas por lado, e 200^3 com registro >= 1.2 s sao > 250 GB residentes, sem
+   referencia possivel. Proposta (a decidir): o store guardar so os niveis que a condicao de
+   imagem le (`[imaging] step = "auto"` da k = 8 aqui), o que traz 200^3 x 1876 passos a 51 GB
+   residentes e corta o custo do store 8x. A alternativa sem codigo e usar o lz4 (bit-exato por
+   construcao) como referencia do caso grande.
+
+Custo: a APU faz o residente a 1.0 s por shot; lz4 3.7x e zfp 14x na v1 sincrona (o zfp e
+insensivel ao knob do SDMA, ver E25; o caminho persistente do wrapper e o item 2 da rodada 2).
