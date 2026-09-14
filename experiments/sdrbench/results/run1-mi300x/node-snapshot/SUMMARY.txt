@@ -1,0 +1,7 @@
+host:    vianden-1  (2026-09-14T23:02:51+02:00)
+so:      Ubuntu 24.04.3 LTS  kernel 6.8.0-83-generic
+cpu:     Intel(R) Xeon(R) Platinum 8470  x208
+mem:     2015 GiB
+governor:powersave  smt:on
+gpu:     AMD (gfx942)  driver amdgpu 6.14.14
+result:  /tmp/vianden-2026-09-14/sdrbench-gfx942 em /dev/nvme0n1p5 ext4

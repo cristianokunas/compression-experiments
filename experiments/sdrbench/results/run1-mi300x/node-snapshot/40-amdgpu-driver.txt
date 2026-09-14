@@ -1,0 +1,4 @@
+version:        6.14.14
+srcversion:     56D258C41DEA94F41BCD2CD
+vermagic:       6.8.0-83-generic SMP preempt mod_unload modversions 
+ppfeaturemask: 0xfff7bfff

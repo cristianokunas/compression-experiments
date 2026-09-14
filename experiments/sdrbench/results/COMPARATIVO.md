@@ -157,3 +157,40 @@ ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 | miranda_velocityx | zfp-rate16 | 2.00 | 165.91 | 29.67 | 29.80 | 30.08 | 28.53 |
 | nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 30.23 | 33.07 | 32.01 | 35.26 |
 
+## MI300X (gfx942, wave64)
+
+| campo | codec | ratio base | ratio otim | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| miranda_density | lz4 | 1.61 | 1.36 | 3.22 | 17.62 | **x5.48** | 30.52 | 26.79 | x0.88 |
+| miranda_density | snappy | 1.62 | 1.62 | 9.97 | 10.08 | **x1.01** | 45.98 | 50.19 | x1.09 |
+| miranda_density | cascaded | 1.00 | 1.00 | 119.74 | 389.70 | **x3.25** | 569.64 | 903.30 | x1.59 |
+| miranda_pressure | lz4 | 1.00 | 1.00 | 11.74 | 181.88 | **x15.50** | 418.17 | 1007.58 | x2.41 |
+| miranda_pressure | snappy | 0.99 | 0.99 | 79.49 | 79.23 | **x1.00** | 359.10 | 405.94 | x1.13 |
+| miranda_pressure | cascaded | 1.00 | 1.00 | 117.64 | 373.11 | **x3.17** | 959.46 | 1357.35 | x1.41 |
+| miranda_velocityx | lz4 | 1.00 | 1.00 | 11.82 | 180.55 | **x15.27** | 600.11 | 1132.90 | x1.89 |
+| miranda_velocityx | snappy | 0.99 | 0.99 | 79.80 | 79.12 | **x0.99** | 360.09 | 412.26 | x1.14 |
+| miranda_velocityx | cascaded | 1.00 | 1.00 | 117.71 | 372.45 | **x3.16** | 935.32 | 1361.40 | x1.46 |
+| nyx_baryon_density | lz4 | 1.00 | 1.00 | 13.63 | 257.53 | **x18.90** | 773.35 | 1123.38 | x1.45 |
+| nyx_baryon_density | snappy | 0.99 | 0.99 | 91.22 | 91.01 | **x1.00** | 377.95 | 436.48 | x1.15 |
+| nyx_baryon_density | cascaded | 1.00 | 1.00 | 119.71 | 404.51 | **x3.38** | 957.13 | 1405.90 | x1.47 |
+| tti_wavefield | lz4 | 1.04 | 1.04 | 12.26 | 165.72 | **x13.52** | 309.47 | 466.66 | x1.51 |
+| tti_wavefield | snappy | 1.03 | 1.03 | 83.96 | 84.28 | **x1.00** | 297.97 | 344.64 | x1.16 |
+| tti_wavefield | cascaded | 1.03 | 1.03 | 126.75 | 399.46 | **x3.15** | 616.41 | 958.07 | x1.55 |
+
+ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
+
+| campo | config | ratio | PSNR (dB) | comp base | comp otim | decomp base | decomp otim |
+|---|---|---:|---:|---:|---:|---:|---:|
+| miranda_density | zfp-acc1e-2 | 15.62 | 78.60 | 25.40 | 29.24 | 101.74 | 138.44 |
+| miranda_pressure | zfp-acc1e-2 | 21.43 | 79.49 | 50.88 | 32.52 | 218.93 | 172.11 |
+| miranda_velocityx | zfp-acc1e-2 | 17.22 | 77.90 | 28.15 | 26.47 | 139.67 | 103.38 |
+| nyx_baryon_density | zfp-acc1e-2 | 5.58 | 72.50 | 42.45 | 48.63 | 124.07 | 167.88 |
+| miranda_density | zfp-acc1e-4 | 9.30 | 117.98 | 27.32 | 30.69 | 143.82 | 145.71 |
+| miranda_pressure | zfp-acc1e-4 | 10.84 | 117.77 | 30.99 | 28.36 | 163.25 | 125.29 |
+| miranda_velocityx | zfp-acc1e-4 | 8.20 | 116.26 | 30.33 | 47.47 | 125.44 | 156.64 |
+| nyx_baryon_density | zfp-acc1e-4 | 2.73 | 108.59 | 38.88 | 35.57 | 100.09 | 103.19 |
+| miranda_density | zfp-rate16 | 2.00 | 157.65 | 52.90 | 58.52 | 65.77 | 65.50 |
+| miranda_pressure | zfp-rate16 | 2.00 | 160.06 | 51.45 | 62.07 | 63.68 | 71.14 |
+| miranda_velocityx | zfp-rate16 | 2.00 | 165.91 | 50.74 | 40.04 | 63.23 | 52.90 |
+| nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 61.04 | 67.05 | 78.89 | 82.60 |
+

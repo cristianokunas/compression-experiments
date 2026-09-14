@@ -1635,3 +1635,29 @@ campos, `results/run1-gfx942/` e `COMPARATIVO.md` regenerado.
 
 Mesmo quadro dos três primeiros campos: LZ4 13x, cascaded 3.4x a 4x, snappy no mesmo lugar
 (a rodada do snappy foi de descompressão), razões inalteradas (velocity x 1.00, TTI 1.04).
+
+## E19 (fecho 4, 2026-09-14) — SDRBench na MI300X (vianden-1, Grid'5000, kadeploy)
+
+Quinta GPU da matriz: MI300X (gfx942 discreta, 8 aceleradores no nó, 192 GB HBM3 cada),
+`vianden-1` reimageada por kadeploy (Ubuntu 24.04, ROCm 7.0.1 no host, DKMS 6.14.14, sudo), o
+mesmo container 7.0.1 e o mesmo `sdrbench-run.sh` (5 campos, dois refs, 30 reps, GPU 1,
+enquanto a linhagem rodava na GPU 0). Oito minutos de parede. Resultados em
+`sdrbench/results/run1-mi300x/`, `COMPARATIVO.md` com as cinco GPUs; no `prepare_data.py` a
+chave é `mi300x` porque MI300A e MI300X partilham o `gfx942`.
+
+| campo | codec | comp base → otim (GB/s) | decomp base → otim |
+|---|---|---|---|
+| density | lz4 | 3.22 → 17.6 (5.5x; razão 1.61 → 1.36) | 30.5 → 26.8 |
+| pressure | lz4 | 11.7 → 182 (15.5x) | 418 → 1008 |
+| velocity x | lz4 | 11.8 → 181 (15.3x) | 600 → 1133 |
+| nyx | lz4 | 13.6 → 258 (18.9x) | 773 → 1123 |
+| TTI | lz4 | 12.3 → 166 (13.5x) | 309 → 467 |
+| pressure | cascaded | 118 → 373 (3.2x) | 959 → 1357 |
+| nyx | cascaded | 120 → 405 (3.4x) | 957 → 1406 |
+| pressure | snappy | 79.5 → 79.2 (paridade) | 359 → 406 |
+
+Leitura: o mesmo quadro da MI300A com magnitudes um pouco maiores (LZ4 15x a 19x contra 13x;
+cascaded 3.2x a 3.4x; snappy paridade na compressão e +13 % a +40 % na descompressão), a
+mesma perda de razão do LZ4 no density (1.61 → 1.36, wave64) e o mesmo teto de ~400 GB/s no
+cascaded. A MI300X descomprime mais rápido que a MI300A em tudo (HBM3 discreta contra a
+memória unificada da APU).

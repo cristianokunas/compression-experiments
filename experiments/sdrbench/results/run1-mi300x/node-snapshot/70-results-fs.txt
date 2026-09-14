@@ -1,0 +1,5 @@
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5 ext4  2.9T   35M  2.7T   1% /tmp
+
+TARGET SOURCE         FSTYPE OPTIONS
+/tmp   /dev/nvme0n1p5 ext4   rw,relatime
