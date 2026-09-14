@@ -1578,11 +1578,18 @@ métricas e figuras dentro). Modeling dos 36 tiros: 119 s.
 |---|---|---|---|
 | residente (81 GB) | | 6.57 (6.56–6.57) | referência |
 | lz4 | 1.14 | 7.83 (7.68–7.93) | **bit-exata** |
-| zfp 1e-4 | 3.91 | 21.73 (21.70–21.76) | 3.15e-2 do range, Pearson 0.999817 |
-| zfp 1e-6 | 3.68 | 22.51 (22.39–22.60) | 4.84e-4 do range, Pearson 0.99999996 |
-| zfp 1e-9 | 3.23 | 22.72 (22.69–22.77) | 5.01e-7 do range, Pearson 1.000000000 |
+| zfp 1e-4 | 3.91 | 21.73 (21.70–21.76) | 9.9e-3 do range, Pearson 0.99987 |
+| zfp 1e-6 | 3.68 | 22.51 (22.39–22.60) | 1.34e-4 do range, Pearson 0.99999998 |
+| zfp 1e-9 | 3.23 | 22.72 (22.69–22.77) | 1.50e-7 do range, Pearson 1.000000000 |
 | ckpt exato, borda random | | 7.85 (7.84–7.85) | referência do TR |
-| time-reversal, borda random | | 10.54 (10.54–10.55) | 1.65e-2 do range, Pearson 0.999971 |
+| time-reversal, borda random | | 10.54 (10.54–10.55) | 2.30e-3 do range, Pearson 0.9999979 |
+
+**Errata (14/09, noite)**: a primeira versão desta tabela trazia 3.15e-2, 4.84e-4, 5.01e-7 e
+1.65e-2 para os quatro erros, lidos pelo `metrics` do `gate6-imagem.sh` com a heurística
+"len % 8 == 0 → double": a imagem QC é float32 e 200³ × 4 = 32 000 000 bytes também é
+divisível por 8, então o gate leu pares de floats como doubles. O E26 (89³, 2 819 876 bytes)
+não caía nisso. Os valores acima vêm da releitura em float32 (numpy) das mesmas imagens; o
+gate foi corrigido para decidir o tipo pela contagem cúbica de elementos.
 
 Leituras:
 
@@ -1590,15 +1597,13 @@ Leituras:
    todos os níveis) e é mais barato que o time-reversal (10.5 s). O zfp v1 segue 3.4x o
    residente: são 376 chamadas síncronas por tiro a ~40 ms cada, o item 2 da rodada 2
    (caminho zfp persistente) continua sendo o de maior retorno na APU.
-2. **Fidelidade contra o TR**: o veredito do E26 se repete e se amplia. Com a mesma razão
-   bound/pico do registro (1e-4 = 1.52 % do pico de |dobs| aqui, 1.5 % no E26), zfp 1e-4 fica
-   acima do TR (3.15e-2 contra 1.65e-2), zfp 1e-6 fica **34x abaixo** do TR e 1e-9 é
-   numericamente idêntico. O erro relativo de todos os bounds é ~5x maior que no E26 para o
-   mesmo bound absoluto: o campo-fonte nas profundidades imageadas é mais fraco num domínio
-   2.3x maior (espalhamento geométrico), então um bound absoluto fixo vale relativamente mais
-   no fundo. Para o texto: o bound tem de ser dimensionado pela amplitude do campo na zona
-   imageada, não pelo pico do registro; e o TR também piora (1.0e-3 → 1.65e-2), porque a
-   reconstrução acumula erro em 3001 passos em vez de 1501.
+2. **Fidelidade contra o TR**: o veredito do E26 se repete: com a mesma razão bound/pico do
+   registro (1e-4 = 1.52 % do pico de |dobs| aqui, 1.5 % no E26), zfp 1e-4 fica acima do TR
+   (9.9e-3 contra 2.3e-3), zfp 1e-6 fica **17x abaixo** do TR e 1e-9 é numericamente
+   idêntico. Os erros relativos sobem 1.4x a 1.7x em relação ao 89³ para o mesmo bound, e o
+   TR piora 2.3x (3001 passos de reconstrução em vez de 1501). Métrica mais estável que a
+   fração do range (que depende do mute, ver E28 cont.): RMSE relativo ao RMS da imagem,
+   zfp 1e-6 2.2e-4, TR 2.1e-3.
 3. **Memória**: o store comprimido em host pinado fica em 79 GB (lz4) e 103 GB de RSS (zfp,
    pool de pior caso), contra 81 GB residentes no device: na APU nenhum reduz a pegada (nota
    do passo 5 no DESIGN). O que o caso demonstra é a viabilidade do residente como referência
@@ -1684,3 +1689,28 @@ APU, mas de um patamar mais alto) e termina 1.5x acima da MI300A, coerente com a
 discreta contra a memória unificada. Portão de bytes exatos: idêntico ao E18 (o `!!` no
 synth_binary é a diferença conhecida de 9 KB entre o herdado e a linhagem, presente em todas
 as GPUs).
+
+## E28 (cont., 2026-09-14) — Variante com mute maior e fonte mais funda
+
+A pedido do usuário, o mesmo caso com mute de 30 planos (375 m, 15 %) e fonte a 10 células
+(125 m) em vez de 1 (`SRCZ=10`, novos parâmetros do gerador), prefixo `m9`, matriz completa
+de 36 tiros (cadeia rodou de 17:47 a 18:52 no job 612492, que terminou às 19:53 por walltime
+de 9 h). Custo por tiro igual ao m8. Fidelidade (float32, numpy):
+
+| store | max\|err\|/range | RMSE/RMS | Pearson |
+|---|---|---|---|
+| lz4 | 0 (bit-exata) | 0 | 1 |
+| zfp 1e-4 | 2.80e-2 | 6.0e-2 | 0.99821 |
+| zfp 1e-6 | 4.90e-4 | 7.6e-4 | 0.9999997 |
+| zfp 1e-9 | 4.44e-7 | 7.7e-7 | 1.000000000 |
+| time-reversal | 2.58e-3 | 2.5e-3 | 0.999997 |
+
+Leitura: (1) os erros absolutos são os mesmos do m8 (3.7e-5 contra 3.8e-5 no 1e-6), mas o
+range da imagem cai 3.8x (o mute tirou a faixa rasa mais forte), então a fração do range
+sobe 3.7x: confirma que **a fração do range não é métrica comparável entre mutes**; o RMSE
+relativo ao RMS e o Pearson são. (2) O veredito zfp × TR não muda: 1e-4 acima, 1e-6 abaixo
+(5x aqui, 17x no m8), 1e-9 idêntico. (3) Legibilidade: com ganho por profundidade as duas
+variantes mostram as três estruturas; a fonte funda deixa a interface inclinada um pouco
+mais nítida e a faixa rasa some, mas o ganho de exibição é o que faz a diferença, não o mute
+nem a profundidade da fonte. Figuras `fig_rtm_images_big2[_gain][_1e-9]`. Para o artigo: o
+m8 (fonte na superfície, geometria convencional) com ganho de exibição.

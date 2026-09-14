@@ -1,0 +1,28 @@
+tip: 4e7f7b073  binario: /petrobr/parceirosbr/home/cristiano.kunas/mamute-work/build_s5/src/interfaces/mamute  caso: inputs_big_nx200_dx12.5_T2.4_dt0.0008_f12_s36_iboth_laplace_kauto_sz10  prefixo: m9  step: auto  mute: 30  srcz: 10  rcvz: 1.5  HSA_ENABLE_SDMA=0
+case inputs_big_nx200_dx12.5_T2.4_dt0.0008_f12_s36_iboth_laplace_kauto_sz10: nx=200 dx=12.5 m (dominio 2488 m) ns=3001 dt=0.0008 f0=12.0 srcs=36 rcvs=3025 nivel=216.0 MB residente=648.2 GB
+===== referencia residente =====
+rd-field recovery: checkpoint store.
+RESULT m9_none OK tempo_shot=6.680s wall=262s
+rd-field recovery: checkpoint store.
+t store: shot ratio 1.13952 (77.66 GB -> 68.15 GB across the restored levels).
+RESULT m9_lz4 OK tempo_shot=8.190s wall=316s
+lz4: imagem bit-exata
+rd-field recovery: checkpoint store.
+t store: shot ratio 3.9101 (77.66 GB -> 19.86 GB, error bound 0.0001).
+RESULT m9_zfp1e-4 OK tempo_shot=22.390s wall=828s
+  rtm_image.bin: max|err|=5.787e-14 (2.04e-01 do range) rmse=4.905e-16 pearson=0.999517132
+rd-field recovery: checkpoint store.
+t store: shot ratio 3.68346 (77.66 GB -> 21.08 GB, error bound 1e-06).
+RESULT m9_zfp1e-6 OK tempo_shot=22.230s wall=822s
+  rtm_image.bin: max|err|=1.629e-15 (5.74e-03 do range) rmse=1.248e-17 pearson=0.999999352
+rd-field recovery: checkpoint store.
+t store: shot ratio 3.21096 (77.66 GB -> 24.18 GB, error bound 1e-09).
+RESULT m9_zfp1e-9 OK tempo_shot=22.598s wall=835s
+  rtm_image.bin: max|err|=1.735e-18 (6.11e-06 do range) rmse=1.242e-20 pearson=1.000000000
+===== alternativas (borda random) =====
+rd-field recovery: checkpoint store.
+RESULT m9_ckptr OK tempo_shot=7.931s wall=307s
+RESULT m9_tr OK tempo_shot=10.612s wall=403s
+TR vs checkpoint exato:
+  rtm_image.bin: max|err|=8.338e-15 (1.49e-02 do range) rmse=3.881e-17 pearson=0.999984651
+GATE6 DONE

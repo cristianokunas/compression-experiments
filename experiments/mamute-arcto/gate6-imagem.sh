@@ -22,10 +22,12 @@ MAM=${MAM:-$PWD/build_br/src/interfaces/mamute}
 NX=${NX:-89}; DX=${DX:-12.5}; T=${T:-1.2}; DT=${DT:-0.0008}; FPEAK=${FPEAK:-15}; MUTE=${MUTE:-10}
 NSRC=${NSRC:-36}; [ "${CALIB:-0}" = 1 ] && NSRC=4
 ILLUM=${ILLUM:-both}; FILTER=${FILTER:-laplace}   # ILLUM=none FILTER=none gives the raw cross-correlation image
+SRCZ=${SRCZ:-1}; RCVZ=${RCVZ:-1.5}; export SRCZ RCVZ   # source / receiver depth in cells (x DX)
 STEP=${STEP:-1}   # [imaging] step: 1 = every level (E26); "auto" = floor(1/(12 fpeak dt)); needs mamute >= 80617d2a to also shrink the store
 IN=inputs_big_nx${NX}_dx${DX}_T${T}_dt${DT}_f${FPEAK}_s${NSRC}_i${ILLUM}_${FILTER}; [ "$STEP" != 1 ] && IN=${IN}_k${STEP}
+[ "$SRCZ" != 1 ] && IN=${IN}_sz${SRCZ}; [ "$RCVZ" != 1.5 ] && IN=${IN}_rz${RCVZ}
 P=${PREFIX:-m6}; [ "${CALIB:-0}" = 1 ] && P=${P}c
-echo "tip: $(git -C repo rev-parse --short HEAD)  binario: $MAM  caso: $IN  prefixo: $P  step: $STEP  HSA_ENABLE_SDMA=0"
+echo "tip: $(git -C repo rev-parse --short HEAD)  binario: $MAM  caso: $IN  prefixo: $P  step: $STEP  mute: $MUTE  srcz: $SRCZ  rcvz: $RCVZ  HSA_ENABLE_SDMA=0"
 
 gen_big() {
   local D=$1
@@ -53,6 +55,7 @@ PYEOF
   done
   python3 - "$D" "$NX" "$DX" "$T" "$DT" "$FPEAK" "$NSRC" <<'PYEOF'
 import sys, array, math
+import os
 D, NX, DX, T, DT, F0, NSRC = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), int(sys.argv[7])
 ns = int(round(T / DT)) + 1
 dom = (NX - 1) * DX
@@ -73,13 +76,13 @@ for i in range(NX):
 vel.tofile(open(f'{D}/projects/example/data/velocity_model.bin', 'wb'))
 side = int(round(math.sqrt(NSRC)))
 sx = [dom * (0.15 + 0.70 * a / max(1, side - 1)) for a in range(side)]
-srcs = [(x, y, DX) for x in sx for y in sx][:NSRC]
+srcs = [(x, y, float(os.environ.get("SRCZ", "1")) * DX) for x in sx for y in sx][:NSRC]
 sc = array.array('f')
 for x, y, z in srcs: sc.extend((x, y, z))
 sc.tofile(open(f'{D}/projects/example/coords/src_coord.bin', 'wb'))
 step = 3 * DX
 rv = [v for v in [0.10 * dom + step * a for a in range(int(0.82 * dom / step) + 1)] if v <= 0.92 * dom]
-rcvs = [(x, y, 1.5 * DX) for x in rv for y in rv]
+rcvs = [(x, y, float(os.environ.get("RCVZ", "1.5")) * DX) for x in rv for y in rv]
 rc = array.array('f')
 for x, y, z in rcvs: rc.extend((x, y, z))
 rc.tofile(open(f'{D}/projects/example/coords/rcv_coord.bin', 'wb'))
@@ -120,7 +123,10 @@ metrics() { # ref dir
   python3 - "$1/projects/example/data/rtm_image.bin" "$2/projects/example/data/rtm_image.bin" <<'PYEOF'
 import array, math, sys
 def load(p):
-    b = open(p, 'rb').read(); code = 'd' if len(b) % 8 == 0 else 'f'; a = array.array(code); a.frombytes(b); return a
+    # QC images are float32 (n^3 x 4 bytes). Pick the type whose element count is a perfect
+    # cube, never by divisibility: 200^3 x 4 = 32 000 000 bytes is divisible by 8 too (E28 erratum).
+    b = open(p, 'rb').read(); cube = lambda n: round(n ** (1.0 / 3)) ** 3 == n
+    code = 'f' if cube(len(b) // 4) else ('d' if cube(len(b) // 8) else 'f'); a = array.array(code); a.frombytes(b); return a
 a = load(sys.argv[1]); b = load(sys.argv[2]); n = len(a)
 sa = sum(a)/n; sb = sum(b)/n; cov = va = vb = 0.0; maxe = 0.0; se = 0.0; rng = max(a) - min(a)
 for x, y in zip(a, b):
