@@ -1464,3 +1464,41 @@ o que comprimir. Vai para o artigo como ressalva na tabela (razao port -> otimiz
 `comparativo.py` agora imprime as duas razoes. Item para a rodada 2: medir a razao ao longo da
 linhagem no Miranda density (qual peca paga o quanto) e ver se a tabela de 256 ou 512 entradas
 recupera parte sem perder a vazao.
+
+### E26 (cont.) — a mesma matriz na imagem bruta, e o que a metrica "fracao do range" esconde (2026-09-14)
+
+`gate6-imagem.sh` com `ILLUM=none FILTER=none` (prefixo `m6raw_`, mesmos inputs, so a formacao
+da imagem muda: sem normalizacao pela iluminacao e sem Laplaciano; o mute de 10 planos fica).
+Razoes neste caso (log do store): lz4 1.21x; zfp 1e-4 3.90x, 1e-6 3.75x, 1e-9 3.41x. Bound relativo a
+amplitude de pico nos receptores: 1e-4 = 1.5 % do pico aqui, 1.1 % no caso med do E24 (a
+escala do campo e parecida nas duas fixtures).
+
+| forward de | imagem normalizada + Laplaciano | imagem bruta (correlacao) |
+|---|---|---|
+| lz4 | bit-exata | bit-exata |
+| zfp 1e-4 | 7.07e-3 do range, Pearson 0.999850 | 1.40e-2 do range, Pearson 0.999710 |
+| zfp 1e-6 | 8.02e-5, Pearson 0.99999999 | 3.42e-4, Pearson 0.99999994 |
+| zfp 1e-9 | 8.70e-8, Pearson 1.000000000 | 3.51e-7, Pearson 1.000000000 |
+| time-reversal | 1.00e-3, Pearson 0.99999903 | 2.66e-3, Pearson 0.99999146 |
+
+Leituras:
+
+1. **A ordem entre zfp e time-reversal e a mesma nas duas imagens**: 1e-4 fica acima do TR
+   (7x e 5x), 1e-6 fica abaixo (12x e 8x), 1e-9 muito abaixo. O que muda com a formacao da
+   imagem e o valor, nao o veredito. E o veredito difere do caso curto do E24 (onde 1e-4
+   ficava abaixo do TR): com 2.5x mais passos e o dobro de tiros, o erro limitado por nivel
+   acumula mais na correlacao, e o TR, que e determinista, nao piora na mesma proporcao.
+2. **"Fracao do range" depende do mute.** No E24 (sem mute) o range era dominado pela marca da
+   fonte, o que encolhe qualquer erro relativo; aqui o mute tira a marca e o range e o dos
+   refletores. A metrica so e comparavel entre casos com a mesma formacao de imagem. Para o
+   artigo: fixar uma formacao (bruta, com o mute declarado), reportar max|err|/range e Pearson
+   lado a lado, e dizer que o bound e absoluto no campo (1e-4 = 1.5 % do pico registrado).
+3. **Para o caso de uso, a tolerancia que a literatura cita (1e-6 a 1e-9 relativos) e a que
+   sustenta a claim**: 1e-6 ja fica abaixo do TR em qualquer imagem a 3.75x de razao; 1e-9 a
+   3.41x e indistinguivel (Pearson 1.000000000). 1e-4 (3.90x) nao e mais barato o bastante para
+   justificar ficar acima do TR: afrouxar o bound mil vezes (1e-9 -> 1e-6) rende so 3.41x ->
+   3.75x, e mais cem vezes (-> 1e-4) so 3.90x; o zfp fixed-accuracy em campo suave satura
+   perto de 4x nesta grade.
+
+Custo (imagem bruta, sem filtro): residente 0.917 s, lz4 3.57 s, zfp 13.1 a 13.5 s, TR 1.66 s
+por shot; a formacao da imagem nao muda o custo do store.

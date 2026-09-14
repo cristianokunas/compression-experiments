@@ -1,0 +1,43 @@
+border_type = "random"
+wave_manager = "memory"
+gpu_ckpt_compress = "none"
+nx = 89
+ny = 89
+nz = 89
+T = 1.2
+dx = 12.5
+dy = 12.5
+dz = 12.5
+dt = 0.0008
+fpeak = 12
+n_src = 36
+gpu_api = "omp"
+filter_type = "none"
+
+
+
+
+border = 50
+
+
+
+velocity_filename = "data/velocity_model.bin"
+
+
+amplitude = 1
+
+proj_dir = "./projects/example"
+ox = 0.0
+oy = 0.0
+oz = 0.0
+ft_config = "./projects/example/ft/ft.json"
+bounds = "1000.0:3500.0"
+max_fn = 10
+max_iter = 5
+
+
+# Output formation/conditioning. Tables must stay at the end of the file.
+
+[imaging]
+illumination = "none"
+zeroes_nplanes = 10

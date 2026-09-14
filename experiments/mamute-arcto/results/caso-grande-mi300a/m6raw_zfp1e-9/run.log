@@ -1,0 +1,122 @@
+[2026-09-14 12:24:22.232] [[32minfo[0m] [0] Simulation time (T) set to 1.2 s (ns = 1501 time steps, dt = 0.0008 s).
+[2026-09-14 12:24:22.248] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-14 12:24:22.334] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-14 12:24:22.334] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-14 12:24:22.334] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 12:24:22.334] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-14 12:24:22.334] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 12:24:22.340] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-14 12:24:22.340] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-14 12:24:22.375] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0008 s.
+[2026-09-14 12:24:22.375] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 1501 samples (1.2 s).
+[2026-09-14 12:24:22.378] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0008 s.
+[2026-09-14 12:24:22.378] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 1501 samples (1.2 s).
+[2026-09-14 12:24:23.445] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-14 12:24:23.445] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-14 12:24:23.445] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-14 12:24:23.452] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-14 12:24:23.452] [[32minfo[0m] [0] GPU checkpoint store: zfp.
+[2026-09-14 12:24:44.470] [[32minfo[0m] [0] zfp checkpoint store [gpu 0]: 1501 levels of 53.69 MB, absolute error bound 1e-09; device working set 53.69 MB, host pool up to 102.98 GB in 108 pinned pieces.
+[2026-09-14 12:24:44.470] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 8 from fpeak=12 sim_dt=0.0008).
+[2026-09-14 12:24:44.470] [[32minfo[0m] [0] Running RTM.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Number of coordinates: 36 coords.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Trace duration:        1.2 s (1501 samples).
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Number of coordinates: 625 coords.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Number of traces:      625 traces.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0]   Trace duration:        1.2 s (1501 samples).
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] Border size:        625 m.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] Border (x, y, z):   (1737.5, 1737.5, 1737.5) m.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] Grid size w/border: 6751269 cells.
+[2026-09-14 12:24:44.478] [[32minfo[0m] [0] Domain w/border:    (2362.5, 2362.5, 2362.5) m.
+[2026-09-14 12:24:44.479] [[32minfo[0m] [0] Original grid size: 704969 cells.
+[2026-09-14 12:24:44.479] [[32minfo[0m] [0] Original domain:    (1112.5, 1112.5, 1112.5) m.
+[2026-09-14 12:24:44.479] [[32minfo[0m] [0] (dx, dy, dz):       (12.5, 12.5, 12.5) m.
+[2026-09-14 12:24:44.479] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-14 12:24:44.479] [[32minfo[0m] [0] Maximum velocity:   3000 m/s.
+[2026-09-14 12:24:44.479] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 12:24:57.981] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.4067 (78.70 GB -> 23.10 GB, error bound 1e-09).
+[2026-09-14 12:24:57.982] [[32minfo[0m] [0] Processed shot 0, memory=103.82 GB, time=13.503s.
+[2026-09-14 12:25:11.337] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38882 (78.70 GB -> 23.22 GB, error bound 1e-09).
+[2026-09-14 12:25:11.337] [[32minfo[0m] [0] Processed shot 1, memory=103.82 GB, time=13.3545s.
+[2026-09-14 12:25:24.723] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38046 (78.70 GB -> 23.28 GB, error bound 1e-09).
+[2026-09-14 12:25:24.723] [[32minfo[0m] [0] Processed shot 2, memory=103.82 GB, time=13.3853s.
+[2026-09-14 12:25:38.019] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38014 (78.70 GB -> 23.28 GB, error bound 1e-09).
+[2026-09-14 12:25:38.019] [[32minfo[0m] [0] Processed shot 3, memory=103.82 GB, time=13.2956s.
+[2026-09-14 12:25:51.350] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38773 (78.70 GB -> 23.23 GB, error bound 1e-09).
+[2026-09-14 12:25:51.350] [[32minfo[0m] [0] Processed shot 4, memory=103.82 GB, time=13.3303s.
+[2026-09-14 12:26:04.629] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.40477 (78.70 GB -> 23.11 GB, error bound 1e-09).
+[2026-09-14 12:26:04.630] [[32minfo[0m] [0] Processed shot 5, memory=103.82 GB, time=13.2792s.
+[2026-09-14 12:26:17.925] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38855 (78.70 GB -> 23.22 GB, error bound 1e-09).
+[2026-09-14 12:26:17.925] [[32minfo[0m] [0] Processed shot 6, memory=103.82 GB, time=13.2948s.
+[2026-09-14 12:26:31.241] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.37034 (78.70 GB -> 23.35 GB, error bound 1e-09).
+[2026-09-14 12:26:31.241] [[32minfo[0m] [0] Processed shot 7, memory=103.82 GB, time=13.3157s.
+[2026-09-14 12:26:44.571] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.36176 (78.70 GB -> 23.41 GB, error bound 1e-09).
+[2026-09-14 12:26:44.571] [[32minfo[0m] [0] Processed shot 8, memory=103.82 GB, time=13.3288s.
+[2026-09-14 12:26:57.852] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.36139 (78.70 GB -> 23.41 GB, error bound 1e-09).
+[2026-09-14 12:26:57.852] [[32minfo[0m] [0] Processed shot 9, memory=103.82 GB, time=13.2806s.
+[2026-09-14 12:27:11.184] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.36927 (78.70 GB -> 23.36 GB, error bound 1e-09).
+[2026-09-14 12:27:11.184] [[32minfo[0m] [0] Processed shot 10, memory=103.82 GB, time=13.3313s.
+[2026-09-14 12:27:24.467] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38657 (78.70 GB -> 23.24 GB, error bound 1e-09).
+[2026-09-14 12:27:24.467] [[32minfo[0m] [0] Processed shot 11, memory=103.82 GB, time=13.2823s.
+[2026-09-14 12:27:37.749] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.37921 (78.70 GB -> 23.29 GB, error bound 1e-09).
+[2026-09-14 12:27:37.750] [[32minfo[0m] [0] Processed shot 12, memory=103.82 GB, time=13.2822s.
+[2026-09-14 12:27:50.996] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.36041 (78.70 GB -> 23.42 GB, error bound 1e-09).
+[2026-09-14 12:27:50.996] [[32minfo[0m] [0] Processed shot 13, memory=103.82 GB, time=13.2462s.
+[2026-09-14 12:28:04.299] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.35102 (78.70 GB -> 23.48 GB, error bound 1e-09).
+[2026-09-14 12:28:04.299] [[32minfo[0m] [0] Processed shot 14, memory=103.82 GB, time=13.3019s.
+[2026-09-14 12:28:17.607] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.35072 (78.70 GB -> 23.49 GB, error bound 1e-09).
+[2026-09-14 12:28:17.608] [[32minfo[0m] [0] Processed shot 15, memory=103.82 GB, time=13.3081s.
+[2026-09-14 12:28:30.945] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.35921 (78.70 GB -> 23.43 GB, error bound 1e-09).
+[2026-09-14 12:28:30.946] [[32minfo[0m] [0] Processed shot 16, memory=103.82 GB, time=13.3373s.
+[2026-09-14 12:28:44.216] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.37719 (78.70 GB -> 23.30 GB, error bound 1e-09).
+[2026-09-14 12:28:44.216] [[32minfo[0m] [0] Processed shot 17, memory=103.82 GB, time=13.2695s.
+[2026-09-14 12:28:57.530] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.37803 (78.70 GB -> 23.30 GB, error bound 1e-09).
+[2026-09-14 12:28:57.530] [[32minfo[0m] [0] Processed shot 18, memory=103.82 GB, time=13.3138s.
+[2026-09-14 12:29:10.784] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.35916 (78.70 GB -> 23.43 GB, error bound 1e-09).
+[2026-09-14 12:29:10.785] [[32minfo[0m] [0] Processed shot 19, memory=103.82 GB, time=13.254s.
+[2026-09-14 12:29:24.075] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.34943 (78.70 GB -> 23.50 GB, error bound 1e-09).
+[2026-09-14 12:29:24.075] [[32minfo[0m] [0] Processed shot 20, memory=103.82 GB, time=13.2899s.
+[2026-09-14 12:29:37.355] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.34905 (78.70 GB -> 23.50 GB, error bound 1e-09).
+[2026-09-14 12:29:37.355] [[32minfo[0m] [0] Processed shot 21, memory=103.82 GB, time=13.2794s.
+[2026-09-14 12:29:50.699] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.35801 (78.70 GB -> 23.44 GB, error bound 1e-09).
+[2026-09-14 12:29:50.699] [[32minfo[0m] [0] Processed shot 22, memory=103.82 GB, time=13.3435s.
+[2026-09-14 12:30:03.983] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.37598 (78.70 GB -> 23.31 GB, error bound 1e-09).
+[2026-09-14 12:30:03.983] [[32minfo[0m] [0] Processed shot 23, memory=103.82 GB, time=13.2834s.
+[2026-09-14 12:30:17.287] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38553 (78.70 GB -> 23.25 GB, error bound 1e-09).
+[2026-09-14 12:30:17.287] [[32minfo[0m] [0] Processed shot 24, memory=103.82 GB, time=13.3034s.
+[2026-09-14 12:30:30.566] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.3672 (78.70 GB -> 23.37 GB, error bound 1e-09).
+[2026-09-14 12:30:30.567] [[32minfo[0m] [0] Processed shot 25, memory=103.82 GB, time=13.2787s.
+[2026-09-14 12:30:43.898] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.358 (78.70 GB -> 23.44 GB, error bound 1e-09).
+[2026-09-14 12:30:43.898] [[32minfo[0m] [0] Processed shot 26, memory=103.82 GB, time=13.3313s.
+[2026-09-14 12:30:57.192] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.35767 (78.70 GB -> 23.44 GB, error bound 1e-09).
+[2026-09-14 12:30:57.192] [[32minfo[0m] [0] Processed shot 27, memory=103.82 GB, time=13.2927s.
+[2026-09-14 12:31:10.505] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.36609 (78.70 GB -> 23.38 GB, error bound 1e-09).
+[2026-09-14 12:31:10.505] [[32minfo[0m] [0] Processed shot 28, memory=103.82 GB, time=13.3124s.
+[2026-09-14 12:31:23.763] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38354 (78.70 GB -> 23.26 GB, error bound 1e-09).
+[2026-09-14 12:31:23.763] [[32minfo[0m] [0] Processed shot 29, memory=103.82 GB, time=13.2579s.
+[2026-09-14 12:31:37.028] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.40226 (78.70 GB -> 23.13 GB, error bound 1e-09).
+[2026-09-14 12:31:37.028] [[32minfo[0m] [0] Processed shot 30, memory=103.82 GB, time=13.2639s.
+[2026-09-14 12:31:50.265] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38407 (78.70 GB -> 23.26 GB, error bound 1e-09).
+[2026-09-14 12:31:50.265] [[32minfo[0m] [0] Processed shot 31, memory=103.82 GB, time=13.237s.
+[2026-09-14 12:32:03.575] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.3755 (78.70 GB -> 23.31 GB, error bound 1e-09).
+[2026-09-14 12:32:03.575] [[32minfo[0m] [0] Processed shot 32, memory=103.82 GB, time=13.3094s.
+[2026-09-14 12:32:16.820] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.37517 (78.70 GB -> 23.32 GB, error bound 1e-09).
+[2026-09-14 12:32:16.820] [[32minfo[0m] [0] Processed shot 33, memory=103.82 GB, time=13.244s.
+[2026-09-14 12:32:30.104] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.38304 (78.70 GB -> 23.26 GB, error bound 1e-09).
+[2026-09-14 12:32:30.104] [[32minfo[0m] [0] Processed shot 34, memory=103.82 GB, time=13.2834s.
+[2026-09-14 12:32:43.347] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.40028 (78.70 GB -> 23.14 GB, error bound 1e-09).
+[2026-09-14 12:32:43.348] [[32minfo[0m] [0] Processed shot 35, memory=103.82 GB, time=13.2428s.
+[2026-09-14 12:32:43.349] [[32minfo[0m] [0] Writing RTM image to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/m6raw_zfp1e-9/./projects/example/data/rtm_image.bin".
+Total execution time: 501.324 seconds.
