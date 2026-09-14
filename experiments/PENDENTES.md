@@ -1,5 +1,8 @@
 # Pendências (registradas em 2026-09-09, sem acesso aos nós)
 
+Atualização 2026-09-14: a matriz completa do que temos e do que falta por arquitetura, com o
+que alocar em cada nó, está em `paper-arcto-optim/pdp2027/COMPLETUDE.md`.
+
 Ordem: o que destrava o artigo PDP2027 primeiro, depois o que fecha a tese.
 
 ## A. Artigo PDP2027 (prazo: resumo 19/10/2026, artigo 26/10/2026, 8 páginas IEEE, duplo-cego)
