@@ -21,7 +21,8 @@ export LD_LIBRARY_PATH=$ARCTO_LIBD:$ROCM_PATH/lib:${LD_LIBRARY_PATH:-}
 MAM=$PWD/build_br/src/interfaces/mamute
 NX=${NX:-89}; DX=${DX:-12.5}; T=${T:-1.2}; DT=${DT:-0.0008}; FPEAK=${FPEAK:-15}; MUTE=${MUTE:-10}
 NSRC=${NSRC:-36}; [ "${CALIB:-0}" = 1 ] && NSRC=4
-IN=inputs_big_nx${NX}_dx${DX}_T${T}_dt${DT}_f${FPEAK}_s${NSRC}
+ILLUM=${ILLUM:-both}; FILTER=${FILTER:-laplace}   # ILLUM=none FILTER=none gives the raw cross-correlation image
+IN=inputs_big_nx${NX}_dx${DX}_T${T}_dt${DT}_f${FPEAK}_s${NSRC}_i${ILLUM}_${FILTER}
 P=${PREFIX:-m6}; [ "${CALIB:-0}" = 1 ] && P=${P}c
 echo "tip: $(git -C repo rev-parse --short HEAD)  caso: $IN  prefixo: $P  HSA_ENABLE_SDMA=0"
 
@@ -32,17 +33,18 @@ gen_big() {
   cp repo/projects/quick-start/rtm/*.toml repo/projects/quick-start/rtm/*.json "$D/" 2>/dev/null || true
   for f in "$D"/*.toml; do
     # drop the scalar keys we set, and the whole [imaging] table (rewritten below for rtm.toml)
-    python3 - "$f" "$NX" "$DX" "$T" "$DT" "$FPEAK" "$NSRC" "$MUTE" <<'PYEOF'
+    python3 - "$f" "$NX" "$DX" "$T" "$DT" "$FPEAK" "$NSRC" "$MUTE" "$ILLUM" "$FILTER" <<'PYEOF'
 import sys, re
-p, NX, DX, T, DT, F0, NSRC, MUTE = sys.argv[1:]
+p, NX, DX, T, DT, F0, NSRC, MUTE, ILLUM, FILTER = sys.argv[1:]
 s = open(p).read()
 s = re.sub(r'\n\[imaging\][^\[]*', '\n', s, flags=re.S)
-s = re.sub(r'^\s*(nx|ny|nz|T|dx|dy|dz|dt|fpeak|n_src|border_type|gpu_api|zeroes_nplanes)\s*=.*$', '', s, flags=re.M)
+s = re.sub(r'^\s*(nx|ny|nz|T|dx|dy|dz|dt|fpeak|n_src|border_type|gpu_api|zeroes_nplanes|filter_type)\s*=.*$', '', s, flags=re.M)
 head = (f'nx = {NX}\nny = {NX}\nnz = {NX}\nT = {T}\ndx = {DX}\ndy = {DX}\ndz = {DX}\ndt = {DT}\nfpeak = {F0}\nn_src = {NSRC}\n'
         'border_type = "damping"\ngpu_api = "omp"\n')
 tail = ''
 if p.endswith('rtm.toml'):
-    tail = f'\n[imaging]\nillumination = "both"\nzeroes_nplanes = {MUTE}\n'
+    head += f'filter_type = "{FILTER}"\n'
+    tail = f'\n[imaging]\nillumination = "{ILLUM}"\nzeroes_nplanes = {MUTE}\n'
 open(p, 'w').write(head + s + tail)
 PYEOF
   done
