@@ -173,7 +173,7 @@ do device (20 GB) para o host (135 GB de GTT). Para a pegada escalar com a razã
 é preciso um pool compacto (arena append-only pelos tamanhos reais, com reserva de
 transbordo), extensão do item 3 da rodada 2. Fica registrado; não entra no artigo.
 
-## Passo 6 (plano de 14/09, ordem aprovada: depois do passo 5): store em disco
+## Passo 6 (implementado em 14/09, mamute 7458158b; gates pendentes): store em disco
 
 **Por quê.** O caminho CPU do mamute já escreve checkpoints em disco (`ManageWavefieldMD`:
 os primeiros níveis em RAM pelo orçamento `memory`, o resto anexado cru em
@@ -212,3 +212,18 @@ s/shot (mediana e IQR sobre os tiros), tempo de escrita e leitura separados do t
 codec, no lunaris (NVMe local `/ssd`) e na MI300A (Lustre `/petrobr`, comportamento diferente;
 medir os dois e dizer qual fs é). Estimativa: 3 a 5 dias com gates e medição. Entra no PDP só
 se estiver medido até 10/10; senão é capítulo da tese.
+
+**Como ficou (7458158b).** Não é uma classe nova: é um *placement* do store batched
+(`gpu_ckpt_place = host|disk`, `gpu_ckpt_dir`, `gpu_ckpt_ring`), mais o codec `raw`
+(`gpu_ckpt_compress = raw`): o mesmo staging e o mesmo pool ou anel, com os bytes do nível como
+estão. Assim a referência crua existe nos dois lugares (spill para host; raw em disco) e cada
+codec é lido contra ela. No forward em disco: codec na stream, `hipStreamSynchronize` (os
+tamanhos só existem depois do codec), prefixo dos tamanhos no host, kernel OMP-offload de
+compactação (`is_device_ptr`, um team por chunk) para `d_compact`, D2H só dos bytes
+compactados para um slot livre do anel pinado, e uma thread escritora faz `pwrite` do nível no
+seu *extent* do arquivo (um arquivo por GPU e processo, reescrito a cada tiro). No backward:
+`pread` para o slot 0 do anel, H2D, ponteiros por chunk a partir do prefixo, descompressão
+direto do layout compacto. Antes da primeira leitura: `fdatasync` e `POSIX_FADV_DONTNEED`,
+para as leituras medirem o dispositivo e não o page cache. O log por tiro traz bytes e
+segundos escritos e lidos. Zfp em disco ainda não (rejeitado na configuração). Gates em
+`gate8-disco.sh` (med: raw host, raw disco, lz4 e snappy em disco, todos contra o residente).
