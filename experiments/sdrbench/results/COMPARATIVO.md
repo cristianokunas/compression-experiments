@@ -5,23 +5,23 @@ Refs: baseline `a2902c6` (baseline/post-hipify-2026-08) vs otimizado `5c60be3` (
 
 ## RX 7900 XT (gfx1100, wave32)
 
-| campo | codec | ratio | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| miranda_density | lz4 | 1.41 | 4.58 | 8.55 | **x1.87** | 25.32 | 21.79 | x0.86 |
-| miranda_density | snappy | 1.62 | 4.59 | 4.58 | **x1.00** | 23.75 | 26.20 | x1.10 |
-| miranda_density | cascaded | 1.00 | 59.90 | 135.96 | **x2.27** | 204.10 | 221.15 | x1.08 |
-| miranda_pressure | lz4 | 1.00 | 7.30 | 32.02 | **x4.39** | 193.56 | 246.35 | x1.27 |
-| miranda_pressure | snappy | 0.99 | 26.49 | 26.50 | **x1.00** | 103.98 | 144.45 | x1.39 |
-| miranda_pressure | cascaded | 1.00 | 59.19 | 132.44 | **x2.24** | 295.70 | 284.11 | x0.96 |
-| miranda_velocityx | lz4 | 1.00 | 7.43 | 31.61 | **x4.26** | 208.17 | 248.30 | x1.19 |
-| miranda_velocityx | snappy | 0.99 | 26.60 | 26.60 | **x1.00** | 104.51 | 145.45 | x1.39 |
-| miranda_velocityx | cascaded | 1.00 | 59.17 | 132.68 | **x2.24** | 295.54 | 287.08 | x0.97 |
-| nyx_baryon_density | lz4 | 1.00 | 7.56 | 35.12 | **x4.65** | 192.18 | 229.88 | x1.20 |
-| nyx_baryon_density | snappy | 0.99 | 26.95 | 26.96 | **x1.00** | 88.57 | 123.18 | x1.39 |
-| nyx_baryon_density | cascaded | 1.00 | 57.94 | 134.89 | **x2.33** | 288.56 | 280.17 | x0.97 |
-| tti_wavefield | lz4 | 1.04 | 7.31 | 36.64 | **x5.01** | 133.76 | 194.69 | x1.46 |
-| tti_wavefield | snappy | 1.03 | 26.31 | 26.35 | **x1.00** | 75.89 | 98.95 | x1.30 |
-| tti_wavefield | cascaded | 1.03 | 60.63 | 133.98 | **x2.21** | 173.96 | 253.59 | x1.46 |
+| campo | codec | ratio base | ratio otim | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| miranda_density | lz4 | 1.61 | 1.41 | 4.58 | 8.55 | **x1.87** | 25.32 | 21.79 | x0.86 |
+| miranda_density | snappy | 1.62 | 1.62 | 4.59 | 4.58 | **x1.00** | 23.75 | 26.20 | x1.10 |
+| miranda_density | cascaded | 1.00 | 1.00 | 59.90 | 135.96 | **x2.27** | 204.10 | 221.15 | x1.08 |
+| miranda_pressure | lz4 | 1.00 | 1.00 | 7.30 | 32.02 | **x4.39** | 193.56 | 246.35 | x1.27 |
+| miranda_pressure | snappy | 0.99 | 0.99 | 26.49 | 26.50 | **x1.00** | 103.98 | 144.45 | x1.39 |
+| miranda_pressure | cascaded | 1.00 | 1.00 | 59.19 | 132.44 | **x2.24** | 295.70 | 284.11 | x0.96 |
+| miranda_velocityx | lz4 | 1.00 | 1.00 | 7.43 | 31.61 | **x4.26** | 208.17 | 248.30 | x1.19 |
+| miranda_velocityx | snappy | 0.99 | 0.99 | 26.60 | 26.60 | **x1.00** | 104.51 | 145.45 | x1.39 |
+| miranda_velocityx | cascaded | 1.00 | 1.00 | 59.17 | 132.68 | **x2.24** | 295.54 | 287.08 | x0.97 |
+| nyx_baryon_density | lz4 | 1.00 | 1.00 | 7.56 | 35.12 | **x4.65** | 192.18 | 229.88 | x1.20 |
+| nyx_baryon_density | snappy | 0.99 | 0.99 | 26.95 | 26.96 | **x1.00** | 88.57 | 123.18 | x1.39 |
+| nyx_baryon_density | cascaded | 1.00 | 1.00 | 57.94 | 134.89 | **x2.33** | 288.56 | 280.17 | x0.97 |
+| tti_wavefield | lz4 | 1.04 | 1.04 | 7.31 | 36.64 | **x5.01** | 133.76 | 194.69 | x1.46 |
+| tti_wavefield | snappy | 1.03 | 1.03 | 26.31 | 26.35 | **x1.00** | 75.89 | 98.95 | x1.30 |
+| tti_wavefield | cascaded | 1.03 | 1.03 | 60.63 | 133.98 | **x2.21** | 173.96 | 253.59 | x1.46 |
 
 ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
@@ -45,23 +45,23 @@ ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
 ## MI210 (gfx90a, wave64)
 
-| campo | codec | ratio | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| miranda_density | lz4 | 1.36 | 1.17 | 4.55 | **x3.88** | 12.28 | 10.00 | x0.81 |
-| miranda_density | snappy | 1.62 | 2.76 | 2.76 | **x1.00** | 16.56 | 17.98 | x1.09 |
-| miranda_density | cascaded | 1.00 | 32.89 | 114.68 | **x3.49** | 170.77 | 260.77 | x1.53 |
-| miranda_pressure | lz4 | 1.00 | 2.23 | 67.40 | **x30.21** | 110.84 | 179.45 | x1.62 |
-| miranda_pressure | snappy | 0.99 | 25.31 | 25.22 | **x1.00** | 111.98 | 128.88 | x1.15 |
-| miranda_pressure | cascaded | 1.00 | 32.43 | 112.54 | **x3.47** | 199.84 | 268.58 | x1.34 |
-| miranda_velocityx | lz4 | 1.00 | 2.27 | 70.77 | **x31.23** | 107.70 | 191.36 | x1.78 |
-| miranda_velocityx | snappy | 0.99 | 25.47 | 25.34 | **x0.99** | 113.51 | 131.69 | x1.16 |
-| miranda_velocityx | cascaded | 1.00 | 32.40 | 112.57 | **x3.47** | 200.63 | 265.44 | x1.32 |
-| nyx_baryon_density | lz4 | 1.00 | 2.32 | 79.87 | **x34.41** | 124.32 | 218.49 | x1.76 |
-| nyx_baryon_density | snappy | 0.99 | 26.45 | 26.35 | **x1.00** | 119.21 | 138.60 | x1.16 |
-| nyx_baryon_density | cascaded | 1.00 | 33.42 | 116.04 | **x3.47** | 238.47 | 325.08 | x1.36 |
-| tti_wavefield | lz4 | 1.04 | 2.38 | 64.96 | **x27.32** | 101.73 | 167.30 | x1.64 |
-| tti_wavefield | snappy | 1.03 | 25.37 | 25.30 | **x1.00** | 99.59 | 114.32 | x1.15 |
-| tti_wavefield | cascaded | 1.03 | 35.18 | 110.12 | **x3.13** | 225.31 | 334.81 | x1.49 |
+| campo | codec | ratio base | ratio otim | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| miranda_density | lz4 | 1.61 | 1.36 | 1.17 | 4.55 | **x3.88** | 12.28 | 10.00 | x0.81 |
+| miranda_density | snappy | 1.62 | 1.62 | 2.76 | 2.76 | **x1.00** | 16.56 | 17.98 | x1.09 |
+| miranda_density | cascaded | 1.00 | 1.00 | 32.89 | 114.68 | **x3.49** | 170.77 | 260.77 | x1.53 |
+| miranda_pressure | lz4 | 1.00 | 1.00 | 2.23 | 67.40 | **x30.21** | 110.84 | 179.45 | x1.62 |
+| miranda_pressure | snappy | 0.99 | 0.99 | 25.31 | 25.22 | **x1.00** | 111.98 | 128.88 | x1.15 |
+| miranda_pressure | cascaded | 1.00 | 1.00 | 32.43 | 112.54 | **x3.47** | 199.84 | 268.58 | x1.34 |
+| miranda_velocityx | lz4 | 1.00 | 1.00 | 2.27 | 70.77 | **x31.23** | 107.70 | 191.36 | x1.78 |
+| miranda_velocityx | snappy | 0.99 | 0.99 | 25.47 | 25.34 | **x0.99** | 113.51 | 131.69 | x1.16 |
+| miranda_velocityx | cascaded | 1.00 | 1.00 | 32.40 | 112.57 | **x3.47** | 200.63 | 265.44 | x1.32 |
+| nyx_baryon_density | lz4 | 1.00 | 1.00 | 2.32 | 79.87 | **x34.41** | 124.32 | 218.49 | x1.76 |
+| nyx_baryon_density | snappy | 0.99 | 0.99 | 26.45 | 26.35 | **x1.00** | 119.21 | 138.60 | x1.16 |
+| nyx_baryon_density | cascaded | 1.00 | 1.00 | 33.42 | 116.04 | **x3.47** | 238.47 | 325.08 | x1.36 |
+| tti_wavefield | lz4 | 1.04 | 1.04 | 2.38 | 64.96 | **x27.32** | 101.73 | 167.30 | x1.64 |
+| tti_wavefield | snappy | 1.03 | 1.03 | 25.37 | 25.30 | **x1.00** | 99.59 | 114.32 | x1.15 |
+| tti_wavefield | cascaded | 1.03 | 1.03 | 35.18 | 110.12 | **x3.13** | 225.31 | 334.81 | x1.49 |
 
 ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
@@ -85,23 +85,23 @@ ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
 ## MI50 (gfx906, wave64)
 
-| campo | codec | ratio | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| miranda_density | lz4 | 1.36 | 0.65 | 0.85 | **x1.31** | 6.20 | 3.39 | x0.55 |
-| miranda_density | snappy | 1.62 | 1.71 | 1.71 | **x1.00** | 6.85 | 8.57 | x1.25 |
-| miranda_density | cascaded | 1.00 | 18.42 | 45.29 | **x2.46** | 96.12 | 92.36 | x0.96 |
-| miranda_pressure | lz4 | 1.00 | 2.20 | 26.48 | **x12.03** | 81.70 | 120.72 | x1.48 |
-| miranda_pressure | snappy | 0.99 | 15.08 | 14.99 | **x0.99** | 44.41 | 57.10 | x1.29 |
-| miranda_pressure | cascaded | 1.00 | 18.25 | 44.38 | **x2.43** | 150.48 | 163.05 | x1.08 |
-| miranda_velocityx | lz4 | 1.00 | 2.32 | 28.97 | **x12.51** | 77.85 | 106.73 | x1.37 |
-| miranda_velocityx | snappy | 0.99 | 15.11 | 15.02 | **x0.99** | 44.58 | 58.22 | x1.31 |
-| miranda_velocityx | cascaded | 1.00 | 18.23 | 44.37 | **x2.43** | 145.18 | 160.04 | x1.10 |
-| nyx_baryon_density | lz4 | 1.00 | 2.43 | 31.38 | **x12.91** | 89.65 | 117.47 | x1.31 |
-| nyx_baryon_density | snappy | 0.99 | 15.85 | 15.73 | **x0.99** | 48.00 | 60.82 | x1.27 |
-| nyx_baryon_density | cascaded | 1.00 | 19.02 | 46.86 | **x2.46** | 160.03 | 173.13 | x1.08 |
-| tti_wavefield | lz4 | 1.04 | 2.43 | 26.34 | **x10.83** | 70.24 | 95.15 | x1.35 |
-| tti_wavefield | snappy | 1.03 | 15.35 | 15.28 | **x1.00** | 40.62 | 53.39 | x1.31 |
-| tti_wavefield | cascaded | 1.03 | 20.12 | 45.69 | **x2.27** | 112.76 | 123.83 | x1.10 |
+| campo | codec | ratio base | ratio otim | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| miranda_density | lz4 | 1.61 | 1.36 | 0.65 | 0.85 | **x1.31** | 6.20 | 3.39 | x0.55 |
+| miranda_density | snappy | 1.62 | 1.62 | 1.71 | 1.71 | **x1.00** | 6.85 | 8.57 | x1.25 |
+| miranda_density | cascaded | 1.00 | 1.00 | 18.42 | 45.29 | **x2.46** | 96.12 | 92.36 | x0.96 |
+| miranda_pressure | lz4 | 1.00 | 1.00 | 2.20 | 26.48 | **x12.03** | 81.70 | 120.72 | x1.48 |
+| miranda_pressure | snappy | 0.99 | 0.99 | 15.08 | 14.99 | **x0.99** | 44.41 | 57.10 | x1.29 |
+| miranda_pressure | cascaded | 1.00 | 1.00 | 18.25 | 44.38 | **x2.43** | 150.48 | 163.05 | x1.08 |
+| miranda_velocityx | lz4 | 1.00 | 1.00 | 2.32 | 28.97 | **x12.51** | 77.85 | 106.73 | x1.37 |
+| miranda_velocityx | snappy | 0.99 | 0.99 | 15.11 | 15.02 | **x0.99** | 44.58 | 58.22 | x1.31 |
+| miranda_velocityx | cascaded | 1.00 | 1.00 | 18.23 | 44.37 | **x2.43** | 145.18 | 160.04 | x1.10 |
+| nyx_baryon_density | lz4 | 1.00 | 1.00 | 2.43 | 31.38 | **x12.91** | 89.65 | 117.47 | x1.31 |
+| nyx_baryon_density | snappy | 0.99 | 0.99 | 15.85 | 15.73 | **x0.99** | 48.00 | 60.82 | x1.27 |
+| nyx_baryon_density | cascaded | 1.00 | 1.00 | 19.02 | 46.86 | **x2.46** | 160.03 | 173.13 | x1.08 |
+| tti_wavefield | lz4 | 1.04 | 1.04 | 2.43 | 26.34 | **x10.83** | 70.24 | 95.15 | x1.35 |
+| tti_wavefield | snappy | 1.03 | 1.03 | 15.35 | 15.28 | **x1.00** | 40.62 | 53.39 | x1.31 |
+| tti_wavefield | cascaded | 1.03 | 1.03 | 20.12 | 45.69 | **x2.27** | 112.76 | 123.83 | x1.10 |
 
 ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
@@ -119,4 +119,32 @@ ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 | miranda_pressure | zfp-rate16 | 2.00 | 160.06 | 9.26 | 9.35 | 8.82 | 8.83 |
 | miranda_velocityx | zfp-rate16 | 2.00 | 165.91 | 9.60 | 9.63 | 9.09 | 9.05 |
 | nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 9.97 | 10.02 | 8.39 | 8.43 |
+
+## MI300A (gfx942, wave64)
+
+| campo | codec | ratio base | ratio otim | comp base | comp otim | ganho | decomp base | decomp otim | ganho |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| miranda_density | lz4 | 1.61 | 1.36 | 3.37 | 16.31 | **x4.83** | 28.51 | 23.42 | x0.82 |
+| miranda_density | snappy | 1.62 | 1.62 | 7.49 | 7.62 | **x1.02** | 41.78 | 45.31 | x1.08 |
+| miranda_density | cascaded | 1.00 | 1.00 | 85.56 | 343.04 | **x4.01** | 456.54 | 709.68 | x1.55 |
+| miranda_pressure | lz4 | 1.00 | 1.00 | 11.75 | 158.29 | **x13.47** | 393.87 | 781.08 | x1.98 |
+| miranda_pressure | snappy | 0.99 | 0.99 | 70.16 | 70.46 | **x1.00** | 263.51 | 327.63 | x1.24 |
+| miranda_pressure | cascaded | 1.00 | 1.00 | 84.42 | 339.36 | **x4.02** | 651.51 | 1025.60 | x1.57 |
+| nyx_baryon_density | lz4 | 1.00 | 1.00 | 13.41 | 178.14 | **x13.28** | 484.00 | 737.57 | x1.52 |
+| nyx_baryon_density | snappy | 0.99 | 0.99 | 73.17 | 73.15 | **x1.00** | 272.21 | 308.93 | x1.13 |
+| nyx_baryon_density | cascaded | 1.00 | 1.00 | 94.61 | 363.17 | **x3.84** | 545.39 | 691.82 | x1.27 |
+
+ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
+
+| campo | config | ratio | PSNR (dB) | comp base | comp otim | decomp base | decomp otim |
+|---|---|---:|---:|---:|---:|---:|---:|
+| miranda_density | zfp-acc1e-2 | 15.62 | 78.60 | 17.00 | 17.70 | 125.20 | 128.97 |
+| miranda_pressure | zfp-acc1e-2 | 21.43 | 79.49 | 17.81 | 18.10 | 146.47 | 147.86 |
+| nyx_baryon_density | zfp-acc1e-2 | 5.58 | 72.50 | 16.61 | 15.77 | 77.66 | 75.45 |
+| miranda_density | zfp-acc1e-4 | 9.30 | 117.98 | 17.29 | 17.66 | 95.71 | 96.27 |
+| miranda_pressure | zfp-acc1e-4 | 10.84 | 117.77 | 17.08 | 16.97 | 105.56 | 104.27 |
+| nyx_baryon_density | zfp-acc1e-4 | 2.73 | 108.59 | 15.28 | 15.40 | 44.11 | 44.19 |
+| miranda_density | zfp-rate16 | 2.00 | 157.65 | 30.31 | 31.38 | 29.65 | 30.58 |
+| miranda_pressure | zfp-rate16 | 2.00 | 160.06 | 29.28 | 30.07 | 30.17 | 31.87 |
+| nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 30.23 | 33.07 | 32.01 | 35.26 |
 

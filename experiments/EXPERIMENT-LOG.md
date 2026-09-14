@@ -1439,3 +1439,28 @@ Tres leituras:
 
 Custo: a APU faz o residente a 1.0 s por shot; lz4 3.7x e zfp 14x na v1 sincrona (o zfp e
 insensivel ao knob do SDMA, ver E25; o caminho persistente do wrapper e o item 2 da rodada 2).
+
+### E19 (fecho 2) — a coluna MI300A e a razao que o comparativo escondia (2026-09-14)
+
+Coluna gfx942 medida no sdumont2nd4010 (job 612492), container 7.0.1, mesmo `sdrbench-run.sh`,
+30 reps, sobre os tres campos que chegaram inteiros do lunaris com sha256 identico ao do E19
+(Miranda densidade e pressao, Nyx); velocity x e TTI ficam para quando o lunaris voltar
+(`--only`). Dados em `experiments/sdrbench/results/run1-gfx942/`; `COMPARATIVO.md` regenerado
+com as quatro GPUs.
+
+MI300A, compressao port -> otimizado (GB/s): LZ4 pressao 11.8 -> 158 (13.5x), Nyx 13.4 -> 178
+(13.3x), densidade 3.4 -> 16.3 (4.8x); cascaded 84-95 -> 339-363 (4.0x); snappy paridade (7.5,
+70, 73). Descompressao: LZ4 x2.0 (pressao), x1.5 (Nyx), x0.82 (densidade); cascaded x1.3-1.6;
+snappy x1.1-1.2. ZFP: mesmas razoes e PSNR das outras GPUs (o bitstream nao depende da GPU).
+
+**A razao que o comparativo escondia.** A tabela do E19 tinha uma coluna de razao so, a do
+build otimizado. Lendo os CSVs por ref: em **todas as GPUs o LZ4 otimizado perde razao no
+Miranda density, o unico campo com redundancia real: 1.61 no port contra 1.41 no wave32 e 1.36
+no wave64**. Nos outros campos (razao 1.00 a 1.04) e nos outros codecs nada muda, e o snappy
+segue em 1.62 na densidade. O "custo de razao +0.0075 %" do E08 valia para o tamanho da tabela
+sozinho, sobre fixtures sem redundancia de longo alcance; a linhagem inteira (tabela pequena
+mais a reescrita do twin-scan e a claim table) troca 12 a 15 % de razao por velocidade onde ha
+o que comprimir. Vai para o artigo como ressalva na tabela (razao port -> otimizado) e no texto;
+`comparativo.py` agora imprime as duas razoes. Item para a rodada 2: medir a razao ao longo da
+linhagem no Miranda density (qual peca paga o quanto) e ver se a tabela de 256 ou 512 entradas
+recupera parte sem perder a vazao.

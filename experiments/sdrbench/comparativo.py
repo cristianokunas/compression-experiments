@@ -30,14 +30,14 @@ for spec in sys.argv[1:]:
     fields = sorted({t.split("_", 2)[2] for t in med})
     codecs = ["lz4", "snappy", "cascaded"]
     print(f"## {gpu}\n")
-    print("| campo | codec | ratio | comp base | comp otim | ganho | decomp base | decomp otim | ganho |")
-    print("|---|---|---|---:|---:|---:|---:|---:|---:|")
+    print("| campo | codec | ratio base | ratio otim | comp base | comp otim | ganho | decomp base | decomp otim | ganho |")
+    print("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for f in fields:
         for c in codecs:
             tb, to = f"{BASE}_{c}_{f}", f"{OPT}_{c}_{f}"
             if tb not in med or to not in med: continue
             (cb, db), (co, do_) = med[tb], med[to]
-            print(f"| {f} | {c} | {ratio(OPT, c, f)} | {cb:.2f} | {co:.2f} | **x{co/cb:.2f}** | {db:.2f} | {do_:.2f} | x{do_/db:.2f} |")
+            print(f"| {f} | {c} | {ratio(BASE, c, f)} | {ratio(OPT, c, f)} | {cb:.2f} | {co:.2f} | **x{co/cb:.2f}** | {db:.2f} | {do_:.2f} | x{do_/db:.2f} |")
     zs = sorted(glob.glob(os.path.join(d, f"{OPT}_zfp-*_*.csv")))
     if zs:
         print(f"\nZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):\n")
