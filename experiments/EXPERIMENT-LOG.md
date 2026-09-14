@@ -1502,3 +1502,31 @@ Leituras:
 
 Custo (imagem bruta, sem filtro): residente 0.917 s, lz4 3.57 s, zfp 13.1 a 13.5 s, TR 1.66 s
 por shot; a formacao da imagem nao muda o custo do store.
+
+## E08 (fecho MI300A, 2026-09-14) — Varredura da tabela por repetição na MI300A, no ponto herdado
+
+Fecha a coluna gfx942 da varredura da tabela de hash com o protocolo da tese: commit `f3e70b7`
+(`feat/ht-size-override`, o port herdado mais o knob `ARCTO_LZ4_MAX_HASH_TABLE_SIZE`), nove
+tamanhos (16384 a 64 entradas) em dois chunks (64 KiB e 8 KiB), **30 repetições cruas, cada
+uma um processo** (`-w 3 -i 1 -x 512`; o benchmark desse commit não tem saída por repetição),
+entrada `tti_rsf_64x64x64_t050.bin` x512 (527 MB, TTI denso, razão 1.00), container 7.0.1 no
+`sdumont2nd4010` (job 612492). 540 CSVs, zero falhas, `.err` vazios. Dados em
+`ht-occupancy/campaign-mi300a-2026-09-14-htsweep/runs/` (README e `provenance.txt` lá).
+
+| tabela | 64 KiB: mediana GB/s (IQR) | 8 KiB: mediana GB/s (IQR) |
+|---|---|---|
+| 16384 (herdado) | 13.17 (13.13–13.20) | 16.98 (16.96–17.03) |
+| 4096 | 14.32 (14.29–14.35) | 17.37 (17.34–17.41) |
+| 1024 | 15.98 (15.93–16.01) | 19.02 (19.00–19.06) |
+| 256 | 17.39 (17.30–17.43) | 21.20 (21.17–21.24) |
+| 64 | 17.68 (17.61–17.70) | 21.68 (21.64–21.70) |
+
+Leitura: na MI300A o tamanho da tabela sozinho vale **1.34x** a 64 KiB e **1.28x** a 8 KiB
+(razão inalterada em 1.00), e a curva não tem joelho marcado: sobe suave até 256 e satura.
+Isso confirma, com 30 repetições e IQR de 0.05 GB/s, o que o E18 tinha com 5: no ponto
+herdado a MI300A é pouco sensível à tabela (o E18 dá 13.37 herdado e 18.15 com tabela + LDS),
+porque o gargalo do port nessa GPU não é a tabela contra o L1 (32 KB por CU, tabela de 32 KB
+cabe), e o salto de 13 para 147 GB/s vem da tabela de reivindicação em LDS (E07) e da
+reescrita do twin-scan (E04). Contraste com as GPUs de L1 menor: MI210 (16 KB) 26x, MI50 4.4x,
+RX 7900 XT (32 KB, wave32) 4.5x no mesmo knob. Consumidor: `pdp2027/data/ht_sweep_chunks.csv`
+(arch gfx942) e a figura `opt_1-1b_sweep_chunks`.

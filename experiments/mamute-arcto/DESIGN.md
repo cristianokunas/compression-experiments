@@ -116,3 +116,99 @@ caminho; nunca passar a usar.
   comparável entre lunaris e MI300A). Com inputs iguais, a cadeia inteira é
   determinística entre gfx1100, gfx942 e GH200/CUDA: imagens bit-idênticas
   com residente, lz4 e zfp.
+
+## Passo 5 (aprovado em 14/09): guardar só os níveis que a imagem lê
+
+**O problema é memória, não tempo nem disco.** Nenhum store GPU escreve em disco: o
+residente fica no device, o batched e o zfp ficam em host pinado, e na MI300A device e host
+são os mesmos 128 GB. Um nível custa `(nx + 2b)³ × 8 B` com b = 50 células de borda damping
+(89³ → 54 MB; 200³ → 216 MB). O forward guarda `ns = T/dt` níveis, então 200³ com T = 2.4 s e
+dt = 0.8 ms (3000 níveis) pede 650 GB residentes. Uma alocação de mais de 24 h não muda isso.
+
+**A folga já existe no código.** O backward só lê `ckpt_store->level(i, ti)` quando
+`ic_this_step` (`AdjointRTMGPU.cpp:210-214`), isto é, a cada `step_ic` passos
+(`[imaging] step`; `"auto"` = floor(1/(12·fpeak·dt)) = 8 no caso do E26). Mas o forward
+guarda todos os níveis (`:157-159`). Com step 8, sete de cada oito níveis nunca são lidos:
+guardá-los é desperdício puro, e é o que impede o caso legível de caber.
+
+**Mudança, confinada a `AdjointRTMGPU.cpp`:**
+
+1. `n_levels = (step_ic <= 1) ? ns_ : (ns_ - 1) / step_ic + 1`; `ckpt_store->init(n_levels, ...)`.
+   Cuidado de ordem: `step_ic` é instalado DEPOIS da construção, por
+   `withAccumulationStep()` (`AdjointRTM.cpp:147`), e hoje o store nasce em
+   `initDeviceState()` dentro do construtor (`:34`), quando `step_ic` ainda é 1. O store passa a
+   ser criado preguiçosamente no primeiro `forward()`, quando todas as opções já foram
+   instaladas (mesmo padrão dos outros recursos opcionais).
+2. Forward: `if (use_ckpt && ic_this_step) ckpt_store->store(i, ti / step_ic, d_next[i])`.
+3. Backward: `ckpt_store->level(i, ti / step_ic)` (já está sob `ic_this_step`).
+
+O store não muda: ele indexa slots, e `MAMUTE_CKPT_VERIFY` verifica slots. Nenhuma chave nova
+de configuração: o stride É o `[imaging] step`, o mesmo que governa o que a imagem soma. Com
+step = 1 nada muda, e todos os números do E24, E25 e E26 continuam válidos.
+
+**Gates (um commit, com predição):**
+
+- G1, regime inalterado: quick com step = 1, imagens byte-idênticas às de 4e7f7b07 em none,
+  lz4 e zfp 1e-6.
+- G2, regime novo: med com step = 8. (a) GPU checkpoint `none` contra CPU com o mesmo step,
+  MSE 0.0 em double (o mesmo oráculo do gate 1); (b) lz4 bit-exato contra none;
+  (c) `MAMUTE_CKPT_VERIFY=1` ligado na rodada inteira; (d) o log do store imprime `n_levels`
+  e a memória cai 8x.
+- G3, capacidade: o caso grande abaixo aloca e roda na MI300A em none, lz4 e zfp.
+
+**Caso grande que o passo 5 destrava (para a imagem legível):** interior 200³ (300³ com
+halo, 216 MB por nível), dx 12.5 m (2.5 km de lado, ~14 comprimentos de onda a 12 Hz, contra
+8 no 89³), Ricker 12 Hz, T 2.4 s (ida e volta até 2.5 km a ~2.2 km/s = 2.3 s), dt 0.8 ms,
+step auto = 8 → 375 níveis guardados × 216 MB = **81 GB residentes**, exatamente o envelope
+que o E26 já provou na APU. 36 tiros (6×6) como no E26; 64 (8×8) se sobrar tempo. Estimativa
+por shot a partir do E26 (×4.0 em células, ×2 em passos propagados, ×0.25 em níveis
+guardados): residente ~8 s, lz4 ~11 s, zfp 1e-6 ~21 s; a matriz inteira (none, lz4, zfp 1e-4,
+1e-6, 1e-9, TR) com 36 tiros fica abaixo de 1 h. Não precisa de alocação longa.
+
+**Nota para a tese, não para o PDP**: na APU o store comprimido hoje NÃO reduz a pegada. O pool
+de host tem `n_levels × slot_bytes` com `slot_bytes = n_chunks × max_out` (pior caso do codec,
+`GpuCkptStoreBatched.h:195,220`; zfp idem em `GpuCkptStoreZfp.cpp:72`), ou seja, é do tamanho
+do residente ou maior. O ganho de capacidade medido (E25) é o da GPU discreta: mover os níveis
+do device (20 GB) para o host (135 GB de GTT). Para a pegada escalar com a razão de compressão
+é preciso um pool compacto (arena append-only pelos tamanhos reais, com reserva de
+transbordo), extensão do item 3 da rodada 2. Fica registrado; não entra no artigo.
+
+## Passo 6 (plano de 14/09, ordem aprovada: depois do passo 5): store em disco
+
+**Por quê.** O caminho CPU do mamute já escreve checkpoints em disco (`ManageWavefieldMD`:
+os primeiros níveis em RAM pelo orçamento `memory`, o resto anexado cru em
+`wf_history_<pid>.bin` por tiro, seek no backward), mas o caminho GPU descarta esse
+gerenciador e nenhum store GPU toca o disco. Sem disco, o teto é a memória do nó (device na
+residente, host pinado no batched/zfp; na APU as duas são os mesmos 128 GB). O store em disco
+fecha a hierarquia device, host, disco, e a compressão paga diferente em cada nível: na dGPU
+compra capacidade (E25), no disco compra tempo, porque reduz bytes no elo mais lento (o
+Fletcher mediu 56 -> 28 s). E o mamute faz o ciclo inteiro, escreve no forward, lê no
+backward, forma a imagem; o Fletcher para na escrita. Checkpoint comprimido em disco para
+adjunto existe na literatura (Boehm et al. 2016, Geophysics; Kukreja et al. 2019, Devito):
+o nosso é a compressão na GPU AMD, o custo medido nos três níveis e a imagem como métrica.
+Vender como a medição que faltava, não como ideia nova.
+
+**Desenho.** `GpuCkptStoreDisk<Ops>` (e a variante zfp), reaproveitando a pipeline do batched:
+
+1. Forward: comprime no device (kernel batched), **compacta** os chunks pelo prefix-sum dos
+   tamanhos (item 3 da rodada 2, obrigatório aqui: gravar `slot_bytes` de pior caso anularia a
+   redução de E/S), D2H só dos bytes reais para um anel de N slots pinados (N = 2 a 4, em
+   pedaços <= 1 GiB), e uma thread escritora faz `pwrite` do slot num arquivo por tiro
+   (`ckpt_<ishot>.bin`), com índice em memória (offset, bytes, tamanhos por chunk, status).
+   O nível ti+1 comprime enquanto o ti escreve; o forward só bloqueia se o anel encher.
+2. Backward: leitor faz prefetch do slot ti-1 (`pread` no anel) enquanto o ti é consumido;
+   H2D do slot; descompressão no device; a mesma checagem de status por chunk do batched.
+   `codec = none` pelo mesmo caminho é a referência crua, bit-exata por construção (o baseline
+   raw do Fletcher).
+3. Config: `gpu_ckpt_place = device|host|disk` (hoje device = residente, host = batched/zfp),
+   `gpu_ckpt_dir` (default: diretório do projeto), `gpu_ckpt_ring` (default 4). Sync de fs entre
+   repetições e `MAMUTE_CKPT_VERIFY` valem como nos outros stores.
+4. O stride do passo 5 vale para os três lugares: com step 8 a E/S já cai 8x antes do codec.
+
+**Gates.** (G1) med em disco com `none`, imagem byte-idêntica à residente; (G2) lz4 e
+snappy bit-exatos, zfp com os mesmos erros do store em host; (G3) o caso que não cabe em
+host (lunaris: > 135 GB de GTT) roda em disco. **Medidas**: bytes escritos e lidos por tiro,
+s/shot (mediana e IQR sobre os tiros), tempo de escrita e leitura separados do tempo de
+codec, no lunaris (NVMe local `/ssd`) e na MI300A (Lustre `/petrobr`, comportamento diferente;
+medir os dois e dizer qual fs é). Estimativa: 3 a 5 dias com gates e medição. Entra no PDP só
+se estiver medido até 10/10; senão é capítulo da tese.

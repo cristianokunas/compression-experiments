@@ -44,6 +44,12 @@ Ordem: o que destrava o artigo PDP2027 primeiro, depois o que fecha a tese.
 12. Matriz `test:smoke-rtm` do CI com compressão ligada (os oráculos `mse.py`,
     `pearson_correlation.py` já existem).
 13. Suporte a mais de 1 GPU no store (hoje o RTM GPU é single-GPU; o store já é por device).
+14. **Stride de checkpoint (passo 5, plano em `mamute-arcto/DESIGN.md`, aguarda aprovação)**:
+    guardar só os níveis que a condição de imagem lê (`[imaging] step`), mudança confinada a
+    `AdjointRTMGPU.cpp` (init com `n_levels = (ns-1)/step_ic + 1`, store e level com índice
+    `ti/step_ic`). É o que faz o caso grande (200³, 81 GB residentes com step 8) caber na
+    MI300A como referência bit-exata; nenhum store GPU escreve em disco, e a alocação > 24 h
+    resolve tempo, não memória. Gates no plano.
 
 ## C. ARCTO
 
@@ -71,6 +77,11 @@ Ordem: o que destrava o artigo PDP2027 primeiro, depois o que fecha a tese.
     --account avalgpu --exclusive -t ...`; GH200 (ict-gh200) idem. Binários e repos ficaram em
     `~/mamute-work` (build_br em 4e7f7b07) e `~/sweep_mi300a_568107`.
 23. lunaris: `/ssd/cakunas/mamute-work` com `build/` em 4e7f7b07, `c6_*` (válidos) e `c5_*`
-    (parte inválida, ver README em results). Duas GPUs; só `ROCR_VISIBLE_DEVICES`.
+    (parte inválida, ver README em results). Duas GPUs; só `ROCR_VISIBLE_DEVICES`. Desde 14/09
+    o ssh ao nó exige job ativo (`pam_slurm_adopt`): alocar pelo login `gppd`. Contadores:
+    **fechado como limitação do nó** em 14/09 à noite, depois de o admin atualizar
+    `amdgpu-dkms` para 6.16.13 e o firmware (30.30.3) e reiniciar: SQ coleta, GRBM/GL2C/TA
+    seguem zero em host e container (detalhe em `pdp2027/COMPLETUDE.md` §6). Não pedir mais
+    nada ao admin; cache por contadores só na MI300A e no G5K com kadeploy.
 24. G5K: MI50 (neowise) e MI210 (larochette) exigem nova reserva; fluxo OAR não interativo
     validado (E17); imagem `arcto_toolchain_rocm701.sif` roda nos três sítios.
