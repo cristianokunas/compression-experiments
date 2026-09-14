@@ -1530,3 +1530,34 @@ cabe), e o salto de 13 para 147 GB/s vem da tabela de reivindicação em LDS (E0
 reescrita do twin-scan (E04). Contraste com as GPUs de L1 menor: MI210 (16 KB) 26x, MI50 4.4x,
 RX 7900 XT (32 KB, wave32) 4.5x no mesmo knob. Consumidor: `pdp2027/data/ht_sweep_chunks.csv`
 (arch gfx942) e a figura `opt_1-1b_sweep_chunks`.
+
+## E27 — Passo 5: o store guarda só os níveis que a condição de imagem lê (2026-09-14)
+
+Mudança em `AdjointRTMGPU.cpp` (mamute 80617d2a sobre 4e7f7b07): o store nasce no primeiro
+`forward()` (o `[imaging] step` é instalado depois do construtor), com `(ns-1)/step + 1`
+slots, e o nível ti vive no slot `ti/step`; o forward só guarda quando `ti % step == 0`, que é
+exatamente quando o backward lê. Nenhuma chave nova, nenhuma mudança no store. Predição do
+commit: com step 1 nada muda; com step 8 a imagem é a mesma do build velho, que guardava todos
+os níveis e lia um a cada oito.
+
+Gate na MI300A (`gate7-stride.sh`, `HSA_ENABLE_SDMA=0`, resultados em
+`mamute-arcto/results/stride-mi300a/`):
+
+| gate | caso | store | novo contra | veredito | s/shot velho | s/shot novo |
+|---|---|---|---|---|---|---|
+| G1 | quick, step 1 | none | `m4f_quick_none` (4e7f7b07) | **byte-idêntico** | 0.142 (E25) | 0.158 |
+| G1 | quick, step 1 | lz4 | `m4f_quick_lz4` | byte-idêntico | 0.966 | 1.059 |
+| G1 | quick, step 1 | zfp 1e-6 | `m4f_quick_zfp1e-6` | byte-idêntico | | 1.900 |
+| G2 | med, step 8 | none | build velho, mesmo step | byte-idêntico (76 de 601 níveis) | 0.392 | 0.370 |
+| G2 | med, step 8 | lz4 | build velho, mesmo step | byte-idêntico; `VERIFY`: 76 níveis, 0 divergências por tiro | 1.301 | 3.582 (com VERIFY ligado) |
+| G2 | med, step 8 | zfp 1e-6 | build velho, mesmo step | byte-idêntico | 5.162 | **1.125** |
+
+Leitura: (1) o regime antigo é intocado (G1 byte a byte, inclusive o zfp); (2) com step 8 o
+store cai para 1/8 dos níveis e a imagem não muda um byte, porque o backward nunca leu os
+outros sete; (3) o custo do store cai junto: o zfp no med vai de 5.16 para 1.13 s/shot (o
+residente é 0.37), ou seja, o sobrecusto do codec cai 4.6x por guardar 8x menos níveis; o lz4
+novo mediu com `MAMUTE_CKPT_VERIFY=1` (cópia host e comparação byte a byte por nível), então
+seu tempo não é comparável. A memória do store no med cai de 32.3 GB para 4.1 GB.
+Consequência: o caso de imagem de 200³ (300³ com halo, 216 MB por nível, T 2.4 s, dt 0.8 ms,
+step auto = 8, 376 níveis, 81 GB) cabe na APU como referência residente, e todos os stores
+comprimidos também. Lançado em seguida (`gate6-imagem.sh` com `STEP=auto`, prefixo `m8`).

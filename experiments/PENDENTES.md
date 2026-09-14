@@ -44,12 +44,9 @@ Ordem: o que destrava o artigo PDP2027 primeiro, depois o que fecha a tese.
 12. Matriz `test:smoke-rtm` do CI com compressão ligada (os oráculos `mse.py`,
     `pearson_correlation.py` já existem).
 13. Suporte a mais de 1 GPU no store (hoje o RTM GPU é single-GPU; o store já é por device).
-14. **Stride de checkpoint (passo 5, plano em `mamute-arcto/DESIGN.md`, aguarda aprovação)**:
-    guardar só os níveis que a condição de imagem lê (`[imaging] step`), mudança confinada a
-    `AdjointRTMGPU.cpp` (init com `n_levels = (ns-1)/step_ic + 1`, store e level com índice
-    `ti/step_ic`). É o que faz o caso grande (200³, 81 GB residentes com step 8) caber na
-    MI300A como referência bit-exata; nenhum store GPU escreve em disco, e a alocação > 24 h
-    resolve tempo, não memória. Gates no plano.
+14. **Stride de checkpoint (passo 5): feito e medido em 14/09** (mamute 80617d2a, E27, gates
+    G1 e G2 byte-idênticos na MI300A). Falta: G3 (o caso de imagem 200³ com `STEP=auto`,
+    lançado em 14/09 à tarde, prefixo `m8`) e o passo 6 (store em disco, plano no DESIGN).
 
 ## C. ARCTO
 

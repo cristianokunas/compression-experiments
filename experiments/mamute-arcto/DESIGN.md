@@ -117,7 +117,7 @@ caminho; nunca passar a usar.
   determinística entre gfx1100, gfx942 e GH200/CUDA: imagens bit-idênticas
   com residente, lz4 e zfp.
 
-## Passo 5 (aprovado em 14/09): guardar só os níveis que a imagem lê
+## Passo 5 (implementado e medido em 14/09, mamute 80617d2a; E27): guardar só os níveis que a imagem lê
 
 **O problema é memória, não tempo nem disco.** Nenhum store GPU escreve em disco: o
 residente fica no device, o batched e o zfp ficam em host pinado, e na MI300A device e host

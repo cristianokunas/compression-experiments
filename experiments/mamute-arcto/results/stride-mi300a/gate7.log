@@ -1,0 +1,30 @@
+tip s5: 80617d2a1 rtm gpu: keep only the checkpoint levels the imaging condition reads
+build_s5 ok
+===== G1: quick, step 1, novo contra m4f_quick_* (4e7f7b07) =====
+[2026-09-14 14:01:05.526] [info] [0] RTM GPU checkpoint store: keeping 501 of 501 forward levels (one every 1, 
+TEMPO_MEDIO_SHOT s7n_quick_none 0.158 s
+IGUAL   m4f_quick_none == s7n_quick_none
+[2026-09-14 14:01:09.473] [info] [0] RTM GPU checkpoint store: keeping 501 of 501 forward levels (one every 1, 
+TEMPO_MEDIO_SHOT s7n_quick_lz4 1.059 s
+IGUAL   m4f_quick_lz4 == s7n_quick_lz4
+[2026-09-14 14:01:31.365] [info] [0] RTM GPU checkpoint store: keeping 501 of 501 forward levels (one every 1, 
+TEMPO_MEDIO_SHOT s7n_quick_zfp1e-6 1.900 s
+IGUAL   m4f_quick_zfp1e-6 == s7n_quick_zfp1e-6
+===== G2: med, step 8, novo (1/8 dos niveis) contra velho (todos os niveis) =====
+TEMPO_MEDIO_SHOT s7o_med_none 0.392 s
+[2026-09-14 14:02:20.917] [info] [0] RTM GPU checkpoint store: keeping 76 of 601 forward levels (one every 8, t
+TEMPO_MEDIO_SHOT s7n_med_none 0.370 s
+IGUAL   s7o_med_none == s7n_med_none
+[2026-09-14 14:02:35.810] [info] [0] lz4 checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 K
+TEMPO_MEDIO_SHOT s7o_med_lz4 1.301 s
+[2026-09-14 14:03:03.167] [info] [0] RTM GPU checkpoint store: keeping 76 of 601 forward levels (one every 8, t
+TEMPO_MEDIO_SHOT s7n_med_lz4 3.582 s
+IGUAL   s7o_med_lz4 == s7n_med_lz4
+[2026-09-14 14:04:24.538] [info] [0] zfp checkpoint store [gpu 0]: 601 levels of 53.69 MB, absolute error bound
+TEMPO_MEDIO_SHOT s7o_med_zfp1e-6 5.162 s
+[2026-09-14 14:06:09.110] [info] [0] RTM GPU checkpoint store: keeping 76 of 601 forward levels (one every 8, t
+TEMPO_MEDIO_SHOT s7n_med_zfp1e-6 1.125 s
+IGUAL   s7o_med_zfp1e-6 == s7n_med_zfp1e-6
+IGUAL   s7n_med_none == s7n_med_lz4
+20
+GATE7 DONE

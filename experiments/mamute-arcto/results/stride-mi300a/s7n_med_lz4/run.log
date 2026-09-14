@@ -1,0 +1,112 @@
+[2026-09-14 14:03:02.763] [[32minfo[0m] [0] Simulation time (T) set to 0.3 s (ns = 601 time steps, dt = 0.0005 s).
+[2026-09-14 14:03:02.778] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-14 14:03:02.859] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-14 14:03:02.859] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-14 14:03:02.859] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 14:03:02.859] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-14 14:03:02.859] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 14:03:02.865] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-14 14:03:02.865] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-14 14:03:02.901] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 14:03:02.901] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 14:03:02.904] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 14:03:02.904] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 14:03:03.078] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-14 14:03:03.078] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-14 14:03:03.078] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-14 14:03:03.085] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-14 14:03:03.085] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 8 (auto would be 5 from fpeak=30 sim_dt=0.0005).
+[2026-09-14 14:03:03.085] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (10, 10, 10) m.
+[2026-09-14 14:03:03.085] [[32minfo[0m] [0] Running RTM.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Number of coordinates: 25 coords.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Number of coordinates: 361 coords.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Number of traces:      361 traces.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Border (x, y, z):   (695, 695, 695) m.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Grid size w/border: 6751269 cells.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Domain w/border:    (945, 945, 945) m.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Original grid size: 704969 cells.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Original domain:    (445, 445, 445) m.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-14 14:03:03.086] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 14:03:03.167] [[32minfo[0m] [0] RTM GPU checkpoint store: keeping 76 of 601 forward levels (one every 8, the imaging-condition step).
+[2026-09-14 14:03:03.167] [[32minfo[0m] [0] GPU checkpoint store: lz4.
+[2026-09-14 14:03:04.174] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0]: 76 levels of 53.69 MB in 860 chunks of 64 KB; device working set 215.14 MB, pinned host pool 4.01 GB in 5 pieces.
+[2026-09-14 14:03:08.390] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26382 (3.98 GB -> 3.15 GB across the restored levels).
+[2026-09-14 14:03:08.390] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:08.390] [[32minfo[0m] [0] Processed shot 0, memory=8.81 GB, time=5.304s.
+[2026-09-14 14:03:11.829] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26281 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:11.829] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:11.829] [[32minfo[0m] [0] Processed shot 1, memory=8.81 GB, time=3.43834s.
+[2026-09-14 14:03:15.279] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26236 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:15.279] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:15.279] [[32minfo[0m] [0] Processed shot 2, memory=8.81 GB, time=3.44938s.
+[2026-09-14 14:03:18.739] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26259 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:18.739] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:18.739] [[32minfo[0m] [0] Processed shot 3, memory=8.81 GB, time=3.4593s.
+[2026-09-14 14:03:22.239] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26351 (3.98 GB -> 3.15 GB across the restored levels).
+[2026-09-14 14:03:22.239] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:22.239] [[32minfo[0m] [0] Processed shot 4, memory=8.81 GB, time=3.49938s.
+[2026-09-14 14:03:25.727] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26154 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:25.727] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:25.727] [[32minfo[0m] [0] Processed shot 5, memory=8.81 GB, time=3.48735s.
+[2026-09-14 14:03:29.212] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26055 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:29.212] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:29.212] [[32minfo[0m] [0] Processed shot 6, memory=8.81 GB, time=3.48432s.
+[2026-09-14 14:03:32.740] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26011 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:32.740] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:32.740] [[32minfo[0m] [0] Processed shot 7, memory=8.81 GB, time=3.52728s.
+[2026-09-14 14:03:36.249] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26034 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:36.249] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:36.249] [[32minfo[0m] [0] Processed shot 8, memory=8.81 GB, time=3.50843s.
+[2026-09-14 14:03:39.749] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26125 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:39.749] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:39.749] [[32minfo[0m] [0] Processed shot 9, memory=8.81 GB, time=3.49953s.
+[2026-09-14 14:03:43.252] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26087 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:43.252] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:43.252] [[32minfo[0m] [0] Processed shot 10, memory=8.81 GB, time=3.50234s.
+[2026-09-14 14:03:46.747] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.2599 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:46.747] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:46.747] [[32minfo[0m] [0] Processed shot 11, memory=8.81 GB, time=3.49417s.
+[2026-09-14 14:03:50.236] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25944 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:50.236] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:50.236] [[32minfo[0m] [0] Processed shot 12, memory=8.81 GB, time=3.48837s.
+[2026-09-14 14:03:53.734] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25967 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:53.734] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:53.734] [[32minfo[0m] [0] Processed shot 13, memory=8.81 GB, time=3.49729s.
+[2026-09-14 14:03:57.224] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26055 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:03:57.224] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:03:57.224] [[32minfo[0m] [0] Processed shot 14, memory=8.81 GB, time=3.48936s.
+[2026-09-14 14:04:00.719] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26163 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:04:00.719] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:04:00.719] [[32minfo[0m] [0] Processed shot 15, memory=8.81 GB, time=3.49434s.
+[2026-09-14 14:04:04.209] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26066 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:04:04.209] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:04:04.209] [[32minfo[0m] [0] Processed shot 16, memory=8.81 GB, time=3.48936s.
+[2026-09-14 14:04:07.716] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26022 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:04:07.716] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:04:07.716] [[32minfo[0m] [0] Processed shot 17, memory=8.81 GB, time=3.50637s.
+[2026-09-14 14:04:11.235] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26044 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:04:11.235] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:04:11.235] [[32minfo[0m] [0] Processed shot 18, memory=8.81 GB, time=3.51835s.
+[2026-09-14 14:04:14.748] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.26135 (3.98 GB -> 3.16 GB across the restored levels).
+[2026-09-14 14:04:14.748] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 76 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 14:04:14.748] [[32minfo[0m] [0] Processed shot 19, memory=8.81 GB, time=3.51247s.
+[2026-09-14 14:04:15.182] [[32minfo[0m] [0] Writing RTM image to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/s7n_med_lz4/./projects/example/data/rtm_image.bin".
+Total execution time: 72.4951 seconds.
