@@ -1661,3 +1661,26 @@ cascaded 3.2x a 3.4x; snappy paridade na compressão e +13 % a +40 % na descompr
 mesma perda de razão do LZ4 no density (1.61 → 1.36, wave64) e o mesmo teto de ~400 GB/s no
 cascaded. A MI300X descomprime mais rápido que a MI300A em tudo (HBM3 discreta contra a
 memória unificada da APU).
+
+## E18 (fecho MI300X, 2026-09-14) — Linhagem add-one-in na quinta GPU
+
+`vianden-1` (MI300X, gfx942 discreta), kadeploy + container 7.0.1, `commit-sweep.sh` com os sete
+commits do E18, 30 reps, GPU 0, 16 minutos de parede. Dados em
+`ht-occupancy/campaign-mi300x-2026-09-14-lineage/`.
+
+| estágio | commit | MI300X (mediana, GB/s) | MI300A (E18) |
+|---|---|---|---|
+| herdado | 1cea1b3 | 13.20 | 13.37 |
+| + tabela + LDS (O1+O2) | 4d49ad2 | 20.20 (1.53x) | 18.15 |
+| + twin-scan (E04) | 39768fb | 31.44 (1.56x) | 29.67 |
+| + tabela de reivindicação em LDS (E07) | 46eac67 | **227.5 (7.2x)** | 147.6 |
+| + E05 | 210e52a | 225.6 | 151.6 |
+| curado (E02+E05, portão) | 35a6442 | 261.6 (1.16x) | 175.1 |
+| tip | 062800d | 262.6 | 174.8 |
+
+Ganho total 19.9x (MI300A 13.1x). A forma da curva é a mesma da MI300A, degrau grande na
+tabela de reivindicação em LDS; a MI300X sobe mais no fim (curadoria +16 % contra +19 % na
+APU, mas de um patamar mais alto) e termina 1.5x acima da MI300A, coerente com a HBM3
+discreta contra a memória unificada. Portão de bytes exatos: idêntico ao E18 (o `!!` no
+synth_binary é a diferença conhecida de 9 KB entre o herdado e a linhagem, presente em todas
+as GPUs).

@@ -1,0 +1,9 @@
+date=2026-09-14T23:01:27+02:00
+host=vianden-1
+gfx=gfx942
+sif=/home/ckunas/arcto_toolchain.sif
+rocm=7.0.1
+source=/home/ckunas/vianden-2026-09-14/arcto-vianden.bundle
+commits_file=/home/ckunas/vianden-2026-09-14/commits-lineage.txt
+reps=30 chunk=65536 input=tests/data/tti_rsf_64x64x64_t050.bin dup=512
+HIP_VISIBLE_DEVICES=0
