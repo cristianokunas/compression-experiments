@@ -1,0 +1,10 @@
+tip: 4e7f7b073  binario: /petrobr/parceirosbr/home/cristiano.kunas/mamute-work/build_s5/src/interfaces/mamute  caso: inputs_big_nx200_dx12.5_T2.4_dt0.0008_f12_s4_iboth_laplace_kauto  prefixo: m8c  step: auto  HSA_ENABLE_SDMA=0
+case inputs_big_nx200_dx12.5_T2.4_dt0.0008_f12_s4_iboth_laplace_kauto: nx=200 dx=12.5 m (dominio 2488 m) ns=3001 dt=0.0008 f0=12.0 srcs=4 rcvs=3025 nivel=216.0 MB residente=648.2 GB
+===== referencia residente =====
+rd-field recovery: checkpoint store.
+RESULT m8c_none OK tempo_shot=7.537s wall=43s
+rd-field recovery: checkpoint store.
+t store: shot ratio 3.69089 (77.66 GB -> 21.04 GB, error bound 1e-06).
+RESULT m8c_zfp1e-6 OK tempo_shot=26.817s wall=121s
+  rtm_image.bin: max|err|=1.311e-17 (2.78e-03 do range) rmse=7.063e-20 pearson=0.999999680
+GATE6 CALIB DONE

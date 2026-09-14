@@ -1,0 +1,5 @@
+CHAIN gate7 ok 14:06
+CHAIN ABORT: calibracao falhou
+t store: shot ratio 3.69089 (77.66 GB -> 21.04 GB, error bound 1e-06).
+CHAIN2 matriz inicio 14:10
+CHAIN2 matriz ok 15:16

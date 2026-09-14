@@ -44,9 +44,11 @@ Ordem: o que destrava o artigo PDP2027 primeiro, depois o que fecha a tese.
 12. Matriz `test:smoke-rtm` do CI com compressão ligada (os oráculos `mse.py`,
     `pearson_correlation.py` já existem).
 13. Suporte a mais de 1 GPU no store (hoje o RTM GPU é single-GPU; o store já é por device).
-14. **Stride de checkpoint (passo 5): feito e medido em 14/09** (mamute 80617d2a, E27, gates
-    G1 e G2 byte-idênticos na MI300A). Falta: G3 (o caso de imagem 200³ com `STEP=auto`,
-    lançado em 14/09 à tarde, prefixo `m8`) e o passo 6 (store em disco, plano no DESIGN).
+14. **Stride de checkpoint (passo 5): feito e medido em 14/09** (mamute 80617d2a, E27) e o
+    caso de imagem 200³ rodado (E28, `results/caso-imagem-mi300a`, imagens fora do git).
+    Próximo código: passo 6 (store em disco, plano no DESIGN). Pendente de leitura: a imagem
+    de 200³ só mostra os refletores fundos com ganho de exibição (energia cai 200x com a
+    profundidade); decidir mute maior, ganho, ou fonte mais funda para a figura final.
 
 ## C. ARCTO
 

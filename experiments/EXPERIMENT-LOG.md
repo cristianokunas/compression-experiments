@@ -1561,3 +1561,77 @@ seu tempo não é comparável. A memória do store no med cai de 32.3 GB para 4.
 Consequência: o caso de imagem de 200³ (300³ com halo, 216 MB por nível, T 2.4 s, dt 0.8 ms,
 step auto = 8, 376 níveis, 81 GB) cabe na APU como referência residente, e todos os stores
 comprimidos também. Lançado em seguida (`gate6-imagem.sh` com `STEP=auto`, prefixo `m8`).
+
+## E28 — O caso de imagem: 200³ com stride na MI300A, imagem migrada e matriz completa (2026-09-14)
+
+Primeiro caso que só existe por causa do passo 5 (E27): interior 200³, dx 12.5 m (2.49 km de
+lado, ~14 comprimentos de onda a 12 Hz contra 8 no 89³), T 2.4 s, dt 0.8 ms (3001 passos),
+Ricker 12 Hz, 36 tiros (6×6), 3025 receptores, iluminação "both", Laplaciano, mute de 10
+planos, `[imaging] step = "auto"` = 8 → **376 de 3001 níveis guardados**, 77.66 GB por tiro no
+store (o mesmo envelope do E26). Sem o stride seriam 620 GB. `gate6-imagem.sh` com
+`STEP=auto MAM=build_s5` (mamute 80617d2a), `HSA_ENABLE_SDMA=0`, sdumont2nd4010 (job 612492),
+prefixo `m8`; calibração com 4 tiros (`m8c_`) antes. Resultados em
+`mamute-arcto/results/caso-imagem-mi300a/` (imagens de 32 MB fora do git; logs, tomls,
+métricas e figuras dentro). Modeling dos 36 tiros: 119 s.
+
+| store | razão | s/shot mediana (IQR, 36 tiros) | imagem migrada (normalizada + Laplaciano) |
+|---|---|---|---|
+| residente (81 GB) | | 6.57 (6.56–6.57) | referência |
+| lz4 | 1.14 | 7.83 (7.68–7.93) | **bit-exata** |
+| zfp 1e-4 | 3.91 | 21.73 (21.70–21.76) | 3.15e-2 do range, Pearson 0.999817 |
+| zfp 1e-6 | 3.68 | 22.51 (22.39–22.60) | 4.84e-4 do range, Pearson 0.99999996 |
+| zfp 1e-9 | 3.23 | 22.72 (22.69–22.77) | 5.01e-7 do range, Pearson 1.000000000 |
+| ckpt exato, borda random | | 7.85 (7.84–7.85) | referência do TR |
+| time-reversal, borda random | | 10.54 (10.54–10.55) | 1.65e-2 do range, Pearson 0.999971 |
+
+Leituras:
+
+1. **Custo**: com 1/8 dos níveis o lz4 custa 19 % sobre o residente (era 3.7x no E26 com
+   todos os níveis) e é mais barato que o time-reversal (10.5 s). O zfp v1 segue 3.4x o
+   residente: são 376 chamadas síncronas por tiro a ~40 ms cada, o item 2 da rodada 2
+   (caminho zfp persistente) continua sendo o de maior retorno na APU.
+2. **Fidelidade contra o TR**: o veredito do E26 se repete e se amplia. Com a mesma razão
+   bound/pico do registro (1e-4 = 1.52 % do pico de |dobs| aqui, 1.5 % no E26), zfp 1e-4 fica
+   acima do TR (3.15e-2 contra 1.65e-2), zfp 1e-6 fica **34x abaixo** do TR e 1e-9 é
+   numericamente idêntico. O erro relativo de todos os bounds é ~5x maior que no E26 para o
+   mesmo bound absoluto: o campo-fonte nas profundidades imageadas é mais fraco num domínio
+   2.3x maior (espalhamento geométrico), então um bound absoluto fixo vale relativamente mais
+   no fundo. Para o texto: o bound tem de ser dimensionado pela amplitude do campo na zona
+   imageada, não pelo pico do registro; e o TR também piora (1.0e-3 → 1.65e-2), porque a
+   reconstrução acumula erro em 3001 passos em vez de 1501.
+3. **Memória**: o store comprimido em host pinado fica em 79 GB (lz4) e 103 GB de RSS (zfp,
+   pool de pior caso), contra 81 GB residentes no device: na APU nenhum reduz a pegada (nota
+   do passo 5 no DESIGN). O que o caso demonstra é a viabilidade do residente como referência
+   bit-exata num tamanho legível, e que a mesma execução excede os 64 GB da MI210 e os 20 GB
+   da RX 7900 XT em residente.
+4. **Imagem**: a energia da imagem normalizada cai 200x com a profundidade (RMS por plano:
+   1.0 logo abaixo do mute, 0.06 a 0.09 entre 10 % e 35 %, 0.003 a 0.005 na zona da interface
+   inclinada, 55 % a 70 %), então sem ganho de exibição só a primeira interface aparece, como
+   no E26. Com ganho por profundidade (cada plano dividido pelo RMS da referência naquele
+   plano, o mesmo ganho nos três painéis) e mute de exibição de 10 %, **as três estruturas
+   aparecem**: a interface plana a 30 %, a lente a 35 % a 45 % e a interface inclinada de 55 %
+   a 70 %, com o mergulho visível; o painel ZFP 1e-6 é indistinguível a olho e a diferença
+   (2e-3 do range com ganho) concentra-se no fundo, onde o ganho é maior. Figuras
+   `fig_rtm_images_big[_1e-9]` (sem ganho) e `fig_rtm_images_big_gain[_1e-9]` (com ganho) no
+   pdp2027. O ganho é escolha de exibição, comum em RTM; a métrica segue sendo a da imagem
+   sem ganho.
+
+## E19 (fecho 3, 2026-09-14) — SDRBench na MI300A: os dois campos que faltavam
+
+Miranda velocity x e o TTI wavefield chegaram ao SDumont via a máquina local (lunaris→local a
+menos de 1 MB/s; sha256 conferidos contra o MANIFEST do lunaris: velocity x
+`a33607c8…`, TTI `f246fcff…`) e rodaram com o mesmo `sdrbench-run.sh --only "velocityx|tti"`
+(30 reps, dois refs, `sdumont2nd4010`, container 7.0.1). Coluna gfx942 agora com os cinco
+campos, `results/run1-gfx942/` e `COMPARATIVO.md` regenerado.
+
+| campo | codec | comp base → otim (GB/s) | decomp base → otim |
+|---|---|---|---|
+| velocity x | lz4 | 11.8 → 158 (13.4x) | 548 → 793 |
+| velocity x | cascaded | 84 → 338 (4.0x) | 454 → 1030 |
+| velocity x | snappy | 70.5 → 70.9 (paridade) | 266 → 332 |
+| TTI | lz4 | 12.3 → 171 (13.9x) | 288 → 403 |
+| TTI | cascaded | 98.6 → 339 (3.4x) | 429 → 619 |
+| TTI | snappy | 69.2 → 69.7 (paridade) | 235 → 270 |
+
+Mesmo quadro dos três primeiros campos: LZ4 13x, cascaded 3.4x a 4x, snappy no mesmo lugar
+(a rodada do snappy foi de descompressão), razões inalteradas (velocity x 1.00, TTI 1.04).

@@ -1,0 +1,2 @@
+# 200^3 images are 32 MB each: kept locally, out of git (Zenodo with the artifact)
+*.bin

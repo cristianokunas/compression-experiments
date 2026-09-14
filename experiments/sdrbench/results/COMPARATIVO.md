@@ -130,9 +130,15 @@ ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 | miranda_pressure | lz4 | 1.00 | 1.00 | 11.75 | 158.29 | **x13.47** | 393.87 | 781.08 | x1.98 |
 | miranda_pressure | snappy | 0.99 | 0.99 | 70.16 | 70.46 | **x1.00** | 263.51 | 327.63 | x1.24 |
 | miranda_pressure | cascaded | 1.00 | 1.00 | 84.42 | 339.36 | **x4.02** | 651.51 | 1025.60 | x1.57 |
+| miranda_velocityx | lz4 | 1.00 | 1.00 | 11.80 | 158.26 | **x13.42** | 548.35 | 792.87 | x1.45 |
+| miranda_velocityx | snappy | 0.99 | 0.99 | 70.54 | 70.92 | **x1.01** | 266.25 | 331.79 | x1.25 |
+| miranda_velocityx | cascaded | 1.00 | 1.00 | 84.26 | 338.00 | **x4.01** | 453.88 | 1030.16 | x2.27 |
 | nyx_baryon_density | lz4 | 1.00 | 1.00 | 13.41 | 178.14 | **x13.28** | 484.00 | 737.57 | x1.52 |
 | nyx_baryon_density | snappy | 0.99 | 0.99 | 73.17 | 73.15 | **x1.00** | 272.21 | 308.93 | x1.13 |
 | nyx_baryon_density | cascaded | 1.00 | 1.00 | 94.61 | 363.17 | **x3.84** | 545.39 | 691.82 | x1.27 |
+| tti_wavefield | lz4 | 1.04 | 1.04 | 12.31 | 171.26 | **x13.91** | 288.41 | 402.73 | x1.40 |
+| tti_wavefield | snappy | 1.03 | 1.03 | 69.20 | 69.73 | **x1.01** | 234.92 | 269.71 | x1.15 |
+| tti_wavefield | cascaded | 1.03 | 1.03 | 98.59 | 339.19 | **x3.44** | 429.42 | 618.55 | x1.44 |
 
 ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 
@@ -140,11 +146,14 @@ ZFP (lossy; mesmo kernel nos dois refs, o delta e o caminho de host):
 |---|---|---:|---:|---:|---:|---:|---:|
 | miranda_density | zfp-acc1e-2 | 15.62 | 78.60 | 17.00 | 17.70 | 125.20 | 128.97 |
 | miranda_pressure | zfp-acc1e-2 | 21.43 | 79.49 | 17.81 | 18.10 | 146.47 | 147.86 |
+| miranda_velocityx | zfp-acc1e-2 | 17.22 | 77.90 | 17.67 | 17.67 | 145.85 | 145.23 |
 | nyx_baryon_density | zfp-acc1e-2 | 5.58 | 72.50 | 16.61 | 15.77 | 77.66 | 75.45 |
 | miranda_density | zfp-acc1e-4 | 9.30 | 117.98 | 17.29 | 17.66 | 95.71 | 96.27 |
 | miranda_pressure | zfp-acc1e-4 | 10.84 | 117.77 | 17.08 | 16.97 | 105.56 | 104.27 |
+| miranda_velocityx | zfp-acc1e-4 | 8.20 | 116.26 | 17.20 | 17.40 | 91.63 | 89.07 |
 | nyx_baryon_density | zfp-acc1e-4 | 2.73 | 108.59 | 15.28 | 15.40 | 44.11 | 44.19 |
 | miranda_density | zfp-rate16 | 2.00 | 157.65 | 30.31 | 31.38 | 29.65 | 30.58 |
 | miranda_pressure | zfp-rate16 | 2.00 | 160.06 | 29.28 | 30.07 | 30.17 | 31.87 |
+| miranda_velocityx | zfp-rate16 | 2.00 | 165.91 | 29.67 | 29.80 | 30.08 | 28.53 |
 | nyx_baryon_density | zfp-rate16 | 2.00 | 136.19 | 30.23 | 33.07 | 32.01 | 35.26 |
 
