@@ -6,13 +6,13 @@
 #   Custo: s/shot e as linhas "disk: wrote/read" de cada caso.
 # Uso: MAM=<binario> DIR=<diretorio do arquivo de checkpoint> bash gate8-disco.sh
 set -e
-module load rocm/7.0.2 2>/dev/null || module load rocm
-export ROCM_PATH=${ROCM_PATH:-/opt/rocm-7.0.2}
+if type module >/dev/null 2>&1; then module load rocm/7.0.2 2>/dev/null || module load rocm 2>/dev/null || true; fi   # native node; inside the container there is no module
+export ROCM_PATH=${ROCM_PATH:-/opt/rocm}
 export HIP_VISIBLE_DEVICES=0 ROCR_VISIBLE_DEVICES=0
 export HSA_ENABLE_SDMA=0
 cd ~/mamute-work
-ARCTO_SRC=$HOME/sweep_mi300a_568107/work/arcto
-export LD_LIBRARY_PATH=$ARCTO_SRC/build_probe_native/lib:$ROCM_PATH/lib:${LD_LIBRARY_PATH:-}
+ARCTO_LIBD=${ARCTO_LIBD:-$HOME/sweep_mi300a_568107/work/arcto/build_probe_native/lib}   # the libarcto the binary was built against
+export LD_LIBRARY_PATH=$ARCTO_LIBD:$ROCM_PATH/lib:${LD_LIBRARY_PATH:-}
 MAM=${MAM:-$PWD/build_s6/src/interfaces/mamute}
 DIR=${DIR:-$PWD/ckpt-disk}; mkdir -p "$DIR"
 P=${PREFIX:-s8}

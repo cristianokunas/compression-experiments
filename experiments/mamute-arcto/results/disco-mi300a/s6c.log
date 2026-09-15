@@ -1,0 +1,33 @@
+S6C inicio 21:25 sdumont2nd4008 rocm=7.0.1
+omp offload ok 2.09715e+06
+S6C BUILD OK 21:26
+binario: /petrobr/parceirosbr/home/cristiano.kunas/mamute-work/build_s6c/src/interfaces/mamute  disco: /petrobr/parceirosbr/home/cristiano.kunas/mamute-work/ckpt-disk (172.21.11.1@o2ib1:172.21.11.2@o2ib1:172.21.11.3@o2ib1:172.21.11.4@o2ib1:172.21.11.5@o2ib1:172.21.11.6@o2ib1:172.21.11.7@o2ib1:172.21.11.8@o2ib1:/exa2/petrobr 52G livres)
+TEMPO_MEDIO_SHOT s8c_none 0.474 s
+===== G1: raw em host =====
+w checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 214.81 MB, pinned host pool 31.55 GB in 32 pieces.
+TEMPO_MEDIO_SHOT s8c_raw_host 0.866 s
+IGUAL   s8c_none == s8c_raw_host
+===== G2: raw em disco =====
+w checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 268.56 MB, pinned host ring 215 MB in 1 pieces, levels on disk at /
+w checkpoint store [gpu 0] disk: wrote 31.51 GB in 33.7701 s (1.0019 GB/s), read 31.51 GB in 22.2469 s (1.52084 GB/s); next shot overwrites /petrobr/parceirosbr/home/cristiano.kunas
+TEMPO_MEDIO_SHOT s8c_raw_disk 54.479 s
+IGUAL   s8c_none == s8c_raw_disk
+===== G3: lz4 e snappy em disco =====
+4 checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 269.10 MB, pinned host ring 215.87 MB in 1 pieces, levels on disk a
+4 checkpoint store [gpu 0] disk: wrote 25.07 GB in 30.538 s (0.881358 GB/s), read 25.07 GB in 17.9467 s (1.49971 GB/s); next shot overwrites /petrobr/parceirosbr/home/cristiano.kuna
+TEMPO_MEDIO_SHOT s8c_lz4_disk 77.159 s
+IGUAL   s8c_none == s8c_lz4_disk
+4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+appy checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 286.53 MB, pinned host ring 250.94 MB in 1 pieces, levels on dis
+appy checkpoint store [gpu 0] disk: wrote 25.18 GB in 27.7618 s (0.974018 GB/s), read 25.18 GB in 17.7731 s (1.52143 GB/s); next shot overwrites /petrobr/parceirosbr/home/cristiano.
+TEMPO_MEDIO_SHOT s8c_snappy_disk 48.511 s
+IGUAL   s8c_none == s8c_snappy_disk
+===== referencia de custo: lz4 em host =====
+4 checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 215.14 MB, pinned host pool 31.67 GB in 34 pieces.
+TEMPO_MEDIO_SHOT s8c_lz4_host 1.924 s
+IGUAL   s8c_none == s8c_lz4_host
+total 20
+drwxrwx---   2 cristiano.kunas parceirosbr  4096 Sep 14 22:27 .
+drwxrwx--- 134 cristiano.kunas parceirosbr 16384 Sep 14 22:27 ..
+GATE8 DONE
+S6C CHAIN DONE 22:28

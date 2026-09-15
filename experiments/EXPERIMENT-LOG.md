@@ -1737,3 +1737,41 @@ tabela de reivindicação vai para LDS (E07), com o tráfego de cache já resolv
 desacoplamento visto na MI300A (E18) e o oposto da MI210, onde o cache é o gargalo. Os
 contadores do herdado na MI300A (E18: 3.9e8 / 7.5e8, 52 %) têm a mesma fração L1→L2 com o
 dobro das contagens (dup diferente ou agregação por XCD), o que não muda a leitura.
+
+## E29 — Passo 6: o store em disco e o codec raw, gate no med (2026-09-14/15)
+
+mamute 7458158b: `gpu_ckpt_place = disk` (chunks compactados no device por kernel OMP-offload,
+anel de 4 slots pinados, thread escritora com `pwrite`, leitura com `pread` direto para o
+layout compacto, `fdatasync` + `POSIX_FADV_DONTNEED` antes da primeira leitura) e
+`gpu_ckpt_compress = raw` (mesmo caminho sem codec, em host ou disco). O nó desta vez foi o
+sdumont2nd4008, que só tem ROCm 6.3.3 nativo: build e execução inteiros no container 7.0.1
+(`s6-chain-c.sh`), com o arcto 5c60be3 compilado no container. Med, 601 níveis, 32.3 GB por
+tiro, 20 tiros, arquivo no home (Lustre). Resultados em `mamute-arcto/results/disco-mi300a/`.
+
+| caso | imagem | s/shot mediana (IQR) | disco por tiro (mediana) |
+|---|---|---|---|
+| residente | referência | 0.41 (0.41–0.41) | |
+| raw em host | **byte-idêntica** | 0.48 (0.48–0.48) | |
+| lz4 em host | byte-idêntica | 1.58 (1.56–1.62) | |
+| raw em disco | **byte-idêntica** | 53.9 (53.7–54.6) | 31.5 GB escritos em 22.7 s (1.49 GB/s), lidos em 22.1 s (1.53 GB/s) |
+| lz4 em disco, VERIFY ligado | byte-idêntica, 601 níveis verificados, 0 divergências | 76.6 (76.1–77.3) | 25.1 GB em 18.5 s (1.46 GB/s), lidos em 18.1 s (1.49 GB/s) |
+| snappy em disco | byte-idêntica | 48.2 (47.8–48.8) | 25.1 GB em 18.7 s (1.44 GB/s), lidos em 17.7 s (1.53 GB/s) |
+
+Leituras:
+
+1. **Correção**: os cinco caminhos novos reproduzem a imagem residente byte a byte, e o
+   VERIFY do lz4 em disco confere os 601 níveis por tiro. O anel de 4 slots (216 MB pinados)
+   e o working set de device de 269 MB substituem o pool de 32 GB do placement em host: no
+   disco o custo de memória do store é constante, independe de `ns`.
+2. **Custo, no Lustre a 1.5 GB/s**: o disco domina e a compressão sem perdas compra pouco,
+   porque a razão no campo denso é 1.26: raw 45 s de E/S por tiro, lz4 e snappy 36 s (20 %
+   a menos, proporcional aos bytes). O resto do tempo (9 s no raw, 12 s no snappy) é D2H/H2D,
+   sincronização por nível e o `fdatasync`. O lz4 em disco leva 76 s só porque o VERIFY
+   copia e compara 32 GB por tiro no host; sem VERIFY fica como o snappy.
+3. **O que o disco pede**: a razão. Com o zfp (3.7x no mesmo campo, E26/E28) a E/S por tiro
+   cairia para ~12 s, abaixo do tempo de propagação em casos grandes. O zfp em disco
+   (passo 6b) é o item que transforma o placement em disco de "viável" em "útil".
+   Medir também num NVMe local, se o nó tiver (o Lustre do home não é o melhor caso).
+4. Os tempos do residente e do lz4 em host mudaram em relação ao E24/E25 (0.41 e 1.58 contra
+   0.39 e 1.30 no 4010): nó, ROCm 7.0.1 do container e arcto 5c60be3 (otimizado) em vez do
+   `build_probe_native`; não misturar com a série anterior.

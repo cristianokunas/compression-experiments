@@ -44,11 +44,12 @@ Ordem: o que destrava o artigo PDP2027 primeiro, depois o que fecha a tese.
 12. Matriz `test:smoke-rtm` do CI com compressão ligada (os oráculos `mse.py`,
     `pearson_correlation.py` já existem).
 13. Suporte a mais de 1 GPU no store (hoje o RTM GPU é single-GPU; o store já é por device).
-14. **Stride de checkpoint (passo 5): feito e medido em 14/09** (mamute 80617d2a, E27) e o
-    caso de imagem 200³ rodado (E28, `results/caso-imagem-mi300a`, imagens fora do git).
-    Próximo código: passo 6 (store em disco, plano no DESIGN). Pendente de leitura: a imagem
-    de 200³ só mostra os refletores fundos com ganho de exibição (energia cai 200x com a
-    profundidade); decidir mute maior, ganho, ou fonte mais funda para a figura final.
+14. **Stride (passo 5) e store em disco (passo 6): feitos e medidos** (mamute 80617d2a e
+    7458158b; E27, E28, E29). Caso de imagem 200³ rodado nas duas variantes (m8, m9); para o
+    artigo, o m8 com ganho de exibição por profundidade. Próximo código: **passo 6b, zfp em
+    disco** (o placement em disco só compensa com razão alta), e medir o disco num NVMe local.
+    Nota: o nó sdumont2nd4008 só tem ROCm 6.3.3 nativo; mamute compila e roda no container
+    7.0.1 (`s6-chain-c.sh`), que passa a ser o caminho padrão.
 
 ## C. ARCTO
 

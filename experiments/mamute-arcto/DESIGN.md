@@ -173,7 +173,7 @@ do device (20 GB) para o host (135 GB de GTT). Para a pegada escalar com a razã
 é preciso um pool compacto (arena append-only pelos tamanhos reais, com reserva de
 transbordo), extensão do item 3 da rodada 2. Fica registrado; não entra no artigo.
 
-## Passo 6 (implementado em 14/09, mamute 7458158b; gates pendentes): store em disco
+## Passo 6 (implementado em 14/09, mamute 7458158b; gates fechados em 15/09, E29): store em disco
 
 **Por quê.** O caminho CPU do mamute já escreve checkpoints em disco (`ManageWavefieldMD`:
 os primeiros níveis em RAM pelo orçamento `memory`, o resto anexado cru em
@@ -227,3 +227,8 @@ direto do layout compacto. Antes da primeira leitura: `fdatasync` e `POSIX_FADV_
 para as leituras medirem o dispositivo e não o page cache. O log por tiro traz bytes e
 segundos escritos e lidos. Zfp em disco ainda não (rejeitado na configuração). Gates em
 `gate8-disco.sh` (med: raw host, raw disco, lz4 e snappy em disco, todos contra o residente).
+
+**Gate (E29, med, MI300A no container)**: raw em host, raw em disco, lz4 e snappy em disco, todos
+byte-idênticos ao residente; VERIFY limpo. No Lustre a 1.5 GB/s o disco domina (raw 45 s de E/S
+por tiro, lz4/snappy 36 s, proporcional aos bytes, razão 1.26). Próximo: **passo 6b, zfp em
+disco** (razão 3.7x → ~12 s), e medição em NVMe local.
