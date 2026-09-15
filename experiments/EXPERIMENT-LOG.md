@@ -1797,3 +1797,41 @@ Leitura: a tabela sozinha vale **1.53x** a 64 KiB e **1.37x** a 8 KiB na MI300X 
 na CDNA3 o gargalo do port não é a tabela contra o L1, e o salto grande vem da tabela de
 reivindicação em LDS (E18 fecho MI300X: 7.2x). Uma configuração (64 KiB, 2048) tem IQR largo
 (14.03–15.78), bimodal, registrada como está (o protocolo marca, não remove).
+
+## E30 — Passo 6b: o anel de disco compartilhado e o zfp em disco (2026-09-15)
+
+mamute a54c25b1: o anel de disco vira `GpuCkptDiskRing` (slots pinados, thread escritora,
+extents por nível, leitura para o slot 0, contabilidade) usado pelo batched (chunks compactados,
+evento HIP por slot) e pelo zfp (o wrapper escreve o stream direto num slot do anel, chamada
+síncrona, sem evento). `gpu_ckpt_place = disk` vale para todos os codecs. Gate9 no med, 20 tiros,
+container 7.0.1 no sdumont2nd4008, arquivo no NVMe local (Micron 7450, ext4), `HSA_ENABLE_SDMA=0`.
+Resultados em `mamute-arcto/results/disco-mi300a/` (`s9_*`); o gate8 repetido no NVMe está em
+`s8n_*`.
+
+| caso | imagem | s/shot mediana (IQR) | disco por tiro (medianas) |
+|---|---|---|---|
+| residente | referência | 0.40 (0.40–0.40) | |
+| raw em disco | byte-idêntica (regressão do anel) | 33.8 (33.7–33.9) | 31.5 GB: escrita 10.6 s (3.2 GB/s), leitura 12.3 s (2.8 GB/s) |
+| lz4 em disco | byte-idêntica | 37.2 (37.0–38.0) | 25.1 GB: 12.3 s (2.2 GB/s), 10.0 s (2.7 GB/s) |
+| zfp 1e-6 em host | 9.9e-6 do range (= E24) | 5.58 (5.56–5.58) | |
+| zfp 1e-6 em disco | **byte-idêntica ao zfp em host** | 13.4 (13.3–13.5) | 8.5 GB (razão 3.76): 2.8 s (3.2 GB/s), 3.7 s (2.5 GB/s) |
+| zfp 1e-4 em disco | 2.3e-4 do range (= E24) | 13.4 (13.1–13.5) | 8.2 GB (3.87) |
+| zfp 1e-9 em disco | 7.4e-8 do range | 14.4 (14.1–14.7) | 9.1 GB (3.51) |
+
+Leituras:
+
+1. **Correção**: raw e lz4 em disco continuam byte-idênticos depois do refactor; o zfp em disco
+   devolve exatamente a imagem do zfp em host no mesmo bound (mesmo codec, só muda onde o
+   stream vive), e os erros por bound são os do E24.
+2. **No disco a razão decide.** Com razão 1.26 o lossless não paga o codec num NVMe (lz4 37 s
+   contra raw 34 s: economiza 6 GB mas gasta mais no codec e nas sincronizações por nível);
+   com razão 3.8 o zfp reduz a E/S por tiro de 23 s para 6.5 s e o tiro de 34 s para 13 s,
+   **2.5x mais barato que o raw em disco**. O resto do tiro do zfp (13.4 − 6.5 = 6.9 s) é o
+   próprio wrapper síncrono (5.6 s no placement em host) mais ~1.3 s de sincronização: o item
+   2 da rodada 2 (zfp persistente e assíncrono) continua sendo o próximo ganho grande.
+3. **Memória**: com o disco, o store ocupa 4 slots pinados (216 MB no batched, 4 × max_out no
+   zfp) e um working set de device de um a três níveis, independente de `ns`: é o terceiro
+   nível da hierarquia (device, host, disco) com custo de memória constante.
+4. **Lustre × NVMe** (gate8 nas duas): no Lustre do home a escrita fica em 1.5 GB/s e a leitura
+   em 1.5 GB/s; no NVMe local 3.2 e 2.8 GB/s (medianas; o primeiro tiro no NVMe escreve a
+   0.9 GB/s, cache de página fria). O raw em disco vai de 54 s (Lustre) para 34 s (NVMe).

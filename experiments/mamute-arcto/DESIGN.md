@@ -232,3 +232,11 @@ segundos escritos e lidos. Zfp em disco ainda não (rejeitado na configuração)
 byte-idênticos ao residente; VERIFY limpo. No Lustre a 1.5 GB/s o disco domina (raw 45 s de E/S
 por tiro, lz4/snappy 36 s, proporcional aos bytes, razão 1.26). Próximo: **passo 6b, zfp em
 disco** (razão 3.7x → ~12 s), e medição em NVMe local.
+
+## Passo 6b (implementado e medido em 15/09, mamute a54c25b1; E30): anel compartilhado e zfp em disco
+
+`GpuCkptDiskRing` (anel pinado, thread escritora, extents, leitura, contabilidade) é usado pelo
+batched e pelo zfp; `gpu_ckpt_place = disk` vale para todo codec. No NVMe: zfp 1e-6 em disco
+byte-idêntico ao zfp em host, 13.4 s/shot contra 34 s do raw em disco (E/S 6.5 s contra 23 s),
+lossless não paga o codec com razão 1.26. Próximo na fila do custo: zfp persistente e
+assíncrono (item 2 da rodada 2), que também encurta o caminho em disco.

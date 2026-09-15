@@ -1,0 +1,113 @@
+[2026-09-14 23:52:18.769] [[32minfo[0m] [0] Simulation time (T) set to 0.3 s (ns = 601 time steps, dt = 0.0005 s).
+[2026-09-14 23:52:18.770] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-14 23:52:18.850] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-14 23:52:18.850] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-14 23:52:18.850] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:52:18.850] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-14 23:52:18.850] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:52:18.856] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-14 23:52:18.856] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-14 23:52:18.891] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 23:52:18.891] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 23:52:18.893] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 23:52:18.893] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 23:52:19.061] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-14 23:52:19.061] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-14 23:52:19.061] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-14 23:52:19.068] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-14 23:52:19.068] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 5 from fpeak=30 sim_dt=0.0005).
+[2026-09-14 23:52:19.068] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (10, 10, 10) m.
+[2026-09-14 23:52:19.068] [[32minfo[0m] [0] Running RTM.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Number of coordinates: 25 coords.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Number of coordinates: 361 coords.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Number of traces:      361 traces.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Border (x, y, z):   (695, 695, 695) m.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Grid size w/border: 6751269 cells.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Domain w/border:    (945, 945, 945) m.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Original grid size: 704969 cells.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Original domain:    (445, 445, 445) m.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-14 23:52:19.069] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:52:19.151] [[32minfo[0m] [0] RTM GPU checkpoint store: keeping 601 of 601 forward levels (one every 1, the imaging-condition step).
+[2026-09-14 23:52:19.151] [[32minfo[0m] [0] GPU checkpoint store: zfp.
+[2026-09-14 23:52:19.151] [[32minfo[0m] [0] GPU checkpoint store: levels on disk under /tmp/cristiano.kunas/ckpt-disk, ring of 4 pinned slots.
+[2026-09-14 23:52:19.221] [[32minfo[0m] [0] zfp checkpoint store [gpu 0]: 601 levels of 53.69 MB, absolute error bound 0.0001; device working set 53.69 MB, pinned host ring 281.03 MB in 1 pieces, levels on disk at /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:52:35.024] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86945 (31.51 GB -> 8.14 GB, error bound 0.0001).
+[2026-09-14 23:52:35.024] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.14 GB in 7.10777 s (1.23019 GB/s), read 8.14 GB in 3.58851 s (2.43664 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:52:35.024] [[32minfo[0m] [0] Processed shot 0, memory=1.11 GB, time=15.9548s.
+[2026-09-14 23:52:48.288] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86602 (31.51 GB -> 8.15 GB, error bound 0.0001).
+[2026-09-14 23:52:48.288] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.15 GB in 2.65455 s (3.29685 GB/s), read 8.15 GB in 3.58783 s (2.43926 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:52:48.288] [[32minfo[0m] [0] Processed shot 1, memory=1.11 GB, time=13.2637s.
+[2026-09-14 23:53:00.989] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86471 (31.51 GB -> 8.15 GB, error bound 0.0001).
+[2026-09-14 23:53:00.989] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.15 GB in 2.82154 s (3.10278 GB/s), read 8.15 GB in 3.5767 s (2.44768 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:53:00.989] [[32minfo[0m] [0] Processed shot 2, memory=1.11 GB, time=12.7001s.
+[2026-09-14 23:53:14.822] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86541 (31.51 GB -> 8.15 GB, error bound 0.0001).
+[2026-09-14 23:53:14.822] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.15 GB in 2.7026 s (3.23875 GB/s), read 8.15 GB in 3.5925 s (2.43648 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:53:14.822] [[32minfo[0m] [0] Processed shot 3, memory=1.11 GB, time=13.8324s.
+[2026-09-14 23:53:28.731] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86821 (31.51 GB -> 8.15 GB, error bound 0.0001).
+[2026-09-14 23:53:28.731] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.15 GB in 2.69325 s (3.24765 GB/s), read 8.15 GB in 3.5682 s (2.45129 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:53:28.731] [[32minfo[0m] [0] Processed shot 4, memory=1.11 GB, time=13.9089s.
+[2026-09-14 23:53:42.660] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86188 (31.51 GB -> 8.16 GB, error bound 0.0001).
+[2026-09-14 23:53:42.660] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.16 GB in 2.69695 s (3.2485 GB/s), read 8.16 GB in 3.58997 s (2.44042 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:53:42.660] [[32minfo[0m] [0] Processed shot 5, memory=1.11 GB, time=13.9278s.
+[2026-09-14 23:53:56.062] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85824 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:53:56.062] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.70617 s (3.24049 GB/s), read 8.17 GB in 3.59698 s (2.43796 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:53:56.062] [[32minfo[0m] [0] Processed shot 6, memory=1.11 GB, time=13.4021s.
+[2026-09-14 23:54:07.684] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85679 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:54:07.684] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.87206 s (3.05445 GB/s), read 8.17 GB in 3.6348 s (2.4135 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:54:07.684] [[32minfo[0m] [0] Processed shot 7, memory=1.11 GB, time=11.6209s.
+[2026-09-14 23:54:20.929] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85757 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:54:20.929] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.65258 s (3.30652 GB/s), read 8.17 GB in 3.58136 s (2.44902 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:54:20.929] [[32minfo[0m] [0] Processed shot 8, memory=1.11 GB, time=13.2447s.
+[2026-09-14 23:54:34.110] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.86057 (31.51 GB -> 8.16 GB, error bound 0.0001).
+[2026-09-14 23:54:34.110] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.16 GB in 2.66795 s (3.28492 GB/s), read 8.16 GB in 3.57906 s (2.44869 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:54:34.111] [[32minfo[0m] [0] Processed shot 9, memory=1.11 GB, time=13.1807s.
+[2026-09-14 23:54:46.908] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85964 (31.51 GB -> 8.16 GB, error bound 0.0001).
+[2026-09-14 23:54:46.908] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.16 GB in 2.74268 s (3.19619 GB/s), read 8.16 GB in 3.61067 s (2.42784 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:54:46.908] [[32minfo[0m] [0] Processed shot 10, memory=1.11 GB, time=12.7966s.
+[2026-09-14 23:55:00.346] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85583 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:55:00.346] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.69679 s (3.25379 GB/s), read 8.17 GB in 3.59487 s (2.44092 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:55:00.346] [[32minfo[0m] [0] Processed shot 11, memory=1.11 GB, time=13.4379s.
+[2026-09-14 23:55:13.879] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85422 (31.51 GB -> 8.18 GB, error bound 0.0001).
+[2026-09-14 23:55:13.880] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.18 GB in 2.73277 s (3.21229 GB/s), read 8.18 GB in 3.59258 s (2.44349 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:55:13.880] [[32minfo[0m] [0] Processed shot 12, memory=1.11 GB, time=13.5327s.
+[2026-09-14 23:55:27.420] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.8551 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:55:27.421] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.71152 s (3.23672 GB/s), read 8.17 GB in 3.59496 s (2.44132 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:55:27.421] [[32minfo[0m] [0] Processed shot 13, memory=1.11 GB, time=13.5405s.
+[2026-09-14 23:55:40.540] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.8583 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:55:40.540] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.6669 s (3.28815 GB/s), read 8.17 GB in 3.58202 s (2.44811 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:55:40.540] [[32minfo[0m] [0] Processed shot 14, memory=1.11 GB, time=13.1188s.
+[2026-09-14 23:55:52.941] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.8622 (31.51 GB -> 8.16 GB, error bound 0.0001).
+[2026-09-14 23:55:52.941] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.16 GB in 2.81588 s (3.11104 GB/s), read 8.16 GB in 3.6017 s (2.43227 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:55:52.941] [[32minfo[0m] [0] Processed shot 15, memory=1.11 GB, time=12.4004s.
+[2026-09-14 23:56:06.395] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85858 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:56:06.395] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.67593 s (3.27681 GB/s), read 8.17 GB in 3.60226 s (2.43418 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:56:06.395] [[32minfo[0m] [0] Processed shot 16, memory=1.11 GB, time=13.4532s.
+[2026-09-14 23:56:19.864] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85715 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:56:19.864] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.6827 s (3.26976 GB/s), read 8.17 GB in 3.58125 s (2.44936 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:56:19.864] [[32minfo[0m] [0] Processed shot 17, memory=1.11 GB, time=13.4685s.
+[2026-09-14 23:56:33.312] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.85792 (31.51 GB -> 8.17 GB, error bound 0.0001).
+[2026-09-14 23:56:33.312] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.17 GB in 2.67296 s (3.28102 GB/s), read 8.17 GB in 3.58043 s (2.44943 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:56:33.312] [[32minfo[0m] [0] Processed shot 18, memory=1.11 GB, time=13.4474s.
+[2026-09-14 23:56:46.841] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.8609 (31.51 GB -> 8.16 GB, error bound 0.0001).
+[2026-09-14 23:56:46.841] [[32minfo[0m] [0] zfp checkpoint store [gpu 0] disk: wrote 8.16 GB in 2.6795 s (3.27048 GB/s), read 8.16 GB in 3.58056 s (2.44746 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zfp_gpu0_64249.bin.
+[2026-09-14 23:56:46.841] [[32minfo[0m] [0] Processed shot 19, memory=1.11 GB, time=13.528s.
+[2026-09-14 23:56:47.336] [[32minfo[0m] [0] Writing RTM image to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/s9_zfp1e-4_disk/./projects/example/data/rtm_image.bin".
+Total execution time: 269.388 seconds.

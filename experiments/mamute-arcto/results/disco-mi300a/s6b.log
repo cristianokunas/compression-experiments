@@ -1,0 +1,73 @@
+srun: Job 614905 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 614905 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for StepId=614905.7
+S6B inicio 23:19 sdumont2nd4008
+srun: error: slurm_receive_msgs: [[sdumont2nd4008]:41498] failed: Socket timed out on send/recv operation
+srun: error: Failure sending signal 0 to StepId=614905.7 on node sdumont2nd4008: Communication connection failure
+S6B BUILD OK 23:21
+S6B gate9 inicio 23:21
+binario: /petrobr/parceirosbr/home/cristiano.kunas/mamute-work/build_s6b/src/interfaces/mamute  disco: /tmp/cristiano.kunas/ckpt-disk (/dev/nvme0n1p3 ext4 3.3T livres)
+TEMPO_MEDIO_SHOT s9_none 0.474 s
+===== G1: raw e lz4 em disco (regressao do anel) =====
+w checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+w checkpoint store [gpu 0] disk: wrote 31.51 GB in 39.0764 s (0.865845 GB/s), read 31.51 GB in 12.1617 s (2.78201 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt
+TEMPO_MEDIO_SHOT s9_raw_disk 35.111 s
+IGUAL   s9_none == s9_raw_disk
+4 checkpoint store: shot ratio 1.25708 (31.51 GB -> 25.07 GB across the restored levels).
+4 checkpoint store [gpu 0] disk: wrote 25.07 GB in 29.6312 s (0.908329 GB/s), read 25.07 GB in 9.89705 s (2.71949 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt
+TEMPO_MEDIO_SHOT s9_lz4_disk 38.090 s
+IGUAL   s9_none == s9_lz4_disk
+===== G2: zfp 1e-6 em host e em disco =====
+p checkpoint store: shot ratio 3.75505 (31.51 GB -> 8.39 GB, error bound 1e-06).
+TEMPO_MEDIO_SHOT s9_zfp1e-6_host 6.011 s
+  max|err|=1.560e-08 (9.92e-06 do range) pearson=1.000000000
+p checkpoint store: shot ratio 3.75505 (31.51 GB -> 8.39 GB, error bound 1e-06).
+p checkpoint store [gpu 0] disk: wrote 8.39 GB in 7.37235 s (1.22217 GB/s), read 8.39 GB in 3.66214 s (2.46039 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zf
+TEMPO_MEDIO_SHOT s9_zfp1e-6_disk 13.509 s
+  max|err|=1.560e-08 (9.92e-06 do range) pearson=1.000000000
+IGUAL   s9_zfp1e-6_host == s9_zfp1e-6_disk
+===== G3: zfp 1e-4 e 1e-9 em disco =====
+p checkpoint store: shot ratio 3.86945 (31.51 GB -> 8.14 GB, error bound 0.0001).
+p checkpoint store [gpu 0] disk: wrote 8.14 GB in 7.10777 s (1.23019 GB/s), read 8.14 GB in 3.58851 s (2.43664 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zf
+TEMPO_MEDIO_SHOT s9_zfp1e-4_disk 13.388 s
+  max|err|=3.638e-07 (2.31e-04 do range) pearson=0.999999818
+p checkpoint store: shot ratio 3.50735 (31.51 GB -> 8.98 GB, error bound 1e-09).
+p checkpoint store [gpu 0] disk: wrote 8.98 GB in 7.87965 s (1.22425 GB/s), read 8.98 GB in 3.89061 s (2.47946 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_zf
+TEMPO_MEDIO_SHOT s9_zfp1e-9_disk 14.523 s
+  max|err|=1.164e-10 (7.40e-08 do range) pearson=1.000000000
+GATE9 DONE
+S6B CHAIN DONE 00:01
