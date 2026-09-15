@@ -1,0 +1,42 @@
+== inicio 2026-09-15T02:20:04+02:00 vianden-1 ==
+STAGE pmc-builds rc=0 02:29
+PMC 1cea1b3 [TCP_TOTAL_CACHE_ACCESSES_sum TCP_TCC_READ_REQ_sum] rc=0 csv=1
+PMC 1cea1b3 [TCC_HIT TCC_MISS] rc=0 csv=1
+PMC 1cea1b3 [SQ_WAVES SQ_BUSY_CYCLES] rc=0 csv=1
+PMC 1cea1b3 [GRBM_COUNT GRBM_GUI_ACTIVE] rc=0 csv=1
+PMC 4d49ad2 [TCP_TOTAL_CACHE_ACCESSES_sum TCP_TCC_READ_REQ_sum] rc=0 csv=1
+PMC 4d49ad2 [TCC_HIT TCC_MISS] rc=0 csv=1
+PMC 4d49ad2 [SQ_WAVES SQ_BUSY_CYCLES] rc=0 csv=1
+PMC 4d49ad2 [GRBM_COUNT GRBM_GUI_ACTIVE] rc=0 csv=1
+PMC 46eac67 [TCP_TOTAL_CACHE_ACCESSES_sum TCP_TCC_READ_REQ_sum] rc=0 csv=1
+PMC 46eac67 [TCC_HIT TCC_MISS] rc=0 csv=1
+PMC 46eac67 [SQ_WAVES SQ_BUSY_CYCLES] rc=0 csv=1
+PMC 46eac67 [GRBM_COUNT GRBM_GUI_ACTIVE] rc=0 csv=1
+PMC 35a6442 [TCP_TOTAL_CACHE_ACCESSES_sum TCP_TCC_READ_REQ_sum] rc=0 csv=1
+PMC 35a6442 [TCC_HIT TCC_MISS] rc=0 csv=1
+PMC 35a6442 [SQ_WAVES SQ_BUSY_CYCLES] rc=0 csv=1
+PMC 35a6442 [GRBM_COUNT GRBM_GUI_ACTIVE] rc=0 csv=1
+STAGE pmc 02:31
+STAGE htsweep-builds chunk=65536 rc=1 02:51
+STAGE htsweep-builds chunk=8192 rc=1 02:57
+DONE ht=16384 chunk=65536 (30 runs)
+DONE ht=16384 chunk=8192 (30 runs)
+DONE ht=8192 chunk=65536 (30 runs)
+DONE ht=8192 chunk=8192 (30 runs)
+DONE ht=4096 chunk=65536 (30 runs)
+DONE ht=4096 chunk=8192 (30 runs)
+DONE ht=2048 chunk=65536 (30 runs)
+DONE ht=2048 chunk=8192 (30 runs)
+DONE ht=1024 chunk=65536 (30 runs)
+DONE ht=1024 chunk=8192 (30 runs)
+DONE ht=512 chunk=65536 (30 runs)
+DONE ht=512 chunk=8192 (30 runs)
+DONE ht=256 chunk=65536 (30 runs)
+DONE ht=256 chunk=8192 (30 runs)
+DONE ht=128 chunk=65536 (30 runs)
+DONE ht=128 chunk=8192 (30 runs)
+DONE ht=64 chunk=65536 (30 runs)
+DONE ht=64 chunk=8192 (30 runs)
+STAGE htsweep-perrep 03:45
+== fim 2026-09-15T03:45:00+02:00 ==
+VIANDEN2 ALL DONE

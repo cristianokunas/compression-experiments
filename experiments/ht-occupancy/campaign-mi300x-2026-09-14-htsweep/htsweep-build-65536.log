@@ -1,0 +1,34 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /tmp/vianden-2/htsweep/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/vianden-2/htsweep/work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  flags: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)

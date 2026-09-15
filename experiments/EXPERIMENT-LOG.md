@@ -1775,3 +1775,25 @@ Leituras:
 4. Os tempos do residente e do lz4 em host mudaram em relação ao E24/E25 (0.41 e 1.58 contra
    0.39 e 1.30 no 4010): nó, ROCm 7.0.1 do container e arcto 5c60be3 (otimizado) em vez do
    `build_probe_native`; não misturar com a série anterior.
+
+## E08 (fecho MI300X, 2026-09-15) — Varredura da tabela por repetição na quinta GPU
+
+Segunda janela na `vianden-1` (a primeira perdeu esta varredura com o `/tmp` do nó, ver a
+lição em `campaign-mi300x-2026-09-14-htsweep/README.md`): mesmo protocolo da MI300A (E08
+fecho MI300A), 540 CSVs na home, zero falhas. Dados em
+`ht-occupancy/campaign-mi300x-2026-09-14-htsweep/` (`runs/`, `ratio-gate/` com os bytes
+exatos por tamanho).
+
+| tabela | 64 KiB: mediana GB/s (IQR) | 8 KiB: mediana GB/s (IQR) |
+|---|---|---|
+| 16384 (herdado) | 13.09 (11.92–13.20) | 17.68 (17.62–17.76) |
+| 4096 | 15.07 (15.01–15.09) | 17.88 (17.79–17.96) |
+| 1024 | 17.22 (16.83–17.28) | 20.40 (20.35–20.45) |
+| 256 | 19.55 (19.48–19.64) | 23.32 (23.23–23.41) |
+| 64 | 20.05 (19.98–20.12) | 24.23 (24.18–24.36) |
+
+Leitura: a tabela sozinha vale **1.53x** a 64 KiB e **1.37x** a 8 KiB na MI300X (MI300A: 1.34x e
+1.28x), curva suave sem joelho marcado, saturando em 256. A mesma conclusão do fecho MI300A:
+na CDNA3 o gargalo do port não é a tabela contra o L1, e o salto grande vem da tabela de
+reivindicação em LDS (E18 fecho MI300X: 7.2x). Uma configuração (64 KiB, 2048) tem IQR largo
+(14.03–15.78), bimodal, registrada como está (o protocolo marca, não remove).

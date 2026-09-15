@@ -1,0 +1,6 @@
+date=2026-09-15T02:57:50+02:00
+host=vianden-1 MI300X
+commit=f3e70b7 (feat/ht-size-override)
+input=tests/data/tti_rsf_64x64x64_t050.bin dup=512 (527 MB dense TTI)
+reps=30 (one process each, -w 3 -i 1), chunks 65536 8192, sizes 16384..64
+sif=/home/ckunas/arcto_toolchain.sif (ROCm 7.0.1), host ROCm 7.0.1, kadeploy ubuntu2404
