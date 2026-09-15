@@ -1,0 +1,5 @@
+# estados representativos para PMC (E18): herdado, tabela+LDS, claim em LDS, curado
+1cea1b3
+4d49ad2
+46eac67
+35a6442

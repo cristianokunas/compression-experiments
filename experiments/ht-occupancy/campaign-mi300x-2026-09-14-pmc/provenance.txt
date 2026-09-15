@@ -1,0 +1,4 @@
+date=2026-09-15T02:29:20+02:00
+host=vianden-1 MI300X gfx942 kadeploy ubuntu2404 rocm 7.0.1 host, container 7.0.1
+input=tests/data/tti_rsf_64x64x64_t050.bin dup=64, chunk 65536, -w 1 -i 1 (como E18)
+rocprofv3 do container, HIP_VISIBLE_DEVICES=0

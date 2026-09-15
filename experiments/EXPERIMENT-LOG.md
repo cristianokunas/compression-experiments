@@ -1714,3 +1714,26 @@ variantes mostram as três estruturas; a fonte funda deixa a interface inclinada
 mais nítida e a faixa rasa some, mas o ganho de exibição é o que faz a diferença, não o mute
 nem a profundidade da fonte. Figuras `fig_rtm_images_big2[_gain][_1e-9]`. Para o artigo: o
 m8 (fonte na superfície, geometria convencional) com ganho de exibição.
+
+## E18 (fecho MI300X, PMC, 2026-09-15) — Contadores nos quatro estados na quinta GPU
+
+Segunda janela na `vianden-1` (kadeploy; contadores funcionam sem ajuste, ao contrário do
+lunaris). `rocprofv3` do container 7.0.1, kernel `lz4CompressBatchKernel`, soma sobre os
+dispatches, entrada densa x64 e chunk 64 KiB como no E18. Dados em
+`ht-occupancy/campaign-mi300x-2026-09-14-pmc/`.
+
+| estado | TCP_TCC_READ_REQ | TCP_TOTAL_CACHE_ACCESSES | L1→L2 | TCC_HIT / MISS | GRBM_COUNT (ciclos) |
+|---|---|---|---|---|---|
+| herdado (1cea1b3) | 1.93e8 | 3.60e8 | **54 %** | 2.31e8 / 8.07e7 | 4.20e8 |
+| + tabela + LDS (4d49ad2) | 1.91e6 | 8.43e7 | 2.3 % | 2.93e6 / 2.83e6 | 4.00e8 |
+| + claim em LDS (46eac67) | 1.91e6 | 8.34e7 | 2.3 % | 2.90e6 / 2.86e6 | 4.51e7 |
+| curado (35a6442) | 1.96e6 | 8.40e7 | 2.3 % | 2.96e6 / 2.97e6 | 4.17e7 |
+
+Leitura: a assinatura do E18 se repete na MI300X: dimensionar a tabela derruba o tráfego
+L1→L2 em **100x** (1.9e8 → 1.9e6 requisições) e os acessos ao L1 em 4.3x; mas na CDNA3 isso
+sozinho quase não muda os ciclos do kernel (4.2e8 → 4.0e8 neste regime x64), porque o tempo
+está no twin-scan e na reivindicação de matches, não no cache: os ciclos só caem 9x quando a
+tabela de reivindicação vai para LDS (E07), com o tráfego de cache já resolvido. É o mesmo
+desacoplamento visto na MI300A (E18) e o oposto da MI210, onde o cache é o gargalo. Os
+contadores do herdado na MI300A (E18: 3.9e8 / 7.5e8, 52 %) têm a mesma fração L1→L2 com o
+dobro das contagens (dup diferente ou agregação por XCD), o que não muda a leitura.

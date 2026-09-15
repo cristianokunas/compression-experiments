@@ -1,0 +1,9 @@
+W20260915 02:29:32.678024 133856388738944 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.223913 sec
+W20260915 02:29:32.679206 133856388738944 simple_timer.cpp:55] [rocprofv3] '/tmp/vianden-2/pmc-builds/work/arcto/build_1cea1b3/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -p 65536 -x 64 -w 1 -i 1 -c true -g 0' ::     0.000000 sec
+W20260915 02:29:32.968173 133856388738944 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,60.817408,1040,58.478277,65.536000,60817408,61056658,1.00,4.76,167.93,12.765,0.362,10.275,10.316,33.356,0.012274,0.0000,0.0000,0.0000,0.0000
+W20260915 02:29:33.534612 133856388738944 simple_timer.cpp:55] [rocprofv3] '/tmp/vianden-2/pmc-builds/work/arcto/build_1cea1b3/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -p 65536 -x 64 -w 1 -i 1 -c true -g 0' ::     0.855406 sec
+E20260915 02:29:33.542452 133856388738944 output_stream.cpp:111] Opened result file: /home/ckunas/vianden-2026-09-14/results/pmc-gfx942/1cea1b3/TCC_HIT/t_counter_collection.csv
+E20260915 02:29:33.549989 133856388738944 output_stream.cpp:111] Opened result file: /home/ckunas/vianden-2026-09-14/results/pmc-gfx942/1cea1b3/TCC_HIT/t_agent_info.csv
+W20260915 02:29:33.552160 133856388738944 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.017413 sec
