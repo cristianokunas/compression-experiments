@@ -1,0 +1,133 @@
+[2026-09-14 22:45:05.062] [[32minfo[0m] [0] Simulation time (T) set to 0.3 s (ns = 601 time steps, dt = 0.0005 s).
+[2026-09-14 22:45:05.064] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-14 22:45:05.159] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-14 22:45:05.159] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-14 22:45:05.159] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 22:45:05.159] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-14 22:45:05.159] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 22:45:05.165] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-14 22:45:05.165] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-14 22:45:05.200] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 22:45:05.200] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 22:45:05.203] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 22:45:05.203] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 22:45:05.374] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-14 22:45:05.374] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-14 22:45:05.374] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 5 from fpeak=30 sim_dt=0.0005).
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (10, 10, 10) m.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Running RTM.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Number of coordinates: 25 coords.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Number of coordinates: 361 coords.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Number of traces:      361 traces.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Border (x, y, z):   (695, 695, 695) m.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Grid size w/border: 6751269 cells.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Domain w/border:    (945, 945, 945) m.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Original grid size: 704969 cells.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Original domain:    (445, 445, 445) m.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-14 22:45:05.380] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 22:45:05.459] [[32minfo[0m] [0] RTM GPU checkpoint store: keeping 601 of 601 forward levels (one every 1, the imaging-condition step).
+[2026-09-14 22:45:05.459] [[32minfo[0m] [0] GPU checkpoint store: lz4.
+[2026-09-14 22:45:05.459] [[32minfo[0m] [0] GPU checkpoint store: levels on disk under /tmp/cristiano.kunas/ckpt-disk, ring of 4 pinned slots.
+[2026-09-14 22:45:05.687] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 269.10 MB, pinned host ring 215.87 MB in 1 pieces, levels on disk at /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:46:26.506] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25708 (31.51 GB -> 25.07 GB across the restored levels).
+[2026-09-14 22:46:26.506] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.07 GB in 31.4852 s (0.854844 GB/s), read 25.07 GB in 9.78728 s (2.74999 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:46:26.506] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:46:26.506] [[32minfo[0m] [0] Processed shot 0, memory=32.55 GB, time=81.1258s.
+[2026-09-14 22:47:29.602] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25606 (31.51 GB -> 25.09 GB across the restored levels).
+[2026-09-14 22:47:29.602] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.09 GB in 12.8601 s (2.0946 GB/s), read 25.09 GB in 9.8283 s (2.74073 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:47:29.602] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:47:29.602] [[32minfo[0m] [0] Processed shot 1, memory=32.55 GB, time=63.0954s.
+[2026-09-14 22:48:31.714] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25562 (31.51 GB -> 25.10 GB across the restored levels).
+[2026-09-14 22:48:31.714] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.10 GB in 13.2929 s (2.02711 GB/s), read 25.10 GB in 9.84458 s (2.73715 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:48:31.714] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:48:31.714] [[32minfo[0m] [0] Processed shot 2, memory=32.55 GB, time=62.1113s.
+[2026-09-14 22:49:35.866] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25588 (31.51 GB -> 25.09 GB across the restored levels).
+[2026-09-14 22:49:35.866] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.09 GB in 12.1295 s (2.22108 GB/s), read 25.09 GB in 9.85826 s (2.73278 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:49:35.866] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:49:35.866] [[32minfo[0m] [0] Processed shot 3, memory=32.55 GB, time=64.1513s.
+[2026-09-14 22:50:37.886] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25676 (31.51 GB -> 25.07 GB across the restored levels).
+[2026-09-14 22:50:37.886] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.07 GB in 13.7535 s (1.95744 GB/s), read 25.07 GB in 9.80915 s (2.74455 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:50:37.886] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:50:37.886] [[32minfo[0m] [0] Processed shot 4, memory=32.56 GB, time=62.0194s.
+[2026-09-14 22:51:40.196] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25482 (31.51 GB -> 25.11 GB across the restored levels).
+[2026-09-14 22:51:40.196] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.11 GB in 12.6503 s (2.13143 GB/s), read 25.11 GB in 9.79279 s (2.75339 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:51:40.196] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:51:40.196] [[32minfo[0m] [0] Processed shot 5, memory=32.56 GB, time=62.3092s.
+[2026-09-14 22:52:42.588] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25379 (31.51 GB -> 25.13 GB across the restored levels).
+[2026-09-14 22:52:42.588] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.13 GB in 12.8809 s (2.095 GB/s), read 25.13 GB in 9.85654 s (2.73782 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:52:42.588] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:52:42.588] [[32minfo[0m] [0] Processed shot 6, memory=32.56 GB, time=62.3915s.
+[2026-09-14 22:53:44.061] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25337 (31.51 GB -> 25.14 GB across the restored levels).
+[2026-09-14 22:53:44.061] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.14 GB in 12.589 s (2.14429 GB/s), read 25.14 GB in 9.79928 s (2.75475 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:53:44.061] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:53:44.061] [[32minfo[0m] [0] Processed shot 7, memory=32.57 GB, time=61.4722s.
+[2026-09-14 22:54:48.137] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25362 (31.51 GB -> 25.14 GB across the restored levels).
+[2026-09-14 22:54:48.137] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.14 GB in 13.4626 s (2.00474 GB/s), read 25.14 GB in 9.86815 s (2.73498 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:54:48.137] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:54:48.137] [[32minfo[0m] [0] Processed shot 8, memory=32.57 GB, time=64.0755s.
+[2026-09-14 22:55:50.606] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.2545 (31.51 GB -> 25.12 GB across the restored levels).
+[2026-09-14 22:55:50.606] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.12 GB in 13.7041 s (1.96803 GB/s), read 25.12 GB in 9.85044 s (2.73796 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:55:50.606] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:55:50.606] [[32minfo[0m] [0] Processed shot 9, memory=32.58 GB, time=62.4684s.
+[2026-09-14 22:56:52.250] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25413 (31.51 GB -> 25.13 GB across the restored levels).
+[2026-09-14 22:56:52.250] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.13 GB in 13.4761 s (2.00192 GB/s), read 25.13 GB in 9.84256 s (2.74097 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:56:52.250] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:56:52.250] [[32minfo[0m] [0] Processed shot 10, memory=32.58 GB, time=61.6433s.
+[2026-09-14 22:57:54.979] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.2531 (31.51 GB -> 25.15 GB across the restored levels).
+[2026-09-14 22:57:54.979] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.15 GB in 13.7113 s (1.96919 GB/s), read 25.15 GB in 9.90057 s (2.72714 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:57:54.979] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:57:54.979] [[32minfo[0m] [0] Processed shot 11, memory=32.59 GB, time=62.7284s.
+[2026-09-14 22:58:57.699] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25268 (31.51 GB -> 25.15 GB across the restored levels).
+[2026-09-14 22:58:57.699] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.15 GB in 12.7284 s (2.12197 GB/s), read 25.15 GB in 9.8546 s (2.74078 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 22:58:57.699] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 22:58:57.699] [[32minfo[0m] [0] Processed shot 12, memory=32.59 GB, time=62.7193s.
+[2026-09-14 23:00:00.879] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25294 (31.51 GB -> 25.15 GB across the restored levels).
+[2026-09-14 23:00:00.879] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.15 GB in 13.2541 s (2.03738 GB/s), read 25.15 GB in 9.8588 s (2.73904 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 23:00:00.879] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 23:00:00.879] [[32minfo[0m] [0] Processed shot 13, memory=32.60 GB, time=63.1794s.
+[2026-09-14 23:01:02.298] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25382 (31.51 GB -> 25.13 GB across the restored levels).
+[2026-09-14 23:01:02.298] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.13 GB in 12.8592 s (2.09848 GB/s), read 25.13 GB in 9.86247 s (2.73611 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 23:01:02.298] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 23:01:02.298] [[32minfo[0m] [0] Processed shot 14, memory=32.60 GB, time=61.4184s.
+[2026-09-14 23:02:06.043] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25491 (31.51 GB -> 25.11 GB across the restored levels).
+[2026-09-14 23:02:06.043] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.11 GB in 13.1705 s (2.0471 GB/s), read 25.11 GB in 9.89266 s (2.72538 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 23:02:06.043] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 23:02:06.043] [[32minfo[0m] [0] Processed shot 15, memory=32.60 GB, time=63.7443s.
+[2026-09-14 23:03:09.061] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.2539 (31.51 GB -> 25.13 GB across the restored levels).
+[2026-09-14 23:03:09.061] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.13 GB in 13.0646 s (2.06535 GB/s), read 25.13 GB in 9.88754 s (2.72899 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 23:03:09.061] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 23:03:09.061] [[32minfo[0m] [0] Processed shot 16, memory=32.61 GB, time=63.0173s.
+[2026-09-14 23:04:12.162] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25347 (31.51 GB -> 25.14 GB across the restored levels).
+[2026-09-14 23:04:12.162] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.14 GB in 14.0485 s (1.92138 GB/s), read 25.14 GB in 9.86487 s (2.73621 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 23:04:12.162] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 23:04:12.162] [[32minfo[0m] [0] Processed shot 17, memory=32.61 GB, time=63.1004s.
+[2026-09-14 23:05:15.118] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.25373 (31.51 GB -> 25.13 GB across the restored levels).
+[2026-09-14 23:05:15.118] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.13 GB in 14.0539 s (1.92022 GB/s), read 25.13 GB in 9.88441 s (2.73023 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 23:05:15.118] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 23:05:15.118] [[32minfo[0m] [0] Processed shot 18, memory=32.62 GB, time=62.9553s.
+[2026-09-14 23:06:18.369] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.2546 (31.51 GB -> 25.12 GB across the restored levels).
+[2026-09-14 23:06:18.369] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 25.12 GB in 12.7246 s (2.11936 GB/s), read 25.12 GB in 9.83019 s (2.7434 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_lz4_gpu0_60995.bin.
+[2026-09-14 23:06:18.369] [[32minfo[0m] [0] lz4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+[2026-09-14 23:06:18.369] [[32minfo[0m] [0] Processed shot 19, memory=32.62 GB, time=63.2503s.
+[2026-09-14 23:06:18.968] [[32minfo[0m] [0] Writing RTM image to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/s8n_lz4_disk/./projects/example/data/rtm_image.bin".
+Total execution time: 1276.54 seconds.

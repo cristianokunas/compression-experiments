@@ -1,0 +1,113 @@
+[2026-09-14 23:06:21.976] [[32minfo[0m] [0] Simulation time (T) set to 0.3 s (ns = 601 time steps, dt = 0.0005 s).
+[2026-09-14 23:06:21.977] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-14 23:06:22.084] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-14 23:06:22.084] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-14 23:06:22.084] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:06:22.084] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-14 23:06:22.084] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:06:22.089] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-14 23:06:22.089] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-14 23:06:22.124] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 23:06:22.125] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 23:06:22.129] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-14 23:06:22.129] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-14 23:06:22.303] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-14 23:06:22.303] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-14 23:06:22.303] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 5 from fpeak=30 sim_dt=0.0005).
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (10, 10, 10) m.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Running RTM.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Number of coordinates: 25 coords.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Number of coordinates: 361 coords.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Number of traces:      361 traces.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] *******************************************************
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Border (x, y, z):   (695, 695, 695) m.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Grid size w/border: 6751269 cells.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Domain w/border:    (945, 945, 945) m.
+[2026-09-14 23:06:22.310] [[32minfo[0m] [0] Original grid size: 704969 cells.
+[2026-09-14 23:06:22.311] [[32minfo[0m] [0] Original domain:    (445, 445, 445) m.
+[2026-09-14 23:06:22.311] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-14 23:06:22.311] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-14 23:06:22.311] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-14 23:06:22.311] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-14 23:06:22.391] [[32minfo[0m] [0] RTM GPU checkpoint store: keeping 601 of 601 forward levels (one every 1, the imaging-condition step).
+[2026-09-14 23:06:22.391] [[32minfo[0m] [0] GPU checkpoint store: snappy.
+[2026-09-14 23:06:22.391] [[32minfo[0m] [0] GPU checkpoint store: levels on disk under /tmp/cristiano.kunas/ckpt-disk, ring of 4 pinned slots.
+[2026-09-14 23:06:22.639] [[32minfo[0m] [0] snappy checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 286.53 MB, pinned host ring 250.94 MB in 1 pieces, levels on disk at /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:07:13.697] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25124 (31.51 GB -> 25.18 GB across the restored levels).
+[2026-09-14 23:07:13.697] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.18 GB in 32.5888 s (0.829749 GB/s), read 25.18 GB in 9.83224 s (2.75019 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:07:13.697] [[32minfo[0m] [0] Processed shot 0, memory=1.07 GB, time=51.3867s.
+[2026-09-14 23:07:49.980] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25565 (31.51 GB -> 25.10 GB across the restored levels).
+[2026-09-14 23:07:49.980] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.10 GB in 11.3723 s (2.36939 GB/s), read 25.10 GB in 9.87033 s (2.72995 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:07:49.980] [[32minfo[0m] [0] Processed shot 1, memory=1.07 GB, time=36.2824s.
+[2026-09-14 23:08:27.097] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25991 (31.51 GB -> 25.01 GB across the restored levels).
+[2026-09-14 23:08:27.097] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.01 GB in 11.9909 s (2.23957 GB/s), read 25.01 GB in 9.78281 s (2.74506 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:08:27.097] [[32minfo[0m] [0] Processed shot 2, memory=1.07 GB, time=37.1163s.
+[2026-09-14 23:09:04.948] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25683 (31.51 GB -> 25.07 GB across the restored levels).
+[2026-09-14 23:09:04.948] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.07 GB in 11.6063 s (2.31943 GB/s), read 25.07 GB in 9.87432 s (2.72627 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:09:04.948] [[32minfo[0m] [0] Processed shot 3, memory=1.07 GB, time=37.8505s.
+[2026-09-14 23:09:41.345] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25237 (31.51 GB -> 25.16 GB across the restored levels).
+[2026-09-14 23:09:41.345] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.16 GB in 12.0331 s (2.24513 GB/s), read 25.16 GB in 9.8972 s (2.72966 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:09:41.345] [[32minfo[0m] [0] Processed shot 4, memory=1.07 GB, time=36.3965s.
+[2026-09-14 23:10:18.004] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.2491 (31.51 GB -> 25.23 GB across the restored levels).
+[2026-09-14 23:10:18.004] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.23 GB in 11.5669 s (2.34174 GB/s), read 25.23 GB in 9.98474 s (2.71282 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:10:18.004] [[32minfo[0m] [0] Processed shot 5, memory=1.07 GB, time=36.6577s.
+[2026-09-14 23:10:54.751] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25363 (31.51 GB -> 25.14 GB across the restored levels).
+[2026-09-14 23:10:54.751] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.14 GB in 11.641 s (2.31844 GB/s), read 25.14 GB in 9.89746 s (2.72685 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:10:54.751] [[32minfo[0m] [0] Processed shot 6, memory=1.07 GB, time=36.7465s.
+[2026-09-14 23:11:31.044] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.2578 (31.51 GB -> 25.05 GB across the restored levels).
+[2026-09-14 23:11:31.044] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.05 GB in 11.76 s (2.28736 GB/s), read 25.05 GB in 9.80318 s (2.74395 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:11:31.044] [[32minfo[0m] [0] Processed shot 7, memory=1.07 GB, time=36.2923s.
+[2026-09-14 23:12:07.899] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25484 (31.51 GB -> 25.11 GB across the restored levels).
+[2026-09-14 23:12:07.899] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.11 GB in 11.7453 s (2.29562 GB/s), read 25.11 GB in 9.85836 s (2.73502 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:12:07.900] [[32minfo[0m] [0] Processed shot 8, memory=1.08 GB, time=36.855s.
+[2026-09-14 23:12:45.816] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25019 (31.51 GB -> 25.20 GB across the restored levels).
+[2026-09-14 23:12:45.817] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.20 GB in 11.7611 s (2.30105 GB/s), read 25.20 GB in 9.96517 s (2.71576 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:12:45.817] [[32minfo[0m] [0] Processed shot 9, memory=1.08 GB, time=37.9165s.
+[2026-09-14 23:13:22.190] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.24845 (31.51 GB -> 25.24 GB across the restored levels).
+[2026-09-14 23:13:22.190] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.24 GB in 11.9394 s (2.26986 GB/s), read 25.24 GB in 9.93417 s (2.72804 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:13:22.190] [[32minfo[0m] [0] Processed shot 10, memory=1.08 GB, time=36.3727s.
+[2026-09-14 23:13:59.108] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25288 (31.51 GB -> 25.15 GB across the restored levels).
+[2026-09-14 23:13:59.109] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.15 GB in 11.5695 s (2.33415 GB/s), read 25.15 GB in 9.9859 s (2.70432 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:13:59.109] [[32minfo[0m] [0] Processed shot 11, memory=1.08 GB, time=36.9181s.
+[2026-09-14 23:14:36.302] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25729 (31.51 GB -> 25.06 GB across the restored levels).
+[2026-09-14 23:14:36.302] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.06 GB in 11.9004 s (2.2613 GB/s), read 25.06 GB in 9.88095 s (2.72345 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:14:36.302] [[32minfo[0m] [0] Processed shot 12, memory=1.08 GB, time=37.1927s.
+[2026-09-14 23:15:12.919] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25426 (31.51 GB -> 25.12 GB across the restored levels).
+[2026-09-14 23:15:12.919] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.12 GB in 11.7465 s (2.29647 GB/s), read 25.12 GB in 10.0418 s (2.68632 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:15:12.919] [[32minfo[0m] [0] Processed shot 13, memory=1.08 GB, time=36.6166s.
+[2026-09-14 23:15:49.749] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.2496 (31.51 GB -> 25.22 GB across the restored levels).
+[2026-09-14 23:15:49.750] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.22 GB in 11.8973 s (2.27581 GB/s), read 25.22 GB in 9.95071 s (2.721 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:15:49.750] [[32minfo[0m] [0] Processed shot 14, memory=1.08 GB, time=36.8298s.
+[2026-09-14 23:16:28.900] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.24923 (31.51 GB -> 25.22 GB across the restored levels).
+[2026-09-14 23:16:28.900] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.22 GB in 11.8715 s (2.28141 GB/s), read 25.22 GB in 9.93377 s (2.72644 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:16:28.900] [[32minfo[0m] [0] Processed shot 15, memory=1.08 GB, time=39.1496s.
+[2026-09-14 23:17:05.676] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25368 (31.51 GB -> 25.13 GB across the restored levels).
+[2026-09-14 23:17:05.676] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.13 GB in 11.9864 s (2.25154 GB/s), read 25.13 GB in 9.89472 s (2.72749 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:17:05.676] [[32minfo[0m] [0] Processed shot 16, memory=1.09 GB, time=36.7752s.
+[2026-09-14 23:17:42.802] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.2579 (31.51 GB -> 25.05 GB across the restored levels).
+[2026-09-14 23:17:42.802] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.05 GB in 11.6587 s (2.30706 GB/s), read 25.05 GB in 9.93313 s (2.70784 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:17:42.802] [[32minfo[0m] [0] Processed shot 17, memory=1.09 GB, time=37.1259s.
+[2026-09-14 23:18:20.471] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.2549 (31.51 GB -> 25.11 GB across the restored levels).
+[2026-09-14 23:18:20.471] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.11 GB in 12.3737 s (2.17894 GB/s), read 25.11 GB in 9.88361 s (2.72791 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:18:20.471] [[32minfo[0m] [0] Processed shot 18, memory=1.09 GB, time=37.6682s.
+[2026-09-14 23:18:57.208] [[32minfo[0m] [0] snappy checkpoint store: shot ratio 1.25032 (31.51 GB -> 25.20 GB across the restored levels).
+[2026-09-14 23:18:57.208] [[32minfo[0m] [0] snappy checkpoint store [gpu 0] disk: wrote 25.20 GB in 11.721 s (2.30869 GB/s), read 25.20 GB in 9.93204 s (2.72454 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_snappy_gpu0_61355.bin.
+[2026-09-14 23:18:57.208] [[32minfo[0m] [0] Processed shot 19, memory=1.09 GB, time=36.7362s.
+[2026-09-14 23:18:57.719] [[32minfo[0m] [0] Writing RTM image to "/petrobr/parceirosbr/home/cristiano.kunas/mamute-work/s8n_snappy_disk/./projects/example/data/rtm_image.bin".
+Total execution time: 758.05 seconds.

@@ -1,0 +1,31 @@
+S6N inicio 22:32 sdumont2nd4008 fs=/dev/nvme0n1p3 ext4
+binario: /petrobr/parceirosbr/home/cristiano.kunas/mamute-work/build_s6c/src/interfaces/mamute  disco: /tmp/cristiano.kunas/ckpt-disk (/dev/nvme0n1p3 3.3T livres)
+TEMPO_MEDIO_SHOT s8n_none 0.478 s
+===== G1: raw em host =====
+w checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 214.81 MB, pinned host pool 31.55 GB in 32 pieces.
+TEMPO_MEDIO_SHOT s8n_raw_host 0.910 s
+IGUAL   s8n_none == s8n_raw_host
+===== G2: raw em disco =====
+w checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 268.56 MB, pinned host ring 215 MB in 1 pieces, levels on disk at /
+w checkpoint store [gpu 0] disk: wrote 31.51 GB in 38.0286 s (0.8897 GB/s), read 31.51 GB in 12.26 s (2.75972 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt_raw
+TEMPO_MEDIO_SHOT s8n_raw_disk 35.424 s
+IGUAL   s8n_none == s8n_raw_disk
+===== G3: lz4 e snappy em disco =====
+4 checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 269.10 MB, pinned host ring 215.87 MB in 1 pieces, levels on disk a
+4 checkpoint store [gpu 0] disk: wrote 25.07 GB in 31.4852 s (0.854844 GB/s), read 25.07 GB in 9.78728 s (2.74999 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_ckpt
+TEMPO_MEDIO_SHOT s8n_lz4_disk 63.649 s
+IGUAL   s8n_none == s8n_lz4_disk
+4 checkpoint store VERIFY: 601 levels checked, 0 with mismatches (0 bytes).
+appy checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 286.53 MB, pinned host ring 250.94 MB in 1 pieces, levels on dis
+appy checkpoint store [gpu 0] disk: wrote 25.18 GB in 32.5888 s (0.829749 GB/s), read 25.18 GB in 9.83224 s (2.75019 GB/s); next shot overwrites /tmp/cristiano.kunas/ckpt-disk/gpu_c
+TEMPO_MEDIO_SHOT s8n_snappy_disk 37.744 s
+IGUAL   s8n_none == s8n_snappy_disk
+===== referencia de custo: lz4 em host =====
+4 checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 215.14 MB, pinned host pool 31.67 GB in 34 pieces.
+TEMPO_MEDIO_SHOT s8n_lz4_host 1.903 s
+IGUAL   s8n_none == s8n_lz4_host
+total 8
+drwxrwx--- 2 cristiano.kunas parceirosbr 4096 Sep 14 23:18 .
+drwxrwx--- 3 cristiano.kunas parceirosbr 4096 Sep 14 22:32 ..
+GATE8 DONE
+S6N CHAIN DONE 23:19
