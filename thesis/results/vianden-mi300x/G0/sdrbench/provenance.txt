@@ -1,0 +1,9 @@
+date=2026-09-21T19:46:23+02:00
+host=vianden-1
+gfx=gfx942
+sif=/home/ckunas/arcto_toolchain.sif
+rocm=7.0.1
+refs=bench/thesis-2026-10-rc1
+reps=1
+manifest_sha=ce4442d178ac4291ed094ddd15bf7e10378bd2f70a95bf9605a2b3e4345a6e87
+HIP_VISIBLE_DEVICES=0

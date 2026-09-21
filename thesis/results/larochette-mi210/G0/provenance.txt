@@ -1,0 +1,5 @@
+date=2026-09-21T19:23:26+02:00
+host=larochette-1
+node=larochette-mi210 gfx=gfx90a sif=/home/ckunas/arcto_toolchain.sif
+scratch=/tmp/thesis results=/home/ckunas/thesis-2026-10
+pins: arcto=bench/thesis-2026-10-rc1 mamute=a54c25b1 fletcher=b7d6e7a

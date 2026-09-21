@@ -1,0 +1,5 @@
+Tag,Rep,ChunkSize,NumFiles,Duplicates,UncompressedBytes,Chunks,CompThroughputGBs,DecompThroughputGBs,CompTimeMs,DecompTimeMs
+39a5ee4_lz4_miranda_density,0,65536,1,0,301989888,4608,4.576492,10.051002,65.987206,30.045750
+39a5ee4_snappy_miranda_density,0,65536,1,0,301989888,4608,2.721491,18.166683,110.964867,16.623281
+39a5ee4_cascaded_miranda_density,0,65536,1,0,301989888,4608,114.583986,260.227088,2.635533,1.160486
+39a5ee4_zfp-abs1e-6_miranda_density,0,150994944,1,0,150994944,1,25.694698,28.695701,5.876502,5.261936

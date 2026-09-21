@@ -1,0 +1,7 @@
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/thesis-2026-10/lunaris/I10-gate/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+[1] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake:-DUSE_WARPSIZE_32=ON flags:
+[1] gate 5c60be3 registrado
+[1] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /ssd/cakunas/thesis-2026-10/lunaris/I10-gate (summary.txt)

@@ -1,0 +1,4 @@
+[check-node] runtime: singularity (apptainer version 1.5.3)
+[check-node] driver amdgpu (/dev/kfd): yes
+[check-node] gfx: gfx906
+[check-node] modo de build de imagem: sudo

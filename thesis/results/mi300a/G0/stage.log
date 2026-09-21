@@ -1,0 +1,53 @@
+PASS no: /usr/bin/singularity, imagem, /dev/kfd, gfx=gfx942
+PASS disco: /tmp/cristiano.kunas/thesis (/dev/nvme0n1p3 ext4), 3282 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.0.2)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+  (160s)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=102997048 SQ_WAVES=4272888 (perfil PMC=yes)
+FAIL mamute: build falhou (mamute.configure.log / mamute.build.log)
+/petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/G0/mamute.configure.log:-- Configuring incomplete, errors occurred!
+  (168s)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+  (185s)
+SKIP rtm: sem binario do mamute
+  (185s)
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+  (239s)
+----
+G0 mi300a: 8 PASS, 1 FAIL, 1 SKIP (239s)
+PASS no: /usr/bin/singularity, imagem, /dev/kfd, gfx=gfx942
+PASS disco: /tmp/cristiano.kunas/thesis (/dev/nvme0n1p3 ext4), 3282 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.0.2)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+  (81s)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=75472982 SQ_WAVES=4272888 (perfil PMC=yes)
+FAIL mamute: build falhou (mamute.configure.log / mamute.build.log)
+/petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/G0/mamute.configure.log:-- Configuring incomplete, errors occurred!
+  (86s)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+  (87s)
+SKIP rtm: sem binario do mamute
+  (87s)
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+  (101s)
+----
+G0 mi300a: 8 PASS, 1 FAIL, 1 SKIP (101s)
+PASS no: /usr/bin/singularity, imagem, /dev/kfd, gfx=gfx942
+PASS disco: /tmp/cristiano.kunas/thesis (/dev/nvme0n1p3 ext4), 3282 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.0.2)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+  (99s)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=104221241 SQ_WAVES=4272888 (perfil PMC=yes)
+PASS mamute: a54c25b1 compila no container (OMP-offload gfx942, ARCTO=ON)
+  (168s)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+  (169s)
+PASS rtm: quick: none, lz4 host, lz4 disco (/tmp/cristiano.kunas/thesis/ckpt-disk) byte-identicos; zfp 1e-6 host: max|err|=1.751e-07 (5.22e-06 do range) pearson=1.000000000; shot ratio 1.33221 (8.90 GB -> 6.68 GB across the restored levels).
+  (517s)
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+  (531s)
+----
+G0 mi300a: 10 PASS, 0 FAIL, 0 SKIP (531s)

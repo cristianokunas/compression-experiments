@@ -1,0 +1,5 @@
+date=2026-09-21T19:19:09+02:00
+host=neowise-1
+node=neowise-mi50 gfx=gfx906 sif=/home/ckunas/arcto_toolchain.sif
+scratch=/tmp/thesis results=/home/ckunas/thesis-2026-10
+pins: arcto=bench/thesis-2026-10-rc1 mamute=a54c25b1 fletcher=b7d6e7a

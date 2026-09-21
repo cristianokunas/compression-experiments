@@ -1,0 +1,39 @@
+Test project /tmp/thesis/g0/arcto/build_rc
+      Start  1: HipUtils_test
+ 1/17 Test  #1: HipUtils_test ....................   Passed    3.55 sec
+      Start  2: SnappyLargeTokens_test
+ 2/17 Test  #2: SnappyLargeTokens_test ...........   Passed    0.79 sec
+      Start  3: TempSpaceBroker_test
+ 3/17 Test  #3: TempSpaceBroker_test .............   Passed    0.34 sec
+      Start  4: PinnedPtrPool_test
+ 4/17 Test  #4: PinnedPtrPool_test ...............   Passed    0.31 sec
+      Start  5: test_cascaded
+ 5/17 Test  #5: test_cascaded ....................   Passed   12.93 sec
+      Start  6: test_cascaded_batch
+ 6/17 Test  #6: test_cascaded_batch ..............   Passed    0.43 sec
+      Start  7: test_cascaded_coverage
+ 7/17 Test  #7: test_cascaded_coverage ...........   Passed    1.08 sec
+      Start  8: test_cascadedbatch_c_api
+ 8/17 Test  #8: test_cascadedbatch_c_api .........   Passed    1.05 sec
+      Start  9: test_lz4
+ 9/17 Test  #9: test_lz4 .........................   Passed   38.54 sec
+      Start 10: test_lz4batch_c_api
+10/17 Test #10: test_lz4batch_c_api ..............   Passed    2.20 sec
+      Start 11: test_random_lz4
+11/17 Test #11: test_random_lz4 ..................   Passed    0.49 sec
+      Start 12: test_snappy_app
+12/17 Test #12: test_snappy_app ..................   Passed    0.58 sec
+      Start 13: test_snappy_batch_c_api
+13/17 Test #13: test_snappy_batch_c_api ..........   Passed    1.69 sec
+      Start 14: test_snappy_coverage
+14/17 Test #14: test_snappy_coverage .............   Passed    0.95 sec
+      Start 15: test_zfp_bitcompat
+15/17 Test #15: test_zfp_bitcompat ...............   Passed    0.60 sec
+      Start 16: test_zfp_canonical
+16/17 Test #16: test_zfp_canonical ...............   Passed    0.41 sec
+      Start 17: test_zfp_payload_exact
+17/17 Test #17: test_zfp_payload_exact ...........   Passed    0.96 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) =  66.95 sec

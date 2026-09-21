@@ -1,0 +1,5 @@
+date=2026-09-21T12:58:38-03:00
+host=sdumont2nd4010
+node=mi300a gfx=gfx942 sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif
+scratch=/tmp/cristiano.kunas/thesis results=/petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10
+pins: arcto=bench/thesis-2026-10-rc1 mamute=a54c25b1 fletcher=b7d6e7a

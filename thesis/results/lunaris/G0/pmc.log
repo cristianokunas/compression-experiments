@@ -1,0 +1,9 @@
+W20260921 12:55:28.598947 139747168182144 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.087171 sec
+W20260921 12:55:28.599314 139747168182144 simple_timer.cpp:55] [rocprofv3] '/ssd/cakunas/thesis/g0/arcto/build_rc/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -p 65536 -x 64 -w 1 -i 1 -c true -g 0' ::     0.000000 sec
+W20260921 12:55:28.641259 139747168182144 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,68.157440,1040,65.536000,65.536000,68157440,68425760,1.00,26.97,228.84,2.527,0.298,9.792,9.830,22.150,0.002430,0.0000,0.0000,0.0000,0.0000
+W20260921 12:55:28.961562 139747168182144 simple_timer.cpp:55] [rocprofv3] '/ssd/cakunas/thesis/g0/arcto/build_rc/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -p 65536 -x 64 -w 1 -i 1 -c true -g 0' ::     0.362248 sec
+E20260921 12:55:28.975047 139747168182144 output_stream.cpp:111] Opened result file: /ssd/cakunas/thesis-2026-10/lunaris/G0/pmc/pmc_counter_collection.csv
+E20260921 12:55:28.977791 139747168182144 output_stream.cpp:111] Opened result file: /ssd/cakunas/thesis-2026-10/lunaris/G0/pmc/pmc_agent_info.csv
+W20260921 12:55:28.980094 139747168182144 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.018368 sec

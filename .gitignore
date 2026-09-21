@@ -45,3 +45,6 @@ results/
 # R session state -- never tracked.
 *.RData
 *.Rhistory
+# resultados fechados da campanha da tese ficam versionados (ver thesis/ARTIFACT.md)
+!thesis/results/
+!thesis/results/**

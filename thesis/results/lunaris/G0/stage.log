@@ -1,0 +1,69 @@
+PASS no: /usr/local/bin/singularity, imagem, /dev/kfd, gfx=gfx1100
+PASS disco: /ssd/cakunas/thesis (/dev/nvme1n1p1 ext4), 434 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.2.3)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+  (74s)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=0 SQ_WAVES=8541616 (perfil PMC=sq)
+FAIL mamute: build falhou (mamute.configure.log / mamute.build.log)
+/ssd/cakunas/thesis-2026-10/lunaris/G0/mamute.configure.log:-- Configuring incomplete, errors occurred!
+  (79s)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+  (95s)
+SKIP rtm: sem binario do mamute
+  (95s)
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+  (146s)
+----
+G0 lunaris: 8 PASS, 1 FAIL, 1 SKIP (146s)
+PASS no: /usr/local/bin/singularity, imagem, /dev/kfd, gfx=gfx1100
+PASS disco: /ssd/cakunas/thesis (/dev/nvme1n1p1 ext4), 434 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.2.3)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+  (33s)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=0 SQ_WAVES=8541616 (perfil PMC=sq)
+PASS mamute: a54c25b1 compila no container (OMP-offload gfx1100, ARCTO=ON)
+  (92s)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+  (94s)
+FAIL rtm: insumos: Traceback (most recent call last):   File "<stdin>", line 8, in <module> FileNotFoundError: [Errno 2] No such file or directory: 'inputs/projects/example/data/velocity_model.bin' 
+FAIL rtm: none=fail lz4host=fail lz4disco=fail zfp=fail; lz4host==none: nao; lz4disco==none: nao
+--- none
+[2026-09-21 12:53:34.729] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................[2026-09-21 12:53:34.788] [[31merror[0m] [0] File not found: "/ssd/cakunas/thesis/g0/rtm-none/./projects/example/data/velocity_model.bin" — check the path in your .toml config.
+Error: File not found: /ssd/cakunas/thesis/g0/rtm-none/./projects/example/data/velocity_model.bin
+--- lz4h
+[2026-09-21 12:53:35.273] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................[2026-09-21 12:53:35.286] [[31merror[0m] [0] File not found: "/ssd/cakunas/thesis/g0/rtm-lz4h/./projects/example/data/velocity_model.bin" — check the path in your .toml config.
+Error: File not found: /ssd/cakunas/thesis/g0/rtm-lz4h/./projects/example/data/velocity_model.bin
+--- lz4d
+[2026-09-21 12:53:35.760] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................[2026-09-21 12:53:35.781] [[31merror[0m] [0] File not found: "/ssd/cakunas/thesis/g0/rtm-lz4d/./projects/example/data/velocity_model.bin" — check the path in your .toml config.
+Error: File not found: /ssd/cakunas/thesis/g0/rtm-lz4d/./projects/example/data/velocity_model.bin
+--- zfp6
+[2026-09-21 12:53:36.243] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................[2026-09-21 12:53:36.262] [[31merror[0m] [0] File not found: "/ssd/cakunas/thesis/g0/rtm-zfp6/./projects/example/data/velocity_model.bin" — check the path in your .toml config.
+Error: File not found: /ssd/cakunas/thesis/g0/rtm-zfp6/./projects/example/data/velocity_model.bin
+  (96s)
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+  (105s)
+----
+G0 lunaris: 9 PASS, 2 FAIL, 0 SKIP (105s)
+PASS no: /usr/local/bin/singularity, imagem, /dev/kfd, gfx=gfx1100
+PASS disco: /ssd/cakunas/thesis (/dev/nvme1n1p1 ext4), 433 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.2.3)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+  (34s)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=0 SQ_WAVES=8541616 (perfil PMC=sq)
+PASS mamute: a54c25b1 compila no container (OMP-offload gfx1100, ARCTO=ON)
+  (37s)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+  (38s)
+PASS rtm: quick: none, lz4 host, lz4 disco (/ssd/cakunas/thesis/ckpt-disk) byte-identicos; zfp 1e-6 host: max|err|=1.751e-07 (5.22e-06 do range) pearson=1.000000000; shot ratio 1.33434 (8.90 GB -> 6.67 GB across the restored levels).
+  (4052s)
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+  (4062s)
+----
+G0 lunaris: 10 PASS, 0 FAIL, 0 SKIP (4062s)

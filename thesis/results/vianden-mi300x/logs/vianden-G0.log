@@ -1,0 +1,20 @@
+[19:21:24 vianden-mi300x] == G0 comeca ==
+PASS no: /usr/bin/singularity, imagem, /dev/kfd, gfx=gfx942
+PASS disco: /tmp/thesis (/dev/nvme0n1p5 ext4), 2723 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.0.1)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+  (125s)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=64002151 SQ_WAVES=4272888 (perfil PMC=yes)
+PASS mamute: a54c25b1 compila no container (OMP-offload gfx942, ARCTO=ON)
+  (215s)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+  (250s)
+PASS rtm: quick: none, lz4 host, lz4 disco (/tmp/thesis/ckpt-disk) byte-identicos; zfp 1e-6 host: max|err|=1.751e-07 (5.22e-06 do range) pearson=1.000000000; shot ratio 1.33221 (8.90 GB -> 6.68 GB across the restored levels).
+  (1492s)
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+  (1571s)
+----
+G0 vianden-mi300x: 10 PASS, 0 FAIL, 0 SKIP (1571s)
+[19:47:35 vianden-mi300x] == G0 ok ==
+[19:47:35 vianden-mi300x] todos os estagios ok: G0

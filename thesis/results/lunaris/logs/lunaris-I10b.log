@@ -1,0 +1,29 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/thesis-2026-10/lunaris/I10b-gate/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/ssd/cakunas/thesis-2026-10/lunaris/I10b-gate/work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 8c9d684  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[1] gate 8c9d684 registrado
+[1] perf 8c9d684 rc=0
+[2] 61a3e6c  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[2] gate 61a3e6c registrado
+[2] perf 61a3e6c rc=0
+[3] 998ea9a  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[3] gate 998ea9a registrado
+[3] perf 998ea9a rc=0
+[4] 5658ba5  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[4] gate 5658ba5 registrado
+[4] perf 5658ba5 rc=0
+[5] a1c1328  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[5] gate a1c1328 registrado
+[5] perf a1c1328 rc=0
+[6] 33b3909  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[6] gate 33b3909 registrado
+[6] perf 33b3909 rc=0
+[7] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake:-DUSE_WARPSIZE_32=ON flags:
+[7] gate 5c60be3 registrado
+[7] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /ssd/cakunas/thesis-2026-10/lunaris/I10b-gate (summary.txt)

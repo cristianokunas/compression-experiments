@@ -1,0 +1,33 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/thesis-2026-10/lunaris/I10-gate/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/ssd/cakunas/thesis-2026-10/lunaris/I10-gate/work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 1cea1b3  (ladder overlay: per-rep instrumentation on d973229)  flags:-DUSE_WARPSIZE_32=ON 
+[1] gate 1cea1b3 registrado
+[1] perf 1cea1b3 rc=0
+[2] 4d49ad2  (ladder overlay: per-rep instrumentation on minimal lineage ()  flags:-DUSE_WARPSIZE_32=ON 
+[2] gate 4d49ad2 registrado
+[2] perf 4d49ad2 rc=0
+[3] 39768fb  (ladder overlay: per-rep on main+E04+O1+O2)  flags:-DUSE_WARPSIZE_32=ON 
+[3] gate 39768fb registrado
+[3] perf 39768fb rc=0
+[4] 46eac67  (ladder overlay: per-rep on main+E04+claim+O1+O2)  flags:-DUSE_WARPSIZE_32=ON 
+[4] gate 46eac67 registrado
+[4] perf 46eac67 rc=0
+[5] 35a6442  (ladder overlay: per-rep on curated gate attempt 1)  flags:-DUSE_WARPSIZE_32=ON 
+[5] gate 35a6442 registrado
+[5] perf 35a6442 rc=0
+[6] 062800d  (ladder overlay: per-rep instrumentation on 2c1d3d6)  flags:-DUSE_WARPSIZE_32=ON 
+[6] gate 062800d registrado
+[6] perf 062800d rc=0
+[7] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  flags:-DUSE_WARPSIZE_32=ON 
+[7] BUILD FAIL 5c60be3
+gmake[3]: *** [src/CMakeFiles/arcto.dir/build.make:127: src/CMakeFiles/arcto.dir/lowlevel/CascadedBatch.hip.o] Error 1
+gmake[3]: *** [src/CMakeFiles/arcto.dir/build.make:88: src/CMakeFiles/arcto.dir/highlevel/CascadedHlifKernels.hip.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:200: src/CMakeFiles/arcto.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:285: benchmarks/CMakeFiles/benchmark_lz4_chunked.dir/rule] Error 2
+gmake: *** [Makefile:241: benchmark_lz4_chunked] Error 2
+===== SWEEP DONE =====
+resultados: /ssd/cakunas/thesis-2026-10/lunaris/I10-gate (summary.txt)

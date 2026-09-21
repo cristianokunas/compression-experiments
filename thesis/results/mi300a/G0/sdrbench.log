@@ -1,0 +1,8 @@
+[snapshot-node] escrito em /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/G0/sdrbench/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+== ref bench/thesis-2026-10-rc1 (39a5ee4, bench/thesis-2026-10-rc1) ==
+  [39a5ee4] lz4 miranda_density rc=0
+  [39a5ee4] snappy miranda_density rc=0
+  [39a5ee4] cascaded miranda_density rc=0
+  [39a5ee4] zfp-abs1e-6 miranda_density rc=0
+===== SDRBENCH DONE =====
+resultados: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/G0/sdrbench (summary.txt)

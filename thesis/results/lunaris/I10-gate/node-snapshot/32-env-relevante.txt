@@ -1,0 +1,4 @@
+HIP_VISIBLE_DEVICES=0
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/games
+ROCR_VISIBLE_DEVICES=0
+SLURM_JOB_ID=823121

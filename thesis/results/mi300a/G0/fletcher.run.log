@@ -1,0 +1,9 @@
+HIP device: AMD Instinct MI300A, block 32x16, kernel 2d_shared
+backend=HIP kernel=2d_shared grid=128x128x128 absorb=16 st=20 frames=3
+propagate walltime (s) = 0.020545
+total time (s)         = 0.035142
+MSamples/s             = 3987
+VmHWM (kB)             = 618380
+io stall (s)           = 0.000000 (pool 1 x 19 MB)
+compression            = lz4, 56899584 -> 4632634 bytes, ratio 12.28x
+csv,HIP,2d_shared,128,128,128,16,20,0.020545,0.035142,3987,618380

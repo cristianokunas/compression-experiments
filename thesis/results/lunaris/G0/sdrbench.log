@@ -1,0 +1,9 @@
+[snapshot-node] escrito em /ssd/cakunas/thesis-2026-10/lunaris/G0/sdrbench/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+== ref bench/thesis-2026-10-rc1 (39a5ee4, bench/thesis-2026-10-rc1) ==
+  [39a5ee4] lz4 miranda_density rc=0
+  [39a5ee4] snappy miranda_density rc=0
+  [39a5ee4] cascaded miranda_density rc=0
+  [39a5ee4] zfp-abs1e-6 miranda_density rc=0
+python3: can't open file '/ssd/cakunas/ce/experiments/sdrbench/summarize.py': [Errno 2] No such file or directory
+===== SDRBENCH DONE =====
+resultados: /ssd/cakunas/thesis-2026-10/lunaris/G0/sdrbench (summary.txt)

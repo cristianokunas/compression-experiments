@@ -1,0 +1,8 @@
+campo                      codec     ref         ratio  comp GB/s  decomp GB/s
+miranda_density            cascaded  39a5ee4      1.00     341.42       412.78
+miranda_density            lz4       39a5ee4      1.36      16.33        23.42
+miranda_density            snappy    39a5ee4      1.62       7.71        44.12
+miranda_density            zfp-abs1e-6 39a5ee4      5.85      69.42        48.11
+
+== zfp (linha unica por config) ==
+  39a5ee4_zfp-abs1e-6_miranda_density                  ratio    5.85  comp   69.42 GB/s  decomp   48.11 GB/s  maxerr 2.3842e-07  PSNR 159.72 dB

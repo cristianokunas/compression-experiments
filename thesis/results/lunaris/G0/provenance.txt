@@ -1,0 +1,5 @@
+date=2026-09-21T12:54:52-03:00
+host=lunaris
+node=lunaris gfx=gfx1100 sif=/ssd/cakunas/images/arcto_toolchain_rocm701.sif
+scratch=/ssd/cakunas/thesis results=/ssd/cakunas/thesis-2026-10
+pins: arcto=bench/thesis-2026-10-rc1 mamute=a54c25b1 fletcher=b7d6e7a

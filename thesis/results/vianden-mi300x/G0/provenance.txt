@@ -1,0 +1,5 @@
+date=2026-09-21T19:21:25+02:00
+host=vianden-1
+node=vianden-mi300x gfx=gfx942 sif=/home/ckunas/arcto_toolchain.sif
+scratch=/tmp/thesis results=/home/ckunas/thesis-2026-10
+pins: arcto=bench/thesis-2026-10-rc1 mamute=a54c25b1 fletcher=b7d6e7a

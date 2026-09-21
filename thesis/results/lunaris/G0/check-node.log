@@ -1,0 +1,5 @@
+[check-node] runtime: singularity (singularity-ce version 4.2.0)
+[check-node] driver amdgpu (/dev/kfd): yes
+[check-node] gfx: gfx1100
+[check-node] arquitetura RDNA: builds precisam de -DUSE_WARPSIZE_32=ON
+[check-node] modo de build de imagem: fakeroot

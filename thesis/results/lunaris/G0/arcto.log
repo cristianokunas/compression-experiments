@@ -1,0 +1,4 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+Submodule 'third_party/zfp' (https://github.com/cristianokunas/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/ssd/cakunas/thesis/g0/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out '6332c5cfb98c416ea88851588930c43448284218'

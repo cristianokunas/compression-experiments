@@ -1,0 +1,9 @@
+HIP device: Radeon RX 7900 XT, block 32x16, kernel 2d_shared
+backend=HIP kernel=2d_shared grid=128x128x128 absorb=16 st=20 frames=3
+propagate walltime (s) = 0.022127
+total time (s)         = 0.030308
+MSamples/s             = 3702
+VmHWM (kB)             = 426088
+io stall (s)           = 0.000000 (pool 1 x 19 MB)
+compression            = lz4, 56899584 -> 4205090 bytes, ratio 13.53x
+csv,HIP,2d_shared,128,128,128,16,20,0.022127,0.030308,3702,426088

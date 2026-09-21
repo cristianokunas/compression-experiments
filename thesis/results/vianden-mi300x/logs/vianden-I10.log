@@ -1,0 +1,29 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /home/ckunas/thesis-2026-10/vianden-mi300x/I10-gate/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/home/ckunas/thesis-2026-10/vianden-mi300x/I10-gate/work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 1cea1b3  (ladder overlay: per-rep instrumentation on d973229)  cmake: flags:
+[1] gate 1cea1b3 registrado
+[1] perf 1cea1b3 rc=0
+[2] 4d49ad2  (ladder overlay: per-rep instrumentation on minimal lineage ()  cmake: flags:
+[2] gate 4d49ad2 registrado
+[2] perf 4d49ad2 rc=0
+[3] 39768fb  (ladder overlay: per-rep on main+E04+O1+O2)  cmake: flags:
+[3] gate 39768fb registrado
+[3] perf 39768fb rc=0
+[4] 46eac67  (ladder overlay: per-rep on main+E04+claim+O1+O2)  cmake: flags:
+[4] gate 46eac67 registrado
+[4] perf 46eac67 rc=0
+[5] 35a6442  (ladder overlay: per-rep on curated gate attempt 1)  cmake: flags:
+[5] gate 35a6442 registrado
+[5] perf 35a6442 rc=0
+[6] 062800d  (ladder overlay: per-rep instrumentation on 2c1d3d6)  cmake: flags:
+[6] gate 062800d registrado
+[6] perf 062800d rc=0
+[7] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake: flags:
+[7] gate 5c60be3 registrado
+[7] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /home/ckunas/thesis-2026-10/vianden-mi300x/I10-gate (summary.txt)

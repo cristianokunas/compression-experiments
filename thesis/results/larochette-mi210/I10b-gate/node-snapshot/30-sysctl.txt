@@ -1,0 +1,4 @@
+kernel.perf_event_paranoid = 4
+vm.swappiness = 60
+kernel.numa_balancing = 1
+vm.overcommit_memory = 0

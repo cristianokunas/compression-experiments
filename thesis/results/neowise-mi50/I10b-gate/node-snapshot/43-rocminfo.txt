@@ -1,0 +1,21 @@
+  Name:                    AMD EPYC 7642 48-Core Processor    
+  Uuid:                    CPU-XX                             
+  Marketing Name:          AMD EPYC 7642 48-Core Processor    
+  Vendor Name:             CPU                                
+  Cache Info:              
+  Cacheline Size:          64(0x40)                           
+  Max Clock Freq. (MHz):   2300                               
+  BDFID:                   0                                  
+  Compute Unit:            96                                 
+  Name:                    gfx906                             
+  Uuid:                    GPU-1f1e288172e626ca               
+  Marketing Name:          AMD Instinct MI50/MI60             
+  Vendor Name:             AMD                                
+  Cache Info:              
+  Cacheline Size:          64(0x40)                           
+  Max Clock Freq. (MHz):   1725                               
+  BDFID:                   50432                              
+  Compute Unit:            60                                 
+  Wavefront Size:          64(0x40)                           
+      Name:                    amdgcn-amd-amdhsa--gfx906:sramecc+:xnack-
+      Name:                    amdgcn-amd-amdhsa--gfx9-generic:xnack-

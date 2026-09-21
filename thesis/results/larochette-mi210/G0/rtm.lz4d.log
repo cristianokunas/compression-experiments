@@ -1,0 +1,113 @@
+[2026-09-21 19:28:04.536] [[32minfo[0m] [0] Simulation time (T) set to 0.25 s (ns = 501 time steps, dt = 0.0005 s).
+[2026-09-21 19:28:04.542] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-21 19:28:04.600] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-21 19:28:04.600] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-21 19:28:04.600] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 19:28:04.600] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-21 19:28:04.600] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 19:28:04.600] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-21 19:28:04.600] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-21 19:28:04.666] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-21 19:28:04.666] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-21 19:28:04.669] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-21 19:28:04.669] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-21 19:28:04.914] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-21 19:28:04.914] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-21 19:28:04.914] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-21 19:28:04.915] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-21 19:28:04.915] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 5 from fpeak=30 sim_dt=0.0005).
+[2026-09-21 19:28:04.915] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (10, 10, 10) m.
+[2026-09-21 19:28:04.915] [[32minfo[0m] [0] Running RTM.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Number of coordinates: 30 coords.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Trace duration:        0.25 s (501 samples).
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Number of coordinates: 441 coords.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Number of traces:      441 traces.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0]   Trace duration:        0.25 s (501 samples).
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Border (x, y, z):   (405, 405, 405) m.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Grid size w/border: 2248091 cells.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Domain w/border:    (655, 655, 655) m.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Original grid size: 29791 cells.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Original domain:    (155, 155, 155) m.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-21 19:28:04.919] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 19:28:05.028] [[32minfo[0m] [0] RTM GPU checkpoint store: keeping 501 of 501 forward levels (one every 1, the imaging-condition step).
+[2026-09-21 19:28:05.028] [[32minfo[0m] [0] GPU checkpoint store: lz4.
+[2026-09-21 19:28:05.028] [[32minfo[0m] [0] GPU checkpoint store: levels on disk under /tmp/thesis/ckpt-disk, ring of 4 pinned slots.
+[2026-09-21 19:28:06.421] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0]: 501 levels of 18.20 MB in 292 chunks of 64 KB; device working set 91.28 MB, pinned host ring 73.29 MB in 1 pieces, levels on disk at /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:29:33.086] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33221 (8.90 GB -> 6.68 GB across the restored levels).
+[2026-09-21 19:29:33.086] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.68 GB in 4.44273 s (1.61533 GB/s), read 6.68 GB in 2.51063 s (2.85845 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:29:33.086] [[32minfo[0m] [0] Processed shot 0, memory=607.89 MB, time=88.1676s.
+[2026-09-21 19:30:32.896] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33211 (8.90 GB -> 6.68 GB across the restored levels).
+[2026-09-21 19:30:32.896] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.68 GB in 3.25988 s (2.20163 GB/s), read 6.68 GB in 2.52781 s (2.83924 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:30:32.896] [[32minfo[0m] [0] Processed shot 1, memory=607.89 MB, time=59.8093s.
+[2026-09-21 19:31:32.435] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33209 (8.90 GB -> 6.68 GB across the restored levels).
+[2026-09-21 19:31:32.435] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.68 GB in 3.16299 s (2.2691 GB/s), read 6.68 GB in 2.57507 s (2.78716 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:31:32.435] [[32minfo[0m] [0] Processed shot 2, memory=607.89 MB, time=59.538s.
+[2026-09-21 19:32:32.077] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33208 (8.90 GB -> 6.68 GB across the restored levels).
+[2026-09-21 19:32:32.077] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.68 GB in 3.14419 s (2.28268 GB/s), read 6.68 GB in 2.52142 s (2.84649 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:32:32.077] [[32minfo[0m] [0] Processed shot 3, memory=607.89 MB, time=59.6417s.
+[2026-09-21 19:33:31.766] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33213 (8.90 GB -> 6.68 GB across the restored levels).
+[2026-09-21 19:33:31.766] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.68 GB in 3.25217 s (2.20682 GB/s), read 6.68 GB in 2.52593 s (2.8413 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:33:31.766] [[32minfo[0m] [0] Processed shot 4, memory=607.89 MB, time=59.6886s.
+[2026-09-21 19:34:31.465] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33223 (8.90 GB -> 6.68 GB across the restored levels).
+[2026-09-21 19:34:31.465] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.68 GB in 3.29426 s (2.17845 GB/s), read 6.68 GB in 2.52663 s (2.8403 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:34:31.465] [[32minfo[0m] [0] Processed shot 5, memory=607.89 MB, time=59.6987s.
+[2026-09-21 19:35:30.929] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33182 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:35:30.929] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.22422 s (2.22646 GB/s), read 6.69 GB in 2.5288 s (2.83874 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:35:30.929] [[32minfo[0m] [0] Processed shot 6, memory=607.89 MB, time=59.4629s.
+[2026-09-21 19:36:30.411] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33176 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:36:30.411] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.35892 s (2.13727 GB/s), read 6.69 GB in 2.53965 s (2.82674 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:36:30.411] [[32minfo[0m] [0] Processed shot 7, memory=607.89 MB, time=59.4817s.
+[2026-09-21 19:37:29.770] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33169 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:37:29.770] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.21734 s (2.23143 GB/s), read 6.69 GB in 2.5351 s (2.83194 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:37:29.770] [[32minfo[0m] [0] Processed shot 8, memory=607.89 MB, time=59.3586s.
+[2026-09-21 19:38:29.910] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33169 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:38:29.910] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.19581 s (2.24648 GB/s), read 6.69 GB in 2.51689 s (2.85245 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:38:29.910] [[32minfo[0m] [0] Processed shot 9, memory=607.89 MB, time=60.1394s.
+[2026-09-21 19:39:29.339] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33177 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:39:29.339] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.28963 s (2.18227 GB/s), read 6.69 GB in 2.50211 s (2.86912 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:39:29.339] [[32minfo[0m] [0] Processed shot 10, memory=614.17 MB, time=59.4287s.
+[2026-09-21 19:40:29.043] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33184 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:40:29.043] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.2351 s (2.21893 GB/s), read 6.69 GB in 2.50859 s (2.86155 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:40:29.043] [[32minfo[0m] [0] Processed shot 11, memory=614.17 MB, time=59.7034s.
+[2026-09-21 19:41:29.631] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33171 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:41:29.631] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.24155 s (2.21473 GB/s), read 6.69 GB in 2.56174 s (2.80246 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:41:29.631] [[32minfo[0m] [0] Processed shot 12, memory=614.17 MB, time=60.5875s.
+[2026-09-21 19:42:29.450] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33167 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:42:29.451] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.27015 s (2.19544 GB/s), read 6.69 GB in 2.50767 s (2.86299 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:42:29.451] [[32minfo[0m] [0] Processed shot 13, memory=614.17 MB, time=59.8192s.
+[2026-09-21 19:43:29.424] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33162 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:43:29.424] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.39162 s (2.11688 GB/s), read 6.69 GB in 2.54155 s (2.82492 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:43:29.424] [[32minfo[0m] [0] Processed shot 14, memory=614.17 MB, time=59.9734s.
+[2026-09-21 19:44:28.892] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33163 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:44:28.892] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.14821 s (2.28054 GB/s), read 6.69 GB in 2.51369 s (2.8562 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:44:28.892] [[32minfo[0m] [0] Processed shot 15, memory=614.17 MB, time=59.4669s.
+[2026-09-21 19:45:28.278] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33168 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:45:28.278] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.13443 s (2.29048 GB/s), read 6.69 GB in 2.51588 s (2.85361 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:45:28.278] [[32minfo[0m] [0] Processed shot 16, memory=615.67 MB, time=59.3861s.
+[2026-09-21 19:46:27.838] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33174 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:46:27.839] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.25646 s (2.20455 GB/s), read 6.69 GB in 2.51322 s (2.85652 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:46:27.839] [[32minfo[0m] [0] Processed shot 17, memory=617.17 MB, time=59.5595s.
+[2026-09-21 19:47:27.207] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33194 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:47:27.207] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.2668 s (2.19725 GB/s), read 6.69 GB in 2.51328 s (2.85602 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:47:27.207] [[32minfo[0m] [0] Processed shot 18, memory=617.17 MB, time=59.3678s.
+[2026-09-21 19:48:32.701] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33188 (8.90 GB -> 6.69 GB across the restored levels).
+[2026-09-21 19:48:32.702] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.69 GB in 3.1887 s (2.25117 GB/s), read 6.69 GB in 2.52586 s (2.84192 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_15987.bin.
+[2026-09-21 19:48:32.702] [[32minfo[0m] [0] Processed shot 19, memory=617.17 MB, time=65.4942s.
+[2026-09-21 19:48:32.751] [[32minfo[0m] [0] Writing RTM image to "/tmp/thesis/g0/rtm-lz4d/./projects/example/data/rtm_image.bin".
+Total execution time: 1228.63 seconds.

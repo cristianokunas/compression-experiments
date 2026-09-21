@@ -1,0 +1,11 @@
+PASS no: /usr/local/bin/singularity, imagem, /dev/kfd, gfx=gfx1100
+PASS disco: /ssd/cakunas/thesis (/dev/nvme1n1p1 ext4), 433 GB livres
+PASS rocm: imagem com ROCm 7.0.1 (host: 7.2.3)
+PASS arcto: bench/thesis-2026-10-rc1 (39a5ee4) compila; ctest: 100% tests passed, 0 tests failed out of 17 (falhas: nenhuma; BitPackGPU e a falha antiga conhecida)
+PASS guarda: benchmark curto rodou (pilha HIP viva)
+PASS pmc: GRBM_COUNT=0 SQ_WAVES=8541616 (perfil PMC=sq)
+PASS mamute: a54c25b1 compila no container (OMP-offload gfx1100, ARCTO=ON)
+PASS fletcher: b7d6e7a: scalar e float2 compilam contra o ARCTO rc; execucao curta (128^3, lz4) ok
+PASS rtm: quick: none, lz4 host, lz4 disco (/ssd/cakunas/thesis/ckpt-disk) byte-identicos; zfp 1e-6 host: max|err|=1.751e-07 (5.22e-06 do range) pearson=1.000000000; shot ratio 1.33434 (8.90 GB -> 6.67 GB across the restored levels).
+PASS sdrbench: 1 rep por codec em miranda_density, per-rep escrito: cascaded lz4 snappy zfp-abs1e-6 
+G0 lunaris: 10 PASS, 0 FAIL, 0 SKIP (4062s)

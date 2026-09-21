@@ -1,0 +1,5 @@
+HIP_VISIBLE_DEVICES=0
+LD_LIBRARY_PATH=/tmp/thesis/g0/arcto/build_rc/lib:/opt/rocm/lib:
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+ROCM_PATH=/opt/rocm
+ROCR_VISIBLE_DEVICES=0

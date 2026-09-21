@@ -1,0 +1,310 @@
+
+
+============================ ROCm System Management Interface ============================
+============================== Version of System Component ===============================
+Driver version: 6.10.5
+==========================================================================================
+=========================================== ID ===========================================
+GPU[0]		: Device Name: 		AMD Instinct MI300A
+GPU[0]		: Device ID: 		0x74a0
+GPU[0]		: Device Rev: 		0x00
+GPU[0]		: Subsystem ID: 	0x74a0
+GPU[0]		: GUID: 		18805
+==========================================================================================
+======================================= Unique ID ========================================
+GPU[0]		: Unique ID: 0x389ce6efe67f451c
+==========================================================================================
+========================================= VBIOS ==========================================
+GPU[0]		: VBIOS version: N/A
+==========================================================================================
+====================================== Temperature =======================================
+GPU[0]		: Temperature (Sensor junction) (C): 45.0
+GPU[0]		: Temperature (Sensor memory) (C): 38.0
+==========================================================================================
+=============================== Current clock frequencies ================================
+GPU[0]		: fclk clock level: 0: (1200Mhz)
+GPU[0]		: mclk clock level: 0: (900Mhz)
+GPU[0]		: sclk clock level: S: (129Mhz)
+GPU[0]		: socclk clock level: S: (29Mhz)
+==========================================================================================
+=================================== Current Fan Metric ===================================
+GPU[0]		: Not supported
+==========================================================================================
+================================= Show Performance Level =================================
+GPU[0]		: Performance Level: auto
+==========================================================================================
+==================================== OverDrive Level =====================================
+GPU[0]		: get_overdrive_level_sclk, Not supported on the given system
+==========================================================================================
+==================================== OverDrive Level =====================================
+GPU[0]		: get_mem_overdrive_level_mclk, Not supported on the given system
+==========================================================================================
+======================================= Power Cap ========================================
+GPU[0]		: Max Graphics Package Power (W): 760.0
+==========================================================================================
+================================== Show Power Profiles ===================================
+GPU[0]		: get_power_profiles, Not supported on the given system
+==========================================================================================
+=================================== Power Consumption ====================================
+GPU[0]		: Current Socket Graphics Package Power (W): 89.0
+==========================================================================================
+============================== Supported clock frequencies ===============================
+GPU[0]		: 
+GPU[0]		: Supported fclk frequencies on GPU0
+GPU[0]		: 0: 1200Mhz *
+GPU[0]		: 1: 1600Mhz
+GPU[0]		: 2: 1900Mhz
+GPU[0]		: 3: 2000Mhz
+GPU[0]		: 
+GPU[0]		: Supported mclk frequencies on GPU0
+GPU[0]		: 0: 900Mhz *
+GPU[0]		: 1: 1100Mhz
+GPU[0]		: 2: 1200Mhz
+GPU[0]		: 3: 1300Mhz
+GPU[0]		: 
+GPU[0]		: Supported sclk frequencies on GPU0
+GPU[0]		: S: 129Mhz *
+GPU[0]		: 0: 500Mhz
+GPU[0]		: 1: 2100Mhz
+GPU[0]		: 
+GPU[0]		: Supported socclk frequencies on GPU0
+GPU[0]		: S: 29Mhz *
+GPU[0]		: 0: 800Mhz
+GPU[0]		: 1: 1000Mhz
+GPU[0]		: 2: 1143Mhz
+GPU[0]		: 
+GPU[0]		: 
+------------------------------------------------------------------------------------------
+==========================================================================================
+=================================== % time GPU is busy ===================================
+GPU[0]		: GPU use (%): 1
+GPU[0]		: GFX Activity: 708199525
+==========================================================================================
+=================================== Current Memory Use ===================================
+GPU[0]		: GPU Memory Allocated (VRAM%): 0
+GPU[0]		: GPU Memory Read/Write Activity (%): 0
+GPU[0]		: Memory Activity: 99522255
+GPU[0]		: Avg. Memory Bandwidth: 0
+==========================================================================================
+===================================== Memory Vendor ======================================
+GPU[0]		: get_vram_vendor, Not supported on the given system
+==========================================================================================
+================================== PCIe Replay Counter ===================================
+GPU[0]		: PCIe Replay Count: 0
+==========================================================================================
+===================================== Serial Number ======================================
+GPU[0]		: get_serial_number, Not supported on the given system
+GPU[0]		: Serial Number: N/A
+==========================================================================================
+===================================== KFD Processes ======================================
+KFD process information:
+PID   	PROCESS NAME	GPU(s)	VRAM USED	SDMA USED	CU OCCUPANCY	
+297819	python3     	0     	0        	0        	0           	
+==========================================================================================
+================================== GPUs Indexed by PID ===================================
+PID 297819 is using 0 DRM device(s)
+==========================================================================================
+======================= GPU Memory clock frequencies and voltages ========================
+GPU[0]		: OD_SCLK:
+GPU[0]		: 0: 500Mhz
+GPU[0]		: 1: 2100Mhz
+GPU[0]		: OD_MCLK:
+GPU[0]		: 0: 900Mhz
+GPU[0]		: 1: 1300Mhz
+==========================================================================================
+==================================== Current voltage =====================================
+GPU[0]		: get_volt_metric, Not supported on the given system
+==========================================================================================
+======================================= PCI Bus ID =======================================
+GPU[0]		: PCI Bus: 0000:01:00.0
+==========================================================================================
+================================== Firmware Information ==================================
+GPU[0]		: MEC firmware version: 	166
+GPU[0]		: MEC2 firmware version: 	166
+GPU[0]		: RLC firmware version: 	65
+GPU[0]		: SDMA firmware version: 	22
+GPU[0]		: SDMA2 firmware version: 	22
+GPU[0]		: SMC firmware version: 	04.85.113.00
+GPU[0]		: SOS firmware version: 	0x0036015e
+GPU[0]		: TA RAS firmware version: 	27.54.02.17
+GPU[0]		: TA XGMI firmware version: 	32.00.01.19
+GPU[0]		: VCN firmware version: 	0x09117009
+==========================================================================================
+====================================== Product Info ======================================
+GPU[0]		: Card Series: 		AMD Instinct MI300A
+GPU[0]		: Card Model: 		0x74a0
+GPU[0]		: Card Vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[0]		: Card SKU: 		N/A
+GPU[0]		: Subsystem ID: 	0x74a0
+GPU[0]		: Device Rev: 		0x00
+GPU[0]		: Node ID: 		2
+GPU[0]		: GUID: 		18805
+GPU[0]		: GFX Version: 		gfx942
+==========================================================================================
+======================================= Pages Info =======================================
+GPU[0]		: ras, Not supported on the given system
+================================= Show Valid sclk Range ==================================
+GPU[0]		: Valid sclk range: 500Mhz - 2100Mhz
+==========================================================================================
+================================= Show Valid mclk Range ==================================
+GPU[0]		: Valid mclk range: 900Mhz - 1300Mhz
+WARNING: GPU[0]	: Voltage curve regions unsupported.
+WARNING: GPU[0]	: Voltage curve Points unsupported.
+==========================================================================================
+================================ Show Valid voltage Range ================================
+==========================================================================================
+================================== Voltage Curve Points ==================================
+==========================================================================================
+==================================== Consumed Energy =====================================
+GPU[0]		: Energy counter: 5546557055539
+GPU[0]		: Accumulated Energy (uJ): 84862324007668.5
+==========================================================================================
+=============================== Current Compute Partition ================================
+GPU[0]		: Compute Partition: SPX
+==========================================================================================
+================================ Current Memory Partition ================================
+GPU[0]		: Memory Partition: NPS1
+==========================================================================================
+====================================== GPU Metrics =======================================
+GPU[0]		: Metric Version and Size (Bytes): 1.6 1664
+GPU[0]		: temperature_edge (C): N/A
+GPU[0]		: temperature_hotspot (C): 45
+GPU[0]		: temperature_mem (C): 39
+GPU[0]		: temperature_vrgfx (C): N/A
+GPU[0]		: temperature_vrsoc (C): 46
+GPU[0]		: temperature_vrmem (C): N/A
+GPU[0]		: average_gfx_activity (%): 1
+GPU[0]		: average_umc_activity (%): 0
+GPU[0]		: average_mm_activity (%): N/A
+GPU[0]		: average_socket_power (W): N/A
+GPU[0]		: energy_accumulator (15.259uJ (2^-16)): 5546557064787
+GPU[0]		: system_clock_counter (ns): 869495324169882
+GPU[0]		: average_gfxclk_frequency (MHz): N/A
+GPU[0]		: average_socclk_frequency (MHz): N/A
+GPU[0]		: average_uclk_frequency (MHz): N/A
+GPU[0]		: average_vclk0_frequency (MHz): N/A
+GPU[0]		: average_dclk0_frequency (MHz): N/A
+GPU[0]		: average_vclk1_frequency (MHz): N/A
+GPU[0]		: average_dclk1_frequency (MHz): N/A
+GPU[0]		: current_gfxclk (MHz): 170
+GPU[0]		: current_socclk (MHz): 33
+GPU[0]		: current_uclk (MHz): 1076
+GPU[0]		: current_vclk0 (MHz): 40
+GPU[0]		: current_dclk0 (MHz): 32
+GPU[0]		: current_vclk1 (MHz): 40
+GPU[0]		: current_dclk1 (MHz): 32
+GPU[0]		: throttle_status: N/A
+GPU[0]		: current_fan_speed (rpm): N/A
+GPU[0]		: pcie_link_width (Lanes): N/A
+GPU[0]		: pcie_link_speed (0.1 GT/s): N/A
+GPU[0]		: gfx_activity_acc (%): 708199611
+GPU[0]		: mem_activity_acc (%): 99522255
+GPU[0]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0]		: firmware_timestamp (10ns resolution): 868361870563960
+GPU[0]		: voltage_soc (mV): N/A
+GPU[0]		: voltage_gfx (mV): N/A
+GPU[0]		: voltage_mem (mV): N/A
+GPU[0]		: indep_throttle_status: N/A
+GPU[0]		: current_socket_power (W): 105
+GPU[0]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0]		: gfxclk_lock_status: 0
+GPU[0]		: xgmi_link_width: 0
+GPU[0]		: xgmi_link_speed (Gbps): 0
+GPU[0]		: pcie_bandwidth_acc (GB/s): N/A
+GPU[0]		: pcie_bandwidth_inst (GB/s): N/A
+GPU[0]		: pcie_l0_to_recov_count_acc (Count): N/A
+GPU[0]		: pcie_replay_count_acc (Count): N/A
+GPU[0]		: pcie_replay_rover_count_acc (Count): N/A
+GPU[0]		: xgmi_read_data_acc (kB): [0, 16135337988, 0, 26278340067, 0, 6751129242, 0, 8345835950]
+GPU[0]		: xgmi_write_data_acc (kB): [0, 21808799361, 0, 18061699609, 0, 6811710199, 0, 10562106294]
+GPU[0]		: current_gfxclks (MHz): [170, 137, 137, 137, 137, 137, 'N/A', 'N/A']
+GPU[0]		: current_socclks (MHz): [33, 31, 30, 30]
+GPU[0]		: current_vclk0s (MHz): [40, 40, 40, 'N/A']
+GPU[0]		: current_dclk0s (MHz): [32, 32, 32, 'N/A']
+GPU[0]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0]		: pcie_nak_sent_count_acc (Count): N/A
+GPU[0]		: pcie_nak_rcvd_count_acc (Count): N/A
+GPU[0]		: accumulation_counter (Count): 868264461
+GPU[0]		: prochot_residency_acc (Count): 0
+GPU[0]		: ppt_residency_acc (Count): 3737764
+GPU[0]		: socket_thm_residency_acc (Count): 0
+GPU[0]		: vr_thm_residency_acc (Count): 0
+GPU[0]		: hbm_thm_residency_acc (Count): 0
+GPU[0]		: pcie_lc_perf_other_end_recovery (Count): N/A
+GPU[0]		: vram_max_bandwidth (GB/s): N/A
+GPU[0]		: xgmi_link_status (Up/Down): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0]		: num_partition: 1
+GPU[0] XCP[0]	: xcp_stats.gfx_busy_inst (%): [1, 1, 1, 1, 1, 1, 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.gfx_busy_inst (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.gfx_busy_inst (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.gfx_busy_inst (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.gfx_busy_inst (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.gfx_busy_inst (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.gfx_busy_inst (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.gfx_busy_inst (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.jpeg_busy (%): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.jpeg_busy (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.jpeg_busy (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.jpeg_busy (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.jpeg_busy (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.jpeg_busy (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.jpeg_busy (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.jpeg_busy (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.vcn_busy (%): [0, 0, 0, 'N/A']
+GPU[0] XCP[1]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [705568602, 706114775, 707601687, 709159229, 709827767, 710925600, 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.gfx_below_host_limit_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.gfx_below_host_limit_ppt_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[4]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[5]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[6]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+GPU[0] XCP[7]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
+==========================================================================================
+================================== End of ROCm SMI Log ===================================

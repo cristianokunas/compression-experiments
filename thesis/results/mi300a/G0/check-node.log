@@ -1,0 +1,5 @@
+[check-node] runtime: singularity (SingularityPRO version 4.3.1-1.el9)
+[check-node] driver amdgpu (/dev/kfd): yes
+[check-node] gfx: gfx942
+[check-node] modo de build de imagem: none
+[check-node]   (sem privilegio para construir aqui; construa noutro no e copie o .sif)
