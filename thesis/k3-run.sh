@@ -9,8 +9,10 @@ while [ $# -gt 0 ]; do case "$1" in
   --node) NODEP="$2"; shift 2 ;; --out) OUT="$2"; shift 2 ;; --refs) REFS="$2"; shift 2 ;;
   --reps) REPS_ARG="$2"; shift 2 ;; --sizes-mb) SIZES="$2"; shift 2 ;;
   *) echo "argumento desconhecido: $1" >&2; exit 2 ;; esac; done
+BOUNDS_ENV="${ZFP_BOUNDS:-}"   # a lista da linha de comando vence a de pins.env
 # shellcheck disable=SC1090,SC1091
 source "$HERE/pins.env"; source "$HERE/nodes/$NODEP.env"; node_prelude
+[ -n "$BOUNDS_ENV" ] && ZFP_BOUNDS="$BOUNDS_ENV"
 [ -n "$REPS_ARG" ] && REPS="$REPS_ARG"; [ -n "$REFS" ] || REFS="$ARCTO_RC_TAG"
 BUNDLE="${ARCTO_BUNDLE:-$RESULTS_ROOT/bundles/arcto-thesis.bundle}"
 RUNTIME_BIN=$(command -v singularity || command -v apptainer)

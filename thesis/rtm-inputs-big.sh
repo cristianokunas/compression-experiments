@@ -9,7 +9,7 @@
 # Uso: rtm-inputs-big.sh <repo mamute> <binario mamute> <dir de saida>
 set -e
 REPO=$1 MAM=$2 D=$3
-NX=${NX:-89}; DX=${DX:-12.5}; T=${T:-0.3}; DT=${DT:-0.0005}; FPEAK=${FPEAK:-15}; MUTE=${MUTE:-10}
+NX=${NX:-89}; DX=${DX:-12.5}; T=${T:-0.3}; DT=${DT:-0.0005}; FPEAK=${FPEAK:-12}; MUTE=${MUTE:-10}   # 12 Hz: o mamute impoe dx <= vmin/(10 fpeak), a 15 Hz o limite seria 10 m (E26)
 NSRC=${NSRC:-20}; ILLUM=${ILLUM:-both}; FILTER=${FILTER:-laplace}; STEP=${STEP:-1}
 SRCZ=${SRCZ:-1}; RCVZ=${RCVZ:-1.5}; export SRCZ RCVZ
 [ -f "$D/.done" ] && { echo "insumos ja prontos em $D"; exit 0; }
