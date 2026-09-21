@@ -1,0 +1,9 @@
+"Name","Calls","TotalDurationNs","AverageNs","Percentage","MinNs","MaxNs","StdDev"
+"void arcto::lowlevel::lz4CompressBatchKernel<unsigned char>(unsigned char const* const*, unsigned long const*, unsigned char* const*, unsigned long*, unsigned short*, unsigned int)",501,682659978,1362594.766467,71.91,575666,9839280,615055.347600
+"arcto::lowlevel::lz4DecompressBatchKernel(unsigned char const* const*, unsigned long const*, unsigned long const*, unsigned long, unsigned char* const*, unsigned long*, arctoStatus_t*, bool)",501,178268082,355824.514970,18.78,241909,5871200,477511.761446
+"__omp_offloading_10305_7ec088b__ZN3OMP15laplacianLaunchINS_7DampingENS_8AcousticEEEvPdS3_S3_S3_dS3_PKdjPhidddjjjjjjjj_l113",1002,70689343,70548.246507,7.45,53522,96218,3172.372215
+"__amd_rocclr_copyBuffer",2009,5791582,2882.818318,0.6101,1363,7497,1086.933322
+"__omp_offloading_10305_7ec088b__ZN3OMP13imgCondLaunchEPdS0_S0_mmmmmmjjjmiPh_l209",501,4799689,9580.217565,0.5056,8539,13751,548.818264
+"__omp_offloading_10305_7ec088b__ZN3OMP23receiverInsertionLaunchINS_7DampingENS_8AcousticEEEvPdS3_S3_S3_dS3_S3_S3_S3_jjjjmmjjjjjddddiPh_l178",501,4388920,8760.319361,0.4623,7978,12749,495.909897
+"__omp_offloading_10305_7ec088b__ZN3OMP21sourceInsertionLaunchINS_7DampingENS_8AcousticEEEvPdS3_S3_S3_dS3_S3_S3_S3_jjjjjdjjjjjiPh_l151",501,2136926,4265.321357,0.2251,3808,8219,427.138472
+"__omp_offloading_10305_7ec087e__ZN3GPU3OMP6memsetEPvmhmi_l175",9,581480,64608.888889,0.0613,42938,81946,14721.029502

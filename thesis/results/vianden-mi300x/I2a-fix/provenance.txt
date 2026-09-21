@@ -1,0 +1,4 @@
+date=2026-09-21T21:50:03+02:00
+host=vianden-1 node=vianden-mi300x gfx=gfx942
+shots=2 cases=lz4h lz4d rawd zfpd
+ring_header_sha=47ab63e7db5e

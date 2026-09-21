@@ -1,0 +1,70 @@
+W20260921 21:39:35.900545 135260234145216 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.001282 sec
+W20260921 21:39:35.900610 135260234145216 tool.cpp:2158] HIP (compiler) version 7.0.0 initialized (instance=0)
+W20260921 21:39:36.166567 135260234145216 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+W20260921 21:39:36.192112 135260234145216 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/g0/mamute/build_rc/src/interfaces/mamute rtm rtm.toml' ::     0.000000 sec
+[2026-09-21 21:39:36.237] [[32minfo[0m] [0] Simulation time (T) set to 0.25 s (ns = 501 time steps, dt = 0.0005 s).
+[2026-09-21 21:39:36.238] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-21 21:39:36.356] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-21 21:39:36.356] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-21 21:39:36.356] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 21:39:36.356] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-21 21:39:36.356] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 21:39:36.357] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-21 21:39:36.357] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-21 21:39:36.388] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-21 21:39:36.388] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-21 21:39:36.395] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-21 21:39:36.395] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 501 samples (0.25 s).
+[2026-09-21 21:39:36.403] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-21 21:39:36.404] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-21 21:39:36.404] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-21 21:39:36.408] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-21 21:39:36.408] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 5 from fpeak=30 sim_dt=0.0005).
+[2026-09-21 21:39:36.408] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (10, 10, 10) m.
+[2026-09-21 21:39:36.408] [[32minfo[0m] [0] Running RTM.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Number of coordinates: 30 coords.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Trace duration:        0.25 s (501 samples).
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Number of coordinates: 441 coords.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Number of traces:      441 traces.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0]   Trace duration:        0.25 s (501 samples).
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Border size:        250 m.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Border (x, y, z):   (405, 405, 405) m.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Grid size w/border: 2248091 cells.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Domain w/border:    (655, 655, 655) m.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Original grid size: 29791 cells.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Original domain:    (155, 155, 155) m.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] (dx, dy, dz):       (5, 5, 5) m.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] Maximum velocity:   3200 m/s.
+[2026-09-21 21:39:36.409] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 21:39:36.491] [[32minfo[0m] [0] RTM GPU checkpoint store: keeping 501 of 501 forward levels (one every 1, the imaging-condition step).
+[2026-09-21 21:39:36.491] [[32minfo[0m] [0] GPU checkpoint store: lz4.
+[2026-09-21 21:39:36.491] [[32minfo[0m] [0] GPU checkpoint store: levels on disk under /tmp/thesis/ckpt-disk, ring of 4 pinned slots.
+W20260921 21:39:36.501635 135260234145216 tool.cpp:2158] HIP (runtime) version 7.0.0 initialized (instance=0)
+[2026-09-21 21:39:36.789] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0]: 501 levels of 18.20 MB in 292 chunks of 64 KB; device working set 91.28 MB, pinned host ring 73.29 MB in 1 pieces, levels on disk at /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_81957.bin.
+[2026-09-21 21:41:25.571] [[32minfo[0m] [0] lz4 checkpoint store: shot ratio 1.33221 (8.90 GB -> 6.68 GB across the restored levels).
+[2026-09-21 21:41:25.571] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] disk: wrote 6.68 GB in 6.32128 s (1.13529 GB/s), read 6.68 GB in 2.32515 s (3.08647 GB/s); next shot overwrites /tmp/thesis/ckpt-disk/gpu_ckpt_lz4_gpu0_81957.bin.
+[2026-09-21 21:41:25.571] [[32minfo[0m] [0] lz4 checkpoint store [gpu 0] ring: fill-event wait 0.0371749 s in the writer, 0 s in the owner, slot wait 0 s (0 blocked acquires).
+[2026-09-21 21:41:25.571] [[32minfo[0m] [0] Processed shot 0, memory=1.35 GB, time=109.162s.
+[2026-09-21 21:41:25.628] [[32minfo[0m] [0] Writing RTM image to "/tmp/thesis/g0/ring-lz4d/./projects/example/data/rtm_image.bin".
+Total execution time: 109.758 seconds.
+W20260921 21:41:25.951024 135260234145216 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/g0/mamute/build_rc/src/interfaces/mamute rtm rtm.toml' ::   109.758912 sec
+E20260921 21:41:26.010730 135260234145216 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/I2a-ring/trace-lz4d/t_kernel_stats.csv
+E20260921 21:41:26.011456 135260234145216 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/I2a-ring/trace-lz4d/t_kernel_trace.csv
+E20260921 21:41:26.042210 135260234145216 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/I2a-ring/trace-lz4d/t_hip_api_stats.csv
+E20260921 21:41:26.043609 135260234145216 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/I2a-ring/trace-lz4d/t_hip_api_trace.csv
+E20260921 21:41:26.070628 135260234145216 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/I2a-ring/trace-lz4d/t_agent_info.csv
+E20260921 21:41:26.072020 135260234145216 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/I2a-ring/trace-lz4d/t_domain_stats.csv
+W20260921 21:41:26.074891 135260234145216 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.083747 sec

@@ -1,0 +1,11 @@
+none rc=0 
+lz4-host rc=0 shot ratio 3.18946
+snappy-host rc=0 shot ratio 3.26363
+cascaded-host rc=0 shot ratio 2.5743
+zfp1e-6-host rc=0 shot ratio 3.33303
+zfp1e-7-host rc=0 shot ratio 3.15225
+zfp1e-8-host rc=0 shot ratio 3.02476
+zfp1e-9-host rc=0 shot ratio 2.90457
+zfp1e-10-host rc=0 shot ratio 2.75533
+zfp1e-11-host rc=0 shot ratio 2.65117
+zfp1e-12-host rc=0 shot ratio 2.55342

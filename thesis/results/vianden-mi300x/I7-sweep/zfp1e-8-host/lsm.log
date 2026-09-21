@@ -1,0 +1,102 @@
+[2026-09-21 22:02:16.973] [[32minfo[0m] [0] Simulation time (T) set to 0.149 s (ns = 150 time steps, dt = 0.001 s).
+[2026-09-21 22:02:16.976] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-21 22:02:17.023] [[32minfo[0m] [0] Reading model.....................................OK!
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Border size:        50 m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Border (x, y, z):   (250, 250, 250) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Grid size w/border: 27000 cells.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Domain w/border:    (300, 300, 300) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Original grid size: 8000 cells.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Original domain:    (200, 200, 200) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] (dx, dy, dz):       (10, 10, 10) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Minimum velocity:   -0 m/s.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Maximum velocity:   -0 m/s.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Border size:        50 m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Border (x, y, z):   (250, 250, 250) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Grid size w/border: 27000 cells.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Domain w/border:    (300, 300, 300) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Original grid size: 8000 cells.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Original domain:    (200, 200, 200) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] (dx, dy, dz):       (10, 10, 10) m.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Minimum velocity:   3000 m/s.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] Maximum velocity:   3000 m/s.
+[2026-09-21 22:02:17.024] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 22:02:17.025] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-21 22:02:17.025] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-21 22:02:17.025] [[33mwarning[0m] [0] Parameter 'zeroes_nplanes_gradient' is deprecated and will be removed; use 'gradient.zeroes_nplanes' instead.
+[2026-09-21 22:02:17.025] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 22:02:17.025] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-21 22:02:17.025] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 22:02:17.025] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-21 22:02:17.025] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-21 22:02:17.026] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.001 s.
+[2026-09-21 22:02:17.026] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 150 samples (0.149 s).
+[2026-09-21 22:02:17.027] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.001 s.
+[2026-09-21 22:02:17.027] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 150 samples (0.149 s).
+[2026-09-21 22:02:17.029] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-21 22:02:17.029] [[33mwarning[0m] [0] Running on GPU. The 'wave_manager' option was discarded, as it is used only for CPU execution.
+[2026-09-21 22:02:17.029] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-21 22:02:17.029] [[32minfo[0m] [0] Illumination mode: none.
+[2026-09-21 22:02:17.031] [[32minfo[0m] [0] GPU checkpoint store: zfp.
+[2026-09-21 22:02:17.536] [[32minfo[0m] [0] zfp checkpoint store [gpu 0]: 150 levels of 267.19 KB, absolute error bound 1e-08; device working set 267.19 KB, pinned host pool up to 51.23 MB in 1 pieces.
+[2026-09-21 22:02:17.536] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): gradient.step = 1 (auto would be 8 from fpeak=10 sim_dt=0.001).
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Running LSRTM iteration...
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Running the L-BFGS-B optimizer...
+           * * *
+        RUNNING THE L-BFGS-B CODE
+           * * *
+Machine precision = 2.22e-16
+ N =       8000
+ M =          9
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] ----- Evaluating objective function and gradient ------
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] nfn=0.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Running adjoint to compute gradient...
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] ------------------- 3D APPLICATION --------------------
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Number of coordinates: 1 coords.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Trace duration:        0.149 s (150 samples).
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Number of coordinates: 14 coords.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Number of traces:      14 traces.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Trace duration:        0.149 s (150 samples).
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Number of coordinates: 14 coords.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Number of traces:      14 traces.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0]   Trace duration:        0.149 s (150 samples).
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Border size:        50 m.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Border (x, y, z):   (250, 250, 250) m.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Grid size w/border: 27000 cells.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Domain w/border:    (300, 300, 300) m.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Original grid size: 8000 cells.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Original domain:    (200, 200, 200) m.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] (dx, dy, dz):       (10, 10, 10) m.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Minimum velocity:   3000 m/s.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] Maximum velocity:   3000 m/s.
+[2026-09-21 22:02:17.546] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 22:02:17.548] [[32minfo[0m] [0] Saving damping coefficients to file: "/tmp/thesis/dotp/case-zfp1e-8-host/coefficients"
+[2026-09-21 22:02:18.898] [[32minfo[0m] [0] Saved data to "/tmp/thesis/dotp/case-zfp1e-8-host/data/dcalc_adj_negd2_0.bin".
+[2026-09-21 22:02:18.922] [[32minfo[0m] [0] zfp checkpoint store: shot ratio 3.02476 (39.14 MB -> 12.94 MB, error bound 1e-08).
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] FWI misfit (adjoint pass): misfit=1045.02.
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] Saving gradient to "/tmp/thesis/dotp/case-zfp1e-8-host/partials/gradient_before_posprocess_0.bin".
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] Saving gradient to "/tmp/thesis/dotp/case-zfp1e-8-host/partials/gradient_0.bin" (iter=0).
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] Running LSRTM iteration...
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] ----- Evaluating objective function and gradient ------
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] nfn=2.
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] --------------------- Forced stop ---------------------
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] Maximum number of function evaluations reached (nfn=2, opt.max_fn=1).
+[2026-09-21 22:02:18.923] [[32minfo[0m] [0] Saving final model................................OK!
+[2026-09-21 22:02:18.924] [[32minfo[0m] [0] Saving objective function to "/tmp/thesis/dotp/case-zfp1e-8-host/data/objective_function.bin".
+Total execution time: 1.99378 seconds.

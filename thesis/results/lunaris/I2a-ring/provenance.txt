@@ -1,0 +1,4 @@
+date=2026-09-21T16:34:47-03:00
+host=lunaris node=lunaris gfx=gfx1100
+shots=2 cases=lz4h lz4d lz4d_owner
+ring_header_sha=47ab63e7db5e
