@@ -270,3 +270,56 @@ Tudo o mais é tese e roda depois, nas mesmas reservas longas.
 
 Pré-requisitos de código por bloco: K precisa de I.3, I.4, I.9 e I.10; F de I.5 e I.9; R de I.1,
 I.2, I.6, I.7 e I.9; W de I.8.
+
+## 14. Sequência de trabalho: tudo implementado e funcionando em todas as GPUs antes da primeira medida (21/09)
+
+Regra fixada pelo usuário: nenhuma medida antes de todas as implementações estarem prontas e
+validadas em todas as GPUs; depois, varredura completa a partir do zero, na mesma ordem em
+todos os nós. As alocações atuais (lunaris 12 h, MI300A 24 h, MI300X a partir das 14h de
+21/09, hora local) servem para **build e portão de funcionamento**, não para medir.
+
+### Fase 0 (21/09): código curto e portão de ambiente nos três nós disponíveis
+
+| # | o quê | onde | resultado esperado |
+|---|---|---|---|
+| I.3 | `ARCTO_PER_REP_CSV` no `benchmark_zfp_single`; `--shape` lido do MANIFEST (TTI 448×448×896) | arcto (local) | commit no ramo `opt/aggregate`, tag provisória `bench/thesis-2026-10-rc1` |
+| I.4 | `sdrbench-run.sh` com zfp 1e-6, 1e-7, 1e-8, 1e-9 (+ rate16) e per-rep; MANIFEST com dims | compression-experiments (local) | dry-run local do parser |
+| I.9a | esqueleto dos drivers `run-thesis-<gpu>.sh` (blocos K/F/R, `STAGE` por item, resultados na home, builds no NVMe) | compression-experiments (local) | sintaxe e dry-run |
+| G0 | **portão de ambiente** em cada nó: container 7.0.1, disco local com espaço, contadores (rocprofv3 num kernel de teste), build do ARCTO rc1 no container, ctest, build do mamute (a54c25b1) no container com OMP-offload, build do Fletcher HIP contra o ARCTO rc1, um caso quick do RTM (none, lz4, zfp 1e-6) e uma repetição da SDRBench por codec | lunaris, MI300A, **MI300X (janela das 14h)** | lista "funciona / não funciona" por nó; na MI300X é a primeira vez que o mamute compila e roda, então é o nó que mais precisa do portão |
+
+### Fase 1 (22 a 27/09): implementação que falta, sem medir
+
+| # | o quê | dias |
+|---|---|---|
+| I.1 | zfp persistente e assíncrono no store | 2 |
+| I.2 | instrumentação do store (bytes e max\|err\| por nível, pico de device, fases) | 0.5 |
+| I.6 | `image_metrics.py` | 0.5 |
+| I.7 | gate do produto escalar do adjunto | 0.5 |
+| I.5 | Fletcher: `.env` para MI300A, MI210, MI50, MI300X; build contra o rc; saída no NVMe; zfp 1e-6..1e-9 | 0.5 |
+| I.10 | pinagem: `commit-sweep` dos 7 SHAs em modo portão (build + bytes exatos, 1 repetição) nos nós disponíveis | 0.2 |
+| I.9b | pipeline de figura parcial (`prepare_data.py` lendo `perrep.csv` e logs; `make_figures_protocol.R`) | 1 |
+| I.8 | FWI com o store (**decisão pendente**) | 2 |
+
+### Fase 2 (28/09): congelar e validar em todos os nós
+
+- Tags finais: arcto `bench/thesis-2026-10`, mamute `paper/thesis-store-2026-10`, fletcher-modern
+  pinado; `ARTIFACT.md` atualizado; bundles gerados.
+- **Portão zero** com os pinos finais em cada nó (os mesmos passos do G0, mais os gates R5:
+  stride, disco, VERIFY, produto escalar em quick): só quando os cinco nós passarem (ou os que
+  estiverem disponíveis, com os outros passando na primeira reserva) começa a varredura.
+
+### Fase 3 (a partir de 29/09): a varredura do zero, na mesma ordem em todos os nós
+
+Ordem por nó: K1..K8 → F1..F5 → R1..R6 → W1 (se I.8); colheita e figura parcial ao fim de cada
+item; nada de "medir um pouco e arrumar". Se um item falhar num nó, o item é consertado e
+**refeito em todos os nós**, para manter o balanceamento.
+
+### Implicações para as alocações atuais
+
+- lunaris (12 h) e MI300A (24 h) de hoje: gastam algumas horas na Fase 0 (G0) e no I.10; o
+  restante não será usado para medir. A varredura precisa de alocações novas depois de
+  28/09 (lunaris ~12 h, MI300A ~15 h).
+- MI300X (janela de hoje, 14h local): G0 completo (é o nó com mais incógnitas: mamute no
+  container, Fletcher, NVMe, contadores) e o I.10 em modo portão; as reservas de medição
+  (3 × 5 h) ficam para depois de 28/09.
+- MI210 e MI50: uma reserva curta cada para o G0 antes de 28/09 (~1 h), e as de medição depois.
