@@ -5,7 +5,8 @@
 #
 # Uso:
 #   ./sdrbench-run.sh --sif IMG --source BUNDLE --data ROOT --out DIR \
-#       [--refs "refA refB"] [--reps N]
+#       [--refs "refA refB"] [--reps N] [--only REGEX]
+#   env: ZFP_BOUNDS="1e-6 1e-7 1e-8 1e-9"  ZFP_BOUND_MODE=abs|rel  ZFP_RATE16=1
 #
 # Por campo do MANIFEST.tsv:
 #   lz4/snappy/cascaded chunked (-p 65536, 30 reps, per-rep CSV, ratio no CSV)
@@ -75,15 +76,31 @@ for REF in $REFS; do
     done
     ZF="$PATH_"; [ "$DTYPE" = f64 ] && ZF="$PATH_.as_f32"
     if [ -f "$ZF" ] && [ "$DIMS" != "0,0,0" ]; then
-      for CFG in "fixed_rate 16 rate16" \
-                 "fixed_accuracy $(python3 -c "print(($MX-($MN))*1e-2)") acc1e-2" \
-                 "fixed_accuracy $(python3 -c "print(($MX-($MN))*1e-4)") acc1e-4"; do
+      # ZFP configs: ZFP_BOUNDS lists fixed_accuracy tolerances (thesis range 1e-6..1e-9);
+      # ZFP_BOUND_MODE=abs uses them as absolute per-sample bounds (the RTM store's contract),
+      # rel scales them by the field range (max-min) (the SDRBench/Z-checker convention).
+      # ZFP_RATE16=1 adds the fixed_rate 16 reference. Repetitions and per-rep output as the
+      # lossless codecs (-w 3 -i $REPS, ARCTO_PER_REP_CSV), which needs the zfp benchmark of
+      # bench/thesis-2026-10 or later; older benchmarks just ignore the env.
+      CFGS=()
+      for TOL in ${ZFP_BOUNDS:-1e-6 1e-7 1e-8 1e-9}; do
+        if [ "${ZFP_BOUND_MODE:-abs}" = rel ]; then
+          CFGS+=("fixed_accuracy $(python3 -c "print(($MX-($MN))*$TOL)") rel$TOL")
+        else
+          CFGS+=("fixed_accuracy $TOL abs$TOL")
+        fi
+      done
+      [ "${ZFP_RATE16:-1}" = 1 ] && CFGS+=("fixed_rate 16 rate16")
+      for CFG in "${CFGS[@]}"; do
         set -- $CFG
         inSIF "cd $WORK/arcto && LD_LIBRARY_PATH=$B/lib:/opt/rocm/lib \
-          $B/bin/benchmark_zfp_single -f '$ZF' -3 $DIMS -m $1 -r $2 -w 2 -i 10 -c" \
+          ARCTO_PER_REP_CSV=$OUTDIR/perrep.csv ARCTO_PER_REP_TAG=${TAG}_zfp-$3_${NAME} \
+          $B/bin/benchmark_zfp_single -f '$ZF' -3 $DIMS -m $1 -r $2 -w 3 -i $REPS -c" \
           > "$OUTDIR/${TAG}_zfp-$3_${NAME}.csv" 2> "$OUTDIR/${TAG}_zfp-$3_${NAME}.err"
         echo "  [$TAG] zfp-$3 $NAME rc=$?"
       done
+    else
+      echo "  [$TAG] zfp $NAME PULADO (sem .as_f32 ou dims 0,0,0 no MANIFEST)"
     fi
   done
 done
