@@ -200,3 +200,20 @@ fecharem.
 5. RTM: 3 execuções × 20 tiros em quick/med está bom como "repetição do processo"?
 6. Bloco P (NVIDIA) entra?
 7. Ordem: começar por K nas duas GPUs alocadas assim que I.3/I.4/I.9 estiverem prontos (2 dias), enquanto I.1/I.2 seguem em paralelo?
+
+## 12. Trabalho futuro declarado na tese e no artigo: portabilidade (anotado em 21/09)
+
+Decisão do usuário: o artigo do PDP não entrega tudo, de propósito, para deixar material para a
+extensão de revista; e o trabalho futuro citado com ênfase é a **portabilidade**:
+
+- **NVIDIA funcional**: o backend CUDA do ARCTO existe (mesmo fonte, memória
+  `arcto-portabilidade-cuda`) e o gate do mamute rodou na GH200 (E25), mas não há matriz
+  medida no protocolo nem a comparação direta com o nvCOMP além das 6 linhas do L40S.
+  Bloco P do plano (P1, P2) vira a primeira frente depois do PDP.
+- **Intel**: o laboratório tem uma GPU Intel simples; a meta é "só funcionar", de preferência
+  pelo caminho HIP (chipStar, o antigo HIPCL/HIPLZ, que compila HIP sobre OpenCL/Level Zero),
+  antes de considerar um port SYCL. Entra como item de tese, não do artigo: sonda de build +
+  ctest + um campo da SDRBench, sem otimização.
+- Na tese, capítulo de trabalhos futuros e na conclusão; no artigo, parágrafo final de
+  "future work" com a portabilidade como direção, e a extensão de revista com o laço inteiro
+  (as seis rodadas, a linhagem por categoria, os contadores, as tentativas revertidas).
