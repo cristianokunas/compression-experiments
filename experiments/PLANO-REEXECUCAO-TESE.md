@@ -303,7 +303,25 @@ todos os nós. As alocações atuais (lunaris 12 h, MI300A 24 h, MI300X a partir
 | G0 MI300X (vianden-1) | **10/10 PASS** (1571 s), primeira vez que o mamute compila e roda ali: NVMe 2,7 TB, ROCm 7.0.1 no host e na imagem, PMC vivo, RTM quick com bytes e imagem zfp idênticos aos da MI300A (max\|err\| 1,751e-7, razão 1,33221) | `luxembourg:~/thesis-2026-10/vianden-mi300x/G0/report.txt` |
 | G0 MI210 (larochette-1) | **10/10 PASS** (1615 s); mesma imagem zfp e mesma razão | `luxembourg:~/thesis-2026-10/larochette-mi210/G0/report.txt` |
 | I.10 MI300X | **7/7**, bytes idênticos aos da MI300A em todos os arquivos e degraus (wave64 reproduz entre CDNA2/3), agregado escalado 1,1207x como nas outras; 1 rep: 13,35 → 20,27 → 31,65 → 224,17 → 261,37 → 260,49 → 255,67 GB/s (19,2x), coerente com E18 | `luxembourg:~/thesis-2026-10/vianden-mi300x/I10-gate/summary.txt` |
-| G0 MI50 (neowise-1) e I.10 MI210/MI50 | em curso (21/09, 16h) | |
+| I.10 MI210 | **7/7**, bytes idênticos aos das MI300A/X; 1 rep: 2,37 → 5,58 → 8,83 → 58,28 → 80,20 → 80,13 → 80,49 GB/s (34x) | `luxembourg:~/thesis-2026-10/larochette-mi210/I10-gate/summary.txt` |
+| G0 MI50 (neowise-1) e I.10 MI50 | em curso (21/09, 16h); 8/10 até o RTM, lz4 em disco a 270 s por tiro | `lyon:~/thesis-2026-10/neowise-mi50/G0/report.txt` |
+
+O G0 deu, de graça, a tabela do custo do store no quick (segundos por tiro, 501 níveis de 18,2 MB,
+tiro 19; MI50 no tiro 8), que fecha o achado do anel de disco como **geral, não do RX**:
+
+| GPU | residente | lz4 host | lz4 disco | zfp 1e-6 host |
+|---|---|---|---|---|
+| MI300A | 0,18 | 1,03 | 13,9 | 1,15 |
+| MI300X | 0,37 | 1,51 | 58,4 | 1,42 |
+| MI210 | 0,44 | 2,21 | 65,5 | 1,56 |
+| RX 7900 XT | 0,48 | 2,11 | 196 | 2,34 |
+| MI50 | 0,62 | 3,25 | 270 | (em curso) |
+
+O disco custa 13x o host na APU e 40x a 90x nas discretas; a escrita (6,67 GB por tiro) explica
+no máximo 10 s. O excesso por nível (0,1 s nas MI300X/MI210, 0,37 s no RX, 0,52 s na MI50) tem
+a cara de um caminho a 25 a 100 MB/s, não de PCIe nem de NVMe. **I.2a sobe de prioridade**: o R2
+(med em disco) é inviável em todas as GPUs até isso fechar, e a conclusão de E29/E30 ("no disco a
+razão decide") vale só relativamente entre codecs, não em absoluto.
 | G0 MI300X, MI210, MI50 | material pronto nas homes (`~/ce`, `~/thesis-2026-10/bundles`, imagem `~/arcto_toolchain.sif` e `~/sdrbench/data` já existiam): luxembourg serve vianden e larochette, lyon serve neowise. Reservas em kadeploy, aguardando o deploy; comando: `bash ~/ce/thesis/run-thesis.sh --node <vianden-mi300x|larochette-mi210|neowise-mi50> --stages G0` | |
 
 Dois erros do portão corrigidos no próprio dia (ambos no script, não nos nós): o mamute no
