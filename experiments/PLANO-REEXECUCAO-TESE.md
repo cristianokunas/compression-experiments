@@ -40,7 +40,7 @@ termina com colheita para o workspace e figura parcial (§10).
 | I.6 | **métricas de imagem** (`image_metrics.py`): max\|err\|/range, RMSE/RMS, PSNR, SSIM 2D, ângulo entre imagens, razão espectral kx–kz, autocorrelação do erro, erro por profundidade; tipo pela contagem cúbica (errata E28) | `mamute-arcto/` + `pdp2027/plots` | cinco métricas que a literatura usa e não temos; substitui o `metrics` dos gates | 0.5 dia |
 | I.7 | **gate do produto escalar do adjunto** com o forward restaurado do store (`dot_product.py` do mamute) | mamute `scripts/test`, gate novo | métrica inédita e a mais forte para "adjunto exato sob compressão" | 0.5 dia |
 | I.8 | **store no `AdjointFWIGPU`** (herda `GpuCkptStore`; PENDENTES 11) | mamute | sem FWI não há curva de convergência, o idioma da literatura de adjunto; decisão sua se entra agora | 2 dias |
-| I.10 | **validação da pinagem por categoria** (escada limpa S0..S10, patch-id, portão de bytes, K5 reproduzindo E17/E18): §2.1 | arcto, `commit-sweep.sh` | um degrau medido (210e52a) misturava duas peças; as figuras por categoria precisam de um patch por degrau | 0.5 dia |
+| I.10 | **validação da pinagem dos degraus S0..S4** (os mesmos SHAs nas cinco GPUs; compilam, bytes exatos, medianas reproduzem E17/E18): §2.1 | `commit-sweep.sh` | três GPUs têm a linhagem de commits diferentes; o K5 refaz com a lista única | 0.2 dia |
 | I.9 | **drivers de campanha por GPU** (K, F, R em sequência, cada item escreve na home, builds no NVMe) e **pipeline de figura parcial** (`prepare_data.py` lendo `perrep.csv` e logs; `make_figures_protocol.R` com violino+boxplot, dispersão e ECDF) | `compression-experiments/singularity`, `pdp2027/plots` | lição da vianden (resultados no `/tmp` sumiram); e "gráficos parciais conforme cada GPU termina" | 1 dia |
 
 Pinos ao fechar: ARCTO tag `bench/thesis-2026-10` (5c60be3 + I.3), mamute tag
@@ -69,43 +69,31 @@ do repo de resultados aponta os três.
   protocolo pede.
 - **Snapshot do nó** por campanha (`snapshot-node.sh`) e `provenance.txt` por item.
 
-### 2.1 Pinagem dos commits por categoria de otimização (validar antes de medir)
+### 2.1 Pinagem dos degraus S0 a S4 da linhagem (validar antes de medir)
 
-As figuras de linhagem medem "overlays": commits que só acrescentam a saída por repetição
-(`ladder overlay: per-rep ...`) sobre um estado real do código. Mapa lido do git do arcto em
-20/09 (patch-id confirma que as peças reaplicadas em ramos diferentes são o mesmo patch, e que
-o tip `bench/sdrbench-2026-08` = 5c60be3 contém todas as dez peças):
+Os degraus da `fig_lineage` e do `opt_1-5c_mi300a_regimes` são estes commits (os "overlays"
+que só acrescentam a saída por repetição sobre o estado real do código); a validação pedida é
+que **as novas medidas usem exatamente estes SHAs nas cinco GPUs**, e que antes de servirem de
+referência eles compilem, passem o portão de bytes exatos e reproduzam E17/E18 dentro do IQR:
 
-| categoria (PLANO-PDP2027) | peça | patch (SHA canônico no tip) | overlay medido (E17/E18) | estado real |
-|---|---|---|---|---|
-| S0 herdado | port pós-hipify | d973229 | 1cea1b3 | d973229 |
-| C1 residência da tabela | O1 teto da tabela pelo L1/waves | 29fdccc | 4d49ad2 (O1+O2) | 6fe6d30 |
-| C1 | O2 tabela em LDS | 2c1d3d6 | idem | |
-| C2 rodada do LZ4 | E04 twin-scan sem warpMatchAny | 2e2b74e | 39768fb | 42ff107 |
-| C2 / C1 | E07 tabela de reivindicação em LDS (claim table) | df13f11 | 46eac67 | d29a717 |
-| C3 ocupância gateada | E05 pino de 64 VGPR no wave64 | e3293a1 | 210e52a (**ver nota**) | ac3d12d |
-| C3 | E02 `__restrict__` (LZ4 e cascaded) | cf40a20 | só dentro do curado | |
-| C3 | `launch_bounds` reais (neutro) | a3967f3 | só no curado | |
-| C3 | guarda de largura de wavefront em runtime | 9ced960 | só no curado | |
-| C2 rodada do LZ4 | vetorização de cópias e LSIC no wave32 | 61218f5 | só no curado | |
-| C3 | gate das peças wave64 fora do caminho wave32 (E17) | 74ebdd7 | 35a6442 (curado) | 74ebdd7 |
-| tip da linhagem | tudo acima menos o gate | 2c1d3d6 | 062800d | 2c1d3d6 |
-| C2 rodadas dos outros codecs | snappy decomp (13 commits SNP-D), cascaded comp/decomp (17 CAS), lz4 decomp (5 LZ4-D), zfp host (ZFP-H1a, zfp pinado) | entre 2c1d3d6 e 5c60be3 | não há linhagem por repetição; só port × agregado na SDRBench | 5c60be3 |
+| degrau | o que acrescenta (categoria) | commit medido | conteúdo real |
+|---|---|---|---|
+| S0 | port herdado pós-hipify | 1cea1b3 | d973229 |
+| S1 | + teto da tabela pelo L1 e tabela em LDS (C1, O1+O2) | 4d49ad2 | 6fe6d30 |
+| S2 | + twin-scan sem warpMatchAny (C2, E04) | 39768fb | 42ff107 |
+| S3 | + tabela de reivindicação em LDS (C2, E07) | 46eac67 | d29a717 |
+| S4 | + `__restrict__` e pino de 64 VGPR, gate wave64 (C3, E02+E05, curado) | 35a6442 | 74ebdd7 |
+| tip | linhagem sem o gate | 062800d | 2c1d3d6 |
+| agregado | tip + rodadas de snappy, cascaded, lz4 decomp e zfp host (C2) | 5c60be3 | tag `bench/sdrbench-2026-08` |
 
-**Nota (achado da validação de 20/09)**: o overlay 210e52a, rotulado "+E05" nas MI300A/X,
-contém o patch d707774, que traz o pino de VGPR **junto com o `__restrict__`** nos parâmetros
-do kernel de compressão do LZ4 (o patch-id difere do e3293a1, e o diff mostra as cinco linhas
-de `__restrict__` dentro dele). Então aquele degrau mediu E05+E02 no LZ4, não E05 sozinho, e a
-frase "restrict e pino só pagam juntos" precisa do degrau limpo para ser lida na linhagem.
-
-**I.10, validação da pinagem (antes do bloco K)**: (a) gerar a escada limpa por cherry-pick,
-uma peça por degrau na ordem da tabela, cada degrau com o overlay de saída por repetição
-(ced8428) por cima, num ramo `ladder/thesis-2026-10` com tags `ladder/S0..S10`; (b) conferir
-por patch-id que cada degrau soma exatamente uma peça e que S10 = 5c60be3 menos as rodadas
-dos outros codecs; (c) portão de bytes exatos por degrau nas seis fixtures (o commit-sweep já
-faz); (d) K5 nas duas GPUs alocadas reproduzindo as medianas de E17/E18 dentro do IQR nos
-degraus que existiam (S0, O1+O2, +E04, +E07, curado, tip); só depois disso a escada é
-a referência para as outras GPUs. O sweep é o `commit-sweep.sh --commits ladder-thesis.txt`.
+Conferido por patch-id em 20/09: o tip 5c60be3 contém todas as peças de S1 a S4; as reaplicações
+das mesmas peças em ramos diferentes são o mesmo patch. Dois pontos a acertar na reexecução:
+(a) no RX 7900 XT, MI210 e MI50 a linhagem publicada veio das rodadas de curadoria (E17), com
+SHAs diferentes; o K5 roda a tabela acima nas cinco GPUs, então isso se resolve sozinho;
+(b) o ponto extra 210e52a ("+E05" nas MI300A/X, fora dos degraus) carrega o pino de VGPR junto
+com o `__restrict__`, logo não é "E05 sozinho"; fica fora da linhagem, sem prejuízo dos degraus.
+**I.10** é só isso: `commit-sweep.sh` com a lista S0..S4 + tip + agregado, primeiro nas duas
+GPUs alocadas (reproduzir as medianas de E17/E18), depois nas outras três.
 
 ## 3. Bloco K: kernel (ARCTO isolado), por GPU
 
@@ -115,7 +103,7 @@ a referência para as outras GPUs. O sweep é o `commit-sweep.sh --commits ladde
 | K2 | SDRBench ZFP: 5 campos × acc 1e-6/1e-7/1e-8/1e-9 (+ rate16; + 1e-2 e 1e-4 se sobrar) × 2 refs. **"TTI inteiro"** = o mesmo arquivo de 719 MB que os lossless usam, passado ao benchmark zfp com a forma 3D real (448×448×896); em agosto o zfp só viu um quadro de 64³ desse campo (`tti_frame64`), onde o custo por chamada domina, então a vazão do zfp no TTI não era comparável à dos lossless | 30 | 30 min | 5 |
 | K3 | escalonamento por tamanho (ICCSA): TTI, binary, random, zeros × 10/100/1024/4096 MB × 4 codecs, otimizado (e port onde o tempo deixar) | 30 | 60 min | 5 |
 | K4 | varredura da tabela: f3e70b7 + knob, 9 tamanhos × 2 chunks, t050 × 512 | 30 | 45 min | 5 |
-| K5 | linhagem add-one-in na **escada limpa** de I.10 (S0..S10, uma peça por degrau) com portão de bytes; nas duas GPUs alocadas primeiro, como validação da pinagem | 30 | 25 min | 5 |
+| K5 | linhagem S0..S4 + tip + agregado (os 7 SHAs de §2.1) com portão de bytes; nas duas GPUs alocadas primeiro, como validação da pinagem | 30 | 15 min | 5 |
 | K6 | regime pequeno (dup 16) na linhagem | 10 | 10 min | 5 |
 | K7 | contadores nos 4 estados (TCP, TCC, SQ, GRBM; + SQ_INSTS para roofline) | 1 | 10 min | MI300A, MI300X, MI210, MI50 (kadeploy); RX só SQ |
 | K8 | razão × tabela em bytes exatos (sai do portão do K4) | | 0 | 5 |
@@ -205,7 +193,7 @@ fecharem.
 
 ## 11. Decisões que preciso de você antes de começar
 
-1. Bounds zfp: **1e-6, 1e-7, 1e-8, 1e-9** em kernel, Fletcher e RTM; 1e-4 só no RTM quick/med como referência de "onde quebra". Ok, ou prefere só {1e-6, 1e-9}?
+1. Bounds zfp: **1e-6, 1e-7, 1e-8, 1e-9** em kernel, Fletcher e RTM (decidido em 21/09: os quatro pontos); 1e-4 só no RTM quick/med como referência de "onde quebra".
 2. I.8 (FWI com o store) entra nesta rodada ou fica para depois? Custa 2 dias de código e 3 h de nó.
 3. I.1 (zfp assíncrono) fecha antes do bloco R? Recomendo sim; K e F não dependem dele.
 4. K3 (tamanhos sintéticos do ICCSA) nas 5 GPUs, ou só onde o tempo sobrar?
