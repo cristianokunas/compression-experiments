@@ -20,7 +20,7 @@ for i in range(n):
     for j in range(n):
         for k in range(n):   # z contiguo; camadas em profundidade
             vel.append(1500.0 if k < 10 else (2500.0 if k < 21 else 3200.0))
-vel.tofile(open('inputs/projects/example/data/velocity_model.bin', 'wb'))
+vel.tofile(open('projects/example/data/velocity_model.bin', 'wb'))
 print('modelo:', len(vel), 'amostras')
 
 # coordenadas do src_rcv.json do quick-start, em metros, float32 [x,y,z]
@@ -30,16 +30,16 @@ sc = array.array('f')
 for x, y, z in srcs:
     sc.extend((x, y, z))
 import os
-os.makedirs('inputs/projects/example/coords', exist_ok=True)
-sc.tofile(open('inputs/projects/example/coords/src_coord.bin', 'wb'))
+os.makedirs('projects/example/coords', exist_ok=True)
+sc.tofile(open('projects/example/coords/src_coord.bin', 'wb'))
 rcvs = [(float(x), float(y), 15.0)
         for x in range(30, 131, 5) for y in range(30, 131, 5)]
 rc = array.array('f')
 for x, y, z in rcvs:
     rc.extend((x, y, z))
-rc.tofile(open('inputs/projects/example/coords/rcv_coord.bin', 'wb'))
+rc.tofile(open('projects/example/coords/rcv_coord.bin', 'wb'))
 for i in range(len(srcs)):
-    rc.tofile(open(f'inputs/projects/example/coords/rcv_coord_{i}.bin', 'wb'))
+    rc.tofile(open(f'projects/example/coords/rcv_coord_{i}.bin', 'wb'))
 print('fontes:', len(srcs), 'receptores:', len(rcvs))
 
 # wavelet Ricker identico ao scripts/data/generate_source.py (fpeak=30,
@@ -51,7 +51,7 @@ for i in range(ns):
     x = math.pi * fpeak * (i * dt - 1.0 / fpeak)
     xx = x * x
     w.append(amp * math.exp(-xx) * (1.0 - 2.0 * xx))
-w.tofile(open('inputs/projects/example/data/source.bin', 'wb'))
+w.tofile(open('projects/example/data/source.bin', 'wb'))
 print('wavelet:', ns, 'amostras')
 PY
 "$MAM" modeling modeling.toml > modeling.log 2>&1 || { tail -12 modeling.log; exit 1; }
