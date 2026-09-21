@@ -44,7 +44,7 @@ termina com colheita para o workspace e figura parcial (§10).
 | I.9 | **drivers de campanha por GPU** (K, F, R em sequência, cada item escreve na home, builds no NVMe) e **pipeline de figura parcial** (`prepare_data.py` lendo `perrep.csv` e logs; `make_figures_protocol.R` com violino+boxplot, dispersão e ECDF) | `compression-experiments/singularity`, `pdp2027/plots` | lição da vianden (resultados no `/tmp` sumiram); e "gráficos parciais conforme cada GPU termina" | 1 dia |
 
 Pinos ao fechar: ARCTO tag `bench/thesis-2026-10` (5c60be3 + I.3), mamute tag
-`paper/thesis-store-2026-10` (a54c25b1 + I.1 + I.2 + I.7 [+ I.8]), fletcher-modern contra o
+`paper/thesis-store-2026-10` (a54c25b1 + I.1 + I.2 + I.7; I.8 fica para a tese), fletcher-modern contra o
 mesmo ARCTO, container 7.0.1 em todos os nós (mamute já compila no container). O `ARTIFACT.md`
 do repo de resultados aponta os três.
 
@@ -141,7 +141,10 @@ zfp), disco local (raw, lz4, zfp), mais ckptr e tr.
 
 Soma: MI300A ≈ 9 h, MI300X ≈ 8 h, RX ≈ 5 h, MI210 ≈ 5 h, MI50 ≈ 1.5 h; ≈ 28 h.
 
-## 6. Bloco W: FWI com o store (se I.8 entrar)
+## 6. Bloco W: FWI com o store (decidido em 21/09: fica para a tese, fora deste ciclo)
+
+O artigo (opção A) não precisa de FWI; a convergência com o store é material da opção B e da
+revista. I.8 sai da Fase 1; W1 roda depois da submissão de 26/10, nas mesmas reservas longas.
 
 | item | conteúdo | tempo | GPUs |
 |---|---|---|---|
@@ -194,7 +197,7 @@ fecharem.
 ## 11. Decisões que preciso de você antes de começar
 
 1. Bounds zfp: **1e-6, 1e-7, 1e-8, 1e-9** em kernel, Fletcher e RTM (decidido em 21/09: os quatro pontos); 1e-4 só no RTM quick/med como referência de "onde quebra".
-2. I.8 (FWI com o store) entra nesta rodada ou fica para depois? Custa 2 dias de código e 3 h de nó.
+2. I.8 (FWI com o store): **fica para a tese** (decidido em 21/09). Sai da Fase 1.
 3. I.1 (zfp assíncrono) fecha antes do bloco R? Recomendo sim; K e F não dependem dele.
 4. K3 (tamanhos sintéticos do ICCSA) nas 5 GPUs, ou só onde o tempo sobrar?
 5. RTM: 3 execuções × 20 tiros em quick/med está bom como "repetição do processo"?
@@ -284,8 +287,25 @@ todos os nós. As alocações atuais (lunaris 12 h, MI300A 24 h, MI300X a partir
 |---|---|---|---|
 | I.3 | `ARCTO_PER_REP_CSV` no `benchmark_zfp_single`; `--shape` lido do MANIFEST (TTI 448×448×896) | arcto (local) | commit no ramo `opt/aggregate`, tag provisória `bench/thesis-2026-10-rc1` |
 | I.4 | `sdrbench-run.sh` com zfp 1e-6, 1e-7, 1e-8, 1e-9 (+ rate16) e per-rep; MANIFEST com dims | compression-experiments (local) | dry-run local do parser |
-| I.9a | esqueleto dos drivers `run-thesis-<gpu>.sh` (blocos K/F/R, `STAGE` por item, resultados na home, builds no NVMe) | compression-experiments (local) | sintaxe e dry-run |
+| I.9a | esqueleto do driver `thesis/run-thesis.sh --node <perfil> --stages ...` (um driver, um perfil por nó em `thesis/nodes/`, um estágio por item K/F/R, resultados na home, builds no NVMe) | compression-experiments (local) | sintaxe e dry-run |
 | G0 | **portão de ambiente** em cada nó: container 7.0.1, disco local com espaço, contadores (rocprofv3 num kernel de teste), build do ARCTO rc1 no container, ctest, build do mamute (a54c25b1) no container com OMP-offload, build do Fletcher HIP contra o ARCTO rc1, um caso quick do RTM (none, lz4, zfp 1e-6) e uma repetição da SDRBench por codec | lunaris, MI300A, **MI300X (janela das 14h)** | lista "funciona / não funciona" por nó; na MI300X é a primeira vez que o mamute compila e roda, então é o nó que mais precisa do portão |
+
+#### Estado da Fase 0 (21/09, 13h)
+
+| # | estado | onde |
+|---|---|---|
+| I.3 | feito: per-rep no `benchmark_zfp_single` (mesmas 11 colunas do chunked) | arcto `39a5ee4` = tag `bench/thesis-2026-10-rc1`, ramo `bench/thesis-2026-10` (worktree `arcto-thesis`) |
+| I.4 | feito: zfp `abs` 1e-6..1e-9 + rate16, 30 reps, per-rep; `--work` (builds em disco local); filtros `SDR_SKIP_LOSSLESS`/`SDR_SKIP_ZFP` para K1/K2; MANIFEST do TTI com 448×448×896 | compression-experiments `bec6b8d`, `0776150` |
+| I.9a | feito: `thesis/run-thesis.sh`, `thesis/nodes/*.env` (5 nós), `thesis/pins.env`, `commits-lineage.txt` (S0..S4 + tip + agregado), `commits-hashtable.txt` (K4), `gate-g0.sh`, `rtm-inputs.sh`. K1, K2, K4, K5, K6, K7 executáveis; K3, F\*, R\* são esqueletos que imprimem a matriz e o que falta (rc=3) | compression-experiments `0776150`..`c8f86cb` |
+| G0 MI300A | **10/10 PASS** (531 s): container 7.0.1, NVMe 3.3 TB, ARCTO rc1 ctest 17/17, guarda, PMC (SQ e GRBM), mamute a54c25b1 no container, Fletcher scalar+float2, RTM quick none = lz4 host = lz4 disco em bytes e zfp 1e-6 com max\|err\| 1.75e-7 (5.2e-6 do range, pearson 1.0), SDRBench 1 rep por codec com per-rep | `~/thesis-2026-10/mi300a/G0/report.txt` |
+| G0 lunaris | 8/10 até o RTM (em execução às 13h20); mesmos passos, PMC só SQ (limitação do nó, GRBM=0) | `/ssd/cakunas/thesis-2026-10/lunaris/G0/report.txt` |
+| G0 MI300X, MI210, MI50 | material pronto nas homes (`~/ce`, `~/thesis-2026-10/bundles`, imagem `~/arcto_toolchain.sif` e `~/sdrbench/data` já existiam): luxembourg serve vianden e larochette, lyon serve neowise. Reservas em kadeploy, aguardando o deploy; comando: `bash ~/ce/thesis/run-thesis.sh --node <vianden-mi300x|larochette-mi210|neowise-mi50> --stages G0` | |
+
+Dois erros do portão corrigidos no próprio dia (ambos no script, não nos nós): o mamute no
+container precisa de `CMAKE_C_COMPILER=amdclang` (o `cc` da imagem não tem OpenMP), e um build
+que não chegou ao binário recomeça do zero (um `CMakeCache` de configure falhado contaminava a
+tentativa seguinte). Lição que vale para o G0 nos nós do G5K: rodar o comando de dentro da reserva
+(`srun --overlap` no SDumont), porque `/tmp` do frontend não é o `/tmp` do nó.
 
 ### Fase 1 (22 a 27/09): implementação que falta, sem medir
 
