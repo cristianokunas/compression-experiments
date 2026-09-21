@@ -304,11 +304,11 @@ todos os nós. As alocações atuais (lunaris 12 h, MI300A 24 h, MI300X a partir
 | G0 MI210 (larochette-1) | **10/10 PASS** (1615 s); mesma imagem zfp e mesma razão | `luxembourg:~/thesis-2026-10/larochette-mi210/G0/report.txt` |
 | I.10 MI300X | **7/7**, bytes idênticos aos da MI300A em todos os arquivos e degraus (wave64 reproduz entre CDNA2/3), agregado escalado 1,1207x como nas outras; 1 rep: 13,35 → 20,27 → 31,65 → 224,17 → 261,37 → 260,49 → 255,67 GB/s (19,2x), coerente com E18 | `luxembourg:~/thesis-2026-10/vianden-mi300x/I10-gate/summary.txt` |
 | I.10 MI210 | **7/7**, bytes idênticos aos das MI300A/X; 1 rep: 2,37 → 5,58 → 8,83 → 58,28 → 80,20 → 80,13 → 80,49 GB/s (34x) | `luxembourg:~/thesis-2026-10/larochette-mi210/I10-gate/summary.txt` |
-| G0 MI50 (neowise-1) e I.10 MI50 | em curso (21/09, 16h); 8/10 até o RTM, lz4 em disco a 270 s por tiro | `lyon:~/thesis-2026-10/neowise-mi50/G0/report.txt` |
+| G0 MI50 (neowise-1) | **10/10 PASS** (5931 s, dos quais ~90 min no lz4 em disco a 270 s por tiro); mesma imagem zfp e mesma razão das outras wave64. I.10b na MI50 em curso | `lyon:~/thesis-2026-10/neowise-mi50/G0/report.txt` |
 | I.10b lunaris | **7/7 e a regra de aceite fecha**: com os overlays refeitos, S1, S2, S3, S4, tip e agregado dão bytes **idênticos** (20922785 / 68425760 / 277680 / 68425565 / 277680 / 68425760), S0 difere só pelo custo da tabela (S0→S1 no máximo 0,05 %), e cada degrau é exatamente 1,1207x o overlay antigo (18669562 × 68157440/60817408 = 20922785). `UncompressedBytes` passa a 537919488 = 8208 × 64 KiB em todos os pontos. 1 rep: 7,48 → 16,60 → 35,44 → 32,91 → 34,14 → 32,34 → 35,49 GB/s (4,7x). **MI300A 7/7, mesma regra fecha** (S2..agregado idênticos: 20931365 / 68425760 / 277680 / 68425695 / 277680 / 68425760; S1 difere 65 bytes no `tti_mid`, como no overlay antigo; 1 rep 13,44 → 18,25 → 29,97 → 150,22 → 177,94 → 178,83 → 179,03 GB/s, 13,3x). **MI210 7/7**, matriz de bytes idêntica à da MI300A (1 rep 2,3 → 5,68 → 9,00 → 46,36 → 80,43 → 80,43 → 80,73 GB/s, 34x). **MI300X 7/7**, mesma matriz de bytes das CDNA (1 rep 13,39 → 20,66 → 32,41 → 228,47 → 262,15 → 263,63 → 237,55 GB/s; o agregado a 0,90x do tip nesta única repetição, e a 0,98x na rodada anterior: só o K5 com 30 reps decide se é ruído). Falta a MI50 (depois do G0) | `/ssd/cakunas/thesis-2026-10/lunaris/I10b-gate/summary.txt` |
 
 O G0 deu, de graça, a tabela do custo do store no quick (segundos por tiro, 501 níveis de 18,2 MB,
-tiro 19; MI50 no tiro 8), que fecha o achado do anel de disco como **geral, não do RX**:
+tiro 19), que fecha o achado do anel de disco como **geral, não do RX**:
 
 | GPU | residente | lz4 host | lz4 disco | zfp 1e-6 host |
 |---|---|---|---|---|
@@ -316,7 +316,7 @@ tiro 19; MI50 no tiro 8), que fecha o achado do anel de disco como **geral, não
 | MI300X | 0,37 | 1,51 | 58,4 | 1,42 |
 | MI210 | 0,44 | 2,21 | 65,5 | 1,56 |
 | RX 7900 XT | 0,48 | 2,11 | 196 | 2,34 |
-| MI50 | 0,62 | 3,25 | 270 | (em curso) |
+| MI50 | 0,62 | 3,25 | 271 | 3,53 |
 
 O disco custa 13x o host na APU e 40x a 90x nas discretas; a escrita (6,67 GB por tiro) explica
 no máximo 10 s. O excesso por nível (0,1 s nas MI300X/MI210, 0,37 s no RX, 0,52 s na MI50) tem
