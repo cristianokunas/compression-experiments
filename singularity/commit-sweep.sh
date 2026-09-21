@@ -139,14 +139,20 @@ grep -vE '^\s*(#|$)' "$COMMITS" | while read -r REF FLAGS; do
     SEEN[$SHORT]=$(( ${SEEN[$SHORT]} + 1 )); TAG="${SHORT}_v${SEEN[$SHORT]}"
   else SEEN[$SHORT]=1; fi
   B="build_${TAG}"
-  ALLFLAGS="$WAVE32_FLAG $FLAGS"
+  # WAVE32_FLAG e uma OPCAO do CMake (-DUSE_WARPSIZE_32=ON), nao uma flag de compilador:
+  # desde 5c60be3 o CMake deriva -mwavefrontsize64 dessa opcao para alvos RDNA, e passar a
+  # macro so pelo compilador deixa a opcao OFF (RDNA compilado em wave64 com a macro wave32,
+  # static_assert em arcto_device_types.h). Antes de 5c60be3 o desvio era inofensivo: todo uso
+  # de ENABLE_HIP_OPT_WARPSIZE64 exigia tambem USE_WARPSIZE_64, ausente com a macro wave32.
+  # Os FLAGS por commit continuam flags de compilador (ex.: -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=N).
+  ALLFLAGS="$FLAGS"
 
-  echo "[$IDX] $TAG  ($(git log -1 --format=%s | cut -c1-60))  flags:$ALLFLAGS"
+  echo "[$IDX] $TAG  ($(git log -1 --format=%s | cut -c1-60))  cmake:$WAVE32_FLAG flags:$ALLFLAGS"
   if [ ! -x "$B/bin/benchmark_lz4_chunked" ]; then
     inSIF "cd $WORK/arcto && cmake -S . -B $B \
       -D CMAKE_PREFIX_PATH=$ROCMP -D CMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -D CMAKE_HIP_ARCHITECTURES=$GFX_ARCH -D CMAKE_BUILD_TYPE=Release \
-      -D BUILD_BENCHMARKS=ON -D BUILD_TESTS=OFF \
+      -D BUILD_BENCHMARKS=ON -D BUILD_TESTS=OFF $WAVE32_FLAG \
       -D CMAKE_HIP_FLAGS='$ALLFLAGS' -D CMAKE_CXX_FLAGS='$ALLFLAGS' \
       > $B.configure.log 2>&1 \
       && cmake --build $B -j $NPROC --target benchmark_lz4_chunked > $B.build.log 2>&1" \
