@@ -7,7 +7,9 @@ sentido, outliers marcados e não removidos), começando a varredura do zero e m
 gráficos parciais conforme cada GPU termina cada item. Ambientes: SDumont (MI300A, alocada),
 lunaris (RX 7900 XT, alocada), Grid'5000 (MI210, MI50, MI300X, por reserva com kadeploy).
 Armazenamento: **disco local (NVMe/SSD) para tudo que mede desempenho**; home/NFS/Lustre só
-para guardar resultados. ZFP: **bounds abaixo de 1e-6 saem** (1e-9 não será mantido).
+para guardar resultados. ZFP: **a faixa de trabalho da tese é 1e-6 a 1e-9** (fixed-accuracy,
+bound absoluto por amostra); bounds mais frouxos (1e-2, 1e-4) só como referência de onde o
+lossy deixa de servir, e só onde custarem nada.
 
 Este arquivo é o mapa do que será executado. Nada aqui roda antes do "ok".
 
@@ -38,6 +40,7 @@ termina com colheita para o workspace e figura parcial (§10).
 | I.6 | **métricas de imagem** (`image_metrics.py`): max\|err\|/range, RMSE/RMS, PSNR, SSIM 2D, ângulo entre imagens, razão espectral kx–kz, autocorrelação do erro, erro por profundidade; tipo pela contagem cúbica (errata E28) | `mamute-arcto/` + `pdp2027/plots` | cinco métricas que a literatura usa e não temos; substitui o `metrics` dos gates | 0.5 dia |
 | I.7 | **gate do produto escalar do adjunto** com o forward restaurado do store (`dot_product.py` do mamute) | mamute `scripts/test`, gate novo | métrica inédita e a mais forte para "adjunto exato sob compressão" | 0.5 dia |
 | I.8 | **store no `AdjointFWIGPU`** (herda `GpuCkptStore`; PENDENTES 11) | mamute | sem FWI não há curva de convergência, o idioma da literatura de adjunto; decisão sua se entra agora | 2 dias |
+| I.10 | **validação da pinagem por categoria** (escada limpa S0..S10, patch-id, portão de bytes, K5 reproduzindo E17/E18): §2.1 | arcto, `commit-sweep.sh` | um degrau medido (210e52a) misturava duas peças; as figuras por categoria precisam de um patch por degrau | 0.5 dia |
 | I.9 | **drivers de campanha por GPU** (K, F, R em sequência, cada item escreve na home, builds no NVMe) e **pipeline de figura parcial** (`prepare_data.py` lendo `perrep.csv` e logs; `make_figures_protocol.R` com violino+boxplot, dispersão e ECDF) | `compression-experiments/singularity`, `pdp2027/plots` | lição da vianden (resultados no `/tmp` sumiram); e "gráficos parciais conforme cada GPU termina" | 1 dia |
 
 Pinos ao fechar: ARCTO tag `bench/thesis-2026-10` (5c60be3 + I.3), mamute tag
@@ -50,8 +53,14 @@ do repo de resultados aponta os três.
 - **Repetições**: kernel, 30 processos ou 30 repetições no mesmo processo com aquecimento
   (o `perrep.csv` registra qual); Fletcher, WARMUP 2 + 30; RTM, 3 execuções do processo × 20
   tiros nos casos quick e med (IQR entre execuções e entre tiros), 1 × 36 nos casos grandes.
-- **Codecs**: lz4, snappy, cascaded, zfp. **Bounds zfp**: kernel 1e-2, 1e-4, 1e-6 (+ rate 16
-  como referência de taxa fixa); RTM 1e-3, 1e-4, 1e-5, 1e-6; Fletcher 1e-4 e 1e-6. **Sem 1e-9.**
+- **Codecs**: lz4, snappy, cascaded, zfp. **Bounds zfp** (o mesmo knob em tudo: `fixed_accuracy`,
+  bound absoluto por amostra do ARCTO/ZFP): **1e-6, 1e-7, 1e-8, 1e-9** no kernel, no Fletcher e
+  no RTM; 1e-4 entra só no RTM quick/med como o ponto em que o lossy fica pior que o
+  time-reversal (E26/E28), e 1e-2 só no kernel se sobrar tempo (comparação com a literatura
+  de compressores GPU, que mede em bounds frouxos). Nota de proveniência: a proposta não fixa
+  número ("tolerância da literatura sísmica", Barbosa 2023 usa 1e-6 e 1e-4); o Fletcher de
+  junho rodou com `ZFP_ACC=1e-13` (quase lossless); a SDRBench de agosto (E19) usou 1e-2 e
+  1e-4 por imitar cuSZ/FZ-GPU. Os três ficam substituídos pela faixa acima.
 - **Chunks**: 64 KiB em tudo; 8 KiB só na varredura da tabela.
 - **Refs**: port a2902c6 e otimizado `bench/thesis-2026-10` onde couber comparação.
 - **Disco local**: lunaris `/ssd`; SDumont `/tmp` do nó (NVMe Micron 7450, raiz ext4);
@@ -60,15 +69,53 @@ do repo de resultados aponta os três.
   protocolo pede.
 - **Snapshot do nó** por campanha (`snapshot-node.sh`) e `provenance.txt` por item.
 
+### 2.1 Pinagem dos commits por categoria de otimização (validar antes de medir)
+
+As figuras de linhagem medem "overlays": commits que só acrescentam a saída por repetição
+(`ladder overlay: per-rep ...`) sobre um estado real do código. Mapa lido do git do arcto em
+20/09 (patch-id confirma que as peças reaplicadas em ramos diferentes são o mesmo patch, e que
+o tip `bench/sdrbench-2026-08` = 5c60be3 contém todas as dez peças):
+
+| categoria (PLANO-PDP2027) | peça | patch (SHA canônico no tip) | overlay medido (E17/E18) | estado real |
+|---|---|---|---|---|
+| S0 herdado | port pós-hipify | d973229 | 1cea1b3 | d973229 |
+| C1 residência da tabela | O1 teto da tabela pelo L1/waves | 29fdccc | 4d49ad2 (O1+O2) | 6fe6d30 |
+| C1 | O2 tabela em LDS | 2c1d3d6 | idem | |
+| C2 rodada do LZ4 | E04 twin-scan sem warpMatchAny | 2e2b74e | 39768fb | 42ff107 |
+| C2 / C1 | E07 tabela de reivindicação em LDS (claim table) | df13f11 | 46eac67 | d29a717 |
+| C3 ocupância gateada | E05 pino de 64 VGPR no wave64 | e3293a1 | 210e52a (**ver nota**) | ac3d12d |
+| C3 | E02 `__restrict__` (LZ4 e cascaded) | cf40a20 | só dentro do curado | |
+| C3 | `launch_bounds` reais (neutro) | a3967f3 | só no curado | |
+| C3 | guarda de largura de wavefront em runtime | 9ced960 | só no curado | |
+| C2 rodada do LZ4 | vetorização de cópias e LSIC no wave32 | 61218f5 | só no curado | |
+| C3 | gate das peças wave64 fora do caminho wave32 (E17) | 74ebdd7 | 35a6442 (curado) | 74ebdd7 |
+| tip da linhagem | tudo acima menos o gate | 2c1d3d6 | 062800d | 2c1d3d6 |
+| C2 rodadas dos outros codecs | snappy decomp (13 commits SNP-D), cascaded comp/decomp (17 CAS), lz4 decomp (5 LZ4-D), zfp host (ZFP-H1a, zfp pinado) | entre 2c1d3d6 e 5c60be3 | não há linhagem por repetição; só port × agregado na SDRBench | 5c60be3 |
+
+**Nota (achado da validação de 20/09)**: o overlay 210e52a, rotulado "+E05" nas MI300A/X,
+contém o patch d707774, que traz o pino de VGPR **junto com o `__restrict__`** nos parâmetros
+do kernel de compressão do LZ4 (o patch-id difere do e3293a1, e o diff mostra as cinco linhas
+de `__restrict__` dentro dele). Então aquele degrau mediu E05+E02 no LZ4, não E05 sozinho, e a
+frase "restrict e pino só pagam juntos" precisa do degrau limpo para ser lida na linhagem.
+
+**I.10, validação da pinagem (antes do bloco K)**: (a) gerar a escada limpa por cherry-pick,
+uma peça por degrau na ordem da tabela, cada degrau com o overlay de saída por repetição
+(ced8428) por cima, num ramo `ladder/thesis-2026-10` com tags `ladder/S0..S10`; (b) conferir
+por patch-id que cada degrau soma exatamente uma peça e que S10 = 5c60be3 menos as rodadas
+dos outros codecs; (c) portão de bytes exatos por degrau nas seis fixtures (o commit-sweep já
+faz); (d) K5 nas duas GPUs alocadas reproduzindo as medianas de E17/E18 dentro do IQR nos
+degraus que existiam (S0, O1+O2, +E04, +E07, curado, tip); só depois disso a escada é
+a referência para as outras GPUs. O sweep é o `commit-sweep.sh --commits ladder-thesis.txt`.
+
 ## 3. Bloco K: kernel (ARCTO isolado), por GPU
 
 | item | conteúdo | reps | tempo/GPU | GPUs |
 |---|---|---|---|---|
 | K1 | SDRBench lossless: 5 campos × lz4/snappy/cascaded × 2 refs (já fechado nas 5; **refaz** para ter tudo no mesmo pino e no mesmo disco) | 30 | 15 min | 5 |
-| K2 | SDRBench ZFP: 5 campos (TTI inteiro 448×448×896) × acc 1e-2/1e-4/1e-6 + rate16 × 2 refs | 30 | 25 min | 5 |
+| K2 | SDRBench ZFP: 5 campos × acc 1e-6/1e-7/1e-8/1e-9 (+ rate16; + 1e-2 e 1e-4 se sobrar) × 2 refs. **"TTI inteiro"** = o mesmo arquivo de 719 MB que os lossless usam, passado ao benchmark zfp com a forma 3D real (448×448×896); em agosto o zfp só viu um quadro de 64³ desse campo (`tti_frame64`), onde o custo por chamada domina, então a vazão do zfp no TTI não era comparável à dos lossless | 30 | 30 min | 5 |
 | K3 | escalonamento por tamanho (ICCSA): TTI, binary, random, zeros × 10/100/1024/4096 MB × 4 codecs, otimizado (e port onde o tempo deixar) | 30 | 60 min | 5 |
 | K4 | varredura da tabela: f3e70b7 + knob, 9 tamanhos × 2 chunks, t050 × 512 | 30 | 45 min | 5 |
-| K5 | linhagem add-one-in: os 7 SHAs (1cea1b3, 4d49ad2, 39768fb, 46eac67, 210e52a, 35a6442, 062800d) com portão de bytes | 30 | 15 min | 5 |
+| K5 | linhagem add-one-in na **escada limpa** de I.10 (S0..S10, uma peça por degrau) com portão de bytes; nas duas GPUs alocadas primeiro, como validação da pinagem | 30 | 25 min | 5 |
 | K6 | regime pequeno (dup 16) na linhagem | 10 | 10 min | 5 |
 | K7 | contadores nos 4 estados (TCP, TCC, SQ, GRBM; + SQ_INSTS para roofline) | 1 | 10 min | MI300A, MI300X, MI210, MI50 (kadeploy); RX só SQ |
 | K8 | razão × tabela em bytes exatos (sai do portão do K4) | | 0 | 5 |
@@ -158,7 +205,7 @@ fecharem.
 
 ## 11. Decisões que preciso de você antes de começar
 
-1. Bounds zfp: kernel {1e-2, 1e-4, 1e-6, rate16}; RTM {1e-3, 1e-4, 1e-5, 1e-6}; Fletcher {1e-4, 1e-6}. Ok?
+1. Bounds zfp: **1e-6, 1e-7, 1e-8, 1e-9** em kernel, Fletcher e RTM; 1e-4 só no RTM quick/med como referência de "onde quebra". Ok, ou prefere só {1e-6, 1e-9}?
 2. I.8 (FWI com o store) entra nesta rodada ou fica para depois? Custa 2 dias de código e 3 h de nó.
 3. I.1 (zfp assíncrono) fecha antes do bloco R? Recomendo sim; K e F não dependem dele.
 4. K3 (tamanhos sintéticos do ICCSA) nas 5 GPUs, ou só onde o tempo sobrar?
