@@ -217,3 +217,56 @@ extensão de revista; e o trabalho futuro citado com ênfase é a **portabilidad
 - Na tese, capítulo de trabalhos futuros e na conclusão; no artigo, parágrafo final de
   "future work" com a portabilidade como direção, e a extensão de revista com o laço inteiro
   (as seis rodadas, a linhagem por categoria, os contadores, as tentativas revertidas).
+
+## 13. A matriz completa: item × GPU, com o que cada nó precisa (21/09)
+
+Legenda: tempo de nó estimado; ✗ = não se aplica (motivo); `A` = o artigo (opção A) precisa
+até 12/10; o resto é tese. Nós: MI300A (SDumont, alocada), RX 7900 XT (lunaris, alocada),
+MI300X (G5K vianden, kadeploy), MI210 (G5K larochette, kadeploy), MI50 (G5K neowise,
+kadeploy), GH200 (SDumont, opcional), L40S (grace2, opcional).
+
+| item | MI300A | RX 7900 XT | MI300X | MI210 | MI50 | GH200 / L40S |
+|---|---|---|---|---|---|---|
+| K1 SDRBench lossless (5 campos, 3 codecs, 2 refs, 30 reps) | 15 min `A` | 15 min `A` | 15 min `A` | 15 min `A` | 15 min `A` | P1: 30 min (backend CUDA) |
+| K2 SDRBench ZFP (5 campos, 1e-6..1e-9 + rate16, 2 refs, 30) | 30 min `A` | 30 min `A` | 30 min `A` | 30 min `A` | 30 min `A` | P1: 30 min |
+| K3 tamanhos sintéticos 10 MB a 4 GB, 4 codecs, 30 | 60 min | 60 min | 60 min | 60 min | 60 min | ✗ |
+| K4 varredura da tabela 9 × 2 chunks × 30 | 45 min | 45 min | 45 min | 45 min | 45 min | ✗ |
+| K5 linhagem S0..S4 + tip + agregado, 30 | 15 min | 15 min | 15 min | 15 min | 15 min | ✗ |
+| K6 regime pequeno na linhagem, 10 | 10 min | 10 min | 10 min | 10 min | 10 min | ✗ |
+| K7 contadores nos 4 estados | 10 min | ✗ só SQ (fechado) | 10 min | 10 min | 10 min | ✗ |
+| K8 razão × tabela em bytes | 0 (sai do K4) | 0 | 0 | 0 | 0 | ✗ |
+| **bloco K** | **3 h** | **3 h** | **3 h** | **3 h** | **3 h** | 1 h |
+| F1 compute (kernels, blocos, 3 grades) | 15 min | 15 min | 15 min | 15 min | 15 min (472³ a conferir em 16 GB) | ✗ |
+| F2 codecs × overlap × 2 grades, NVMe | 30 min | 30 min | 30 min | 30 min | 30 min | ✗ |
+| F3 cascata, 3 grades | 25 min | 25 min | 25 min | 25 min | 25 min | ✗ |
+| F4 escala com frames (`io`) | 15 min | 15 min | 15 min | 15 min | 15 min | ✗ |
+| F5 qualidade zfp + viz | 5 min | 5 min | 5 min | 5 min | 5 min | ✗ |
+| **bloco F** | **1h30** | **1h30** | **1h30** | **1h30** | **1h30** | ✗ |
+| R1 quick e med em host, todos os stores, 3 × 20 tiros | 3 h `A` | 2 h `A` (med sem residente: OOM em 20 GB) | 3 h | 3 h | 1.5 h (med sem residente: 16 GB) | P2: 30 min (quick, gate) |
+| R2 med em disco local (raw, lz4, zfp 1e-6/1e-9, snappy), 3 × 20 | 2 h `A` | 2 h `A` (`/ssd`) | 2 h | 2 h | 1.5 h | ✗ |
+| R3 capacity case 81 GB: residente onde cabe; lz4/zfp em host e em disco | 1.5 h (residente cabe) | 1.5 h (host e disco; residente ✗) | 1.5 h (residente cabe, 192 GB) | 1.5 h (host e disco; residente ✗ 64 GB) | 1.5 h (host e disco; residente ✗) | ✗ |
+| R4 imaging 200³ (36 tiros, normalizada e bruta) | 1.5 h | ✗ (residente não cabe; opcional só com store) | 1.5 h | opcional 1.5 h (só store) | ✗ | ✗ |
+| R5 gates no pino final (stride, disco, VERIFY, produto escalar) | 30 min | 30 min | 15 min (smoke) | 15 min | 15 min | P2 |
+| R6 imagem parcial a cada 6 tiros | dentro do R4 | ✗ | ✗ | ✗ | ✗ | ✗ |
+| **bloco R** | **9 h** | **6 h** | **8 h** | **7 h** | **4.5 h** | 1 h |
+| W1 FWI com o store (se I.8) | 1.5 h | 1.5 h | ✗ | ✗ | ✗ | ✗ |
+| Q1 métricas de imagem | local | local | local | local | local | |
+| **total por nó** | **~15 h** | **~12 h** | **~12.5 h** | **~11.5 h** | **~9 h** | **~2 h** |
+
+### O que cada nó precisa de alocação
+
+| nó | estado | alocação necessária | ordem sugerida |
+|---|---|---|---|
+| SDumont MI300A | alocada | ~15 h: uma alocação de 24 h ou duas de 9 h (o walltime que temos visto). Disco: `/tmp` do nó (NVMe) | K (esta semana, assim que I.3/I.4/I.9), F, depois R quando I.1/I.2/I.6/I.7 fecharem, W por último |
+| lunaris RX 7900 XT | alocada | ~12 h contínuas (a alocação atual serve); disco `/ssd` | idem |
+| G5K vianden MI300X | reserva com kadeploy | ~12.5 h em três reservas de 5 h (limite prático visto); resultados na home a cada item | reserva 1: K inteiro (3 h) + F (1.5 h); reserva 2: R1, R2; reserva 3: R3, R4 |
+| G5K larochette MI210 | reserva com kadeploy | ~11.5 h em duas ou três reservas de 5 h | reserva 1: K + F; reserva 2: R1, R2; reserva 3: R3 (+R4 opcional) |
+| G5K neowise MI50 | reserva com kadeploy | ~9 h em duas reservas de 5 h | reserva 1: K + F; reserva 2: R1, R2, R3 |
+| SDumont GH200 (ou grace2 L40S) | opcional | ~2 h | P1, P2 depois do PDP |
+
+Para o artigo (opção A) até 12/10, o mínimo é: K1 e K2 nas cinco GPUs (45 min por GPU: no G5K,
+uma reserva curta de ~1h30 por sítio, com kadeploy), e R1 e R2 na MI300A e no RX (5 h e 4 h).
+Tudo o mais é tese e roda depois, nas mesmas reservas longas.
+
+Pré-requisitos de código por bloco: K precisa de I.3, I.4, I.9 e I.10; F de I.5 e I.9; R de I.1,
+I.2, I.6, I.7 e I.9; W de I.8.
