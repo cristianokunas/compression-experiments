@@ -104,7 +104,7 @@ M="$G/mamute"; MB="$M/build_rc"; MAM="$MB/src/interfaces/mamute"
 [ -d "$M/.git" ] || git clone -q "$MAMUTE_BUNDLE" "$M" 2>>"$OUT/mamute.log"
 git -C "$M" checkout -q "$MAMUTE_PIN" 2>>"$OUT/mamute.log"
 if [ ! -x "$MAM" ]; then
-  inSIF "cd $M && cmake -S . -B $MB -D CMAKE_CXX_COMPILER=amdclang++ -D GPUAPI=OMP -D CMAKE_HIP_ARCHITECTURES=$GFX \
+  inSIF "cd $M && cmake -S . -B $MB -D CMAKE_C_COMPILER=amdclang -D CMAKE_CXX_COMPILER=amdclang++ -D GPUAPI=OMP -D CMAKE_HIP_ARCHITECTURES=$GFX \
     -D CMAKE_BUILD_TYPE=RelWithDebInfo -D MPI=OFF -D FFTW=OFF -D CI_TEST=ON -D NATIVE=OFF -D SCRIPTS=OFF \
     -D ARCTO=ON -D ARCTO_DIR=$A -D ARCTO_LIB_DIR=$AB/lib > $OUT/mamute.configure.log 2>&1 && cmake --build $MB -j $NP > $OUT/mamute.build.log 2>&1"
 fi
