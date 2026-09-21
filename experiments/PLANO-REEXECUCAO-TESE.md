@@ -35,8 +35,8 @@ termina com colheita para o workspace e figura parcial (§10).
 | I.1 | **zfp persistente e assíncrono no store** (buffers de device e índice alocados uma vez, chamada na stream do store, sem hipMalloc/hipFree por nível): rodada 2, item 2 do DESIGN | mamute `GpuCkptStoreZfp` + wrapper `arcto/zfp.h` | é o maior custo residual do store na APU (5.6 s/shot no med, 4.5x o lz4) e do caminho em disco; medir antes de fechar isso é medir duas vezes | 2 dias |
 | I.2 | **instrumentação do store**: bytes comprimidos por nível, max\|err\| por nível (zfp), pico de memória de device por tiro (`hipMemGetInfo`), eventos por fase (take-out, codec, D2H, E/S) com somatório por tiro | mamute, os três stores | dá razão por passo (N9), bound pedido × alcançado (N13), breakdown por fase (N3) e pegada real (N6) sem rodada extra | 0.5 dia |
 | I.3 | **saída por repetição no benchmark zfp** (`ARCTO_PER_REP_CSV`, como no chunked) e `--shape` do TTI inteiro (448×448×896) no MANIFEST | arcto `benchmark_zfp_single.cu`; `sdrbench-run.sh`; MANIFEST dims | hoje o ZFP não tem per-rep e o TTI só foi medido como quadro de 64³ | 0.5 dia |
-| I.4 | **SDRBench com ZFP no protocolo**: configs `fixed_accuracy` 1e-2, 1e-4, 1e-6 e `fixed_rate` 16, nos 5 campos, dois refs, 30 reps | `sdrbench-run.sh` | o lossy é o codec que compensa (E30); faltava na matriz | junto com I.3 |
-| I.5 | **Fletcher com o ARCTO otimizado**: `.env` por nó (MI300A, MI210, MI50 não têm), build contra 5c60be3 no container, saída no disco local, `zfp_param` fixo em 1e-6 e 1e-4 | `fletcher-bench/config/nodes/*.env`, `run.sh` | a campanha de junho é do port | 0.5 dia |
+| I.4 | **SDRBench com ZFP no protocolo**: `fixed_accuracy` 1e-6, 1e-7, 1e-8, 1e-9 (+ `fixed_rate` 16; 1e-2 e 1e-4 só se sobrar), nos 5 campos, dois refs, 30 reps | `sdrbench-run.sh` | o lossy é o codec que compensa (E30); faltava na matriz | junto com I.3 |
+| I.5 | **Fletcher com o ARCTO otimizado**: `.env` por nó (MI300A, MI210, MI50 não têm), build contra o pino no container, saída no disco local, `zfp_param` em 1e-6, 1e-7, 1e-8 e 1e-9 (junho rodou com 1e-13) | `fletcher-bench/config/nodes/*.env`, `run.sh` | a campanha de junho é do port | 0.5 dia |
 | I.6 | **métricas de imagem** (`image_metrics.py`): max\|err\|/range, RMSE/RMS, PSNR, SSIM 2D, ângulo entre imagens, razão espectral kx–kz, autocorrelação do erro, erro por profundidade; tipo pela contagem cúbica (errata E28) | `mamute-arcto/` + `pdp2027/plots` | cinco métricas que a literatura usa e não temos; substitui o `metrics` dos gates | 0.5 dia |
 | I.7 | **gate do produto escalar do adjunto** com o forward restaurado do store (`dot_product.py` do mamute) | mamute `scripts/test`, gate novo | métrica inédita e a mais forte para "adjunto exato sob compressão" | 0.5 dia |
 | I.8 | **store no `AdjointFWIGPU`** (herda `GpuCkptStore`; PENDENTES 11) | mamute | sem FWI não há curva de convergência, o idioma da literatura de adjunto; decisão sua se entra agora | 2 dias |
@@ -130,7 +130,7 @@ Soma por GPU ≈ 3 h; 5 GPUs ≈ 14 h.
 | F2 | 02-io-codecs: none/lz4/snappy/cascaded/zfp × overlap 0/1 × 2 grades, escrita no NVMe | 30 | 30 min |
 | F3 | 03-waterfall: scalar-raw → float2 → overlap → lz4 → zfp, 3 grades | 30 | 25 min |
 | F4 | 04-io-scale: frames × codec, coluna `io` separada | 30 | 15 min |
-| F5 | 06-zfp-quality (1e-2, 1e-4, 1e-6, bytes exatos) e 08-viz (max\|A−B\| do campo reconstruído) | 1 | 5 min |
+| F5 | 06-zfp-quality (1e-6 a 1e-9, bytes exatos) e 08-viz (max\|A−B\| do campo reconstruído) | 1 | 5 min |
 
 Soma por GPU ≈ 1h30; 5 GPUs ≈ 8 h. (07-large-case e 09-hashtable ficam de fora: o large-case
 é best-of-3 e o hashtable foi substituído pelo K4.)
@@ -144,10 +144,10 @@ zfp), disco local (raw, lz4, zfp), mais ckptr e tr.
 
 | item | conteúdo | reps | tempo | GPUs |
 |---|---|---|---|---|
-| R1 | quick e med, host: none, raw, lz4, snappy, cascaded, zfp 1e-3/1e-4/1e-5/1e-6, ckptr, tr | 3 × 20 tiros | 3 h (MI300A), 2 h (RX: med sem none) | MI300A, RX, MI210, MI300X, MI50 |
-| R2 | med em disco local: raw, lz4, zfp 1e-4, zfp 1e-6 (+ snappy) | 3 × 20 | 2 h | MI300A, RX, MI210, MI300X |
+| R1 | quick e med, host: none, raw, lz4, snappy, cascaded, zfp 1e-4 (referência de quebra), 1e-6, 1e-7, 1e-8, 1e-9, ckptr, tr | 3 × 20 tiros | 3 h (MI300A), 2 h (RX: med sem none) | MI300A, RX, MI210, MI300X, MI50 |
+| R2 | med em disco local: raw, lz4, zfp 1e-6, zfp 1e-9 (+ snappy) | 3 × 20 | 2 h | MI300A, RX, MI210, MI300X |
 | R3 | big (capacity case): none onde cabe (MI300A, MI300X); lz4 e zfp 1e-6 em host onde o host aguenta (RX GTT 135 GB, MI210); lz4 e zfp em disco em todos | 1 × 36 | 1 a 2 h | MI300A, MI300X, RX, MI210 |
-| R4 | imaging (o caso da figura): none, lz4, zfp 1e-4/1e-6, ckptr, tr; imagem normalizada e bruta | 1 × 36 | 1.5 h | MI300A, MI300X |
+| R4 | imaging (o caso da figura): none, lz4, zfp 1e-6/1e-9 (1e-4 como referência de quebra), ckptr, tr; imagem normalizada e bruta | 1 × 36 | 1.5 h | MI300A, MI300X |
 | R5 | gates de correção com o pino final (stride, disco, VERIFY, produto escalar I.7) em quick/med | 1 | 30 min | MI300A, RX |
 | R6 | imagem parcial a cada 6 tiros no imaging (erro vs tiros empilhados) | 1 | dentro do R4 | MI300A |
 
@@ -157,7 +157,7 @@ Soma: MI300A ≈ 9 h, MI300X ≈ 8 h, RX ≈ 5 h, MI210 ≈ 5 h, MI50 ≈ 1.5 h;
 
 | item | conteúdo | tempo | GPUs |
 |---|---|---|---|
-| W1 | FWI quick (o `test:smoke-fwi` do CI) com none, lz4, zfp 1e-4/1e-6: misfit vs iteração, gradiente (L2, ângulo) vs tolerância | 1.5 h | MI300A, RX |
+| W1 | FWI quick (o `test:smoke-fwi` do CI) com none, lz4, zfp 1e-6/1e-9: misfit vs iteração, gradiente (L2, ângulo) vs tolerância | 1.5 h | MI300A, RX |
 
 ## 7. Bloco Q: imagem e métricas (local, sem nó)
 
