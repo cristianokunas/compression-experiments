@@ -107,7 +107,7 @@ git -C "$M" checkout -q "$MAMUTE_PIN" 2>>"$OUT/mamute.log"
 if [ ! -x "$MAM" ]; then
   rm -rf "$MB"
   inSIF "cd $M && cmake -S . -B $MB -D CMAKE_C_COMPILER=amdclang -D CMAKE_CXX_COMPILER=amdclang++ -D GPUAPI=OMP -D CMAKE_HIP_ARCHITECTURES=$GFX \
-    -D CMAKE_BUILD_TYPE=RelWithDebInfo -D MPI=OFF -D FFTW=OFF -D CI_TEST=ON -D NATIVE=OFF -D SCRIPTS=OFF \
+    -D CMAKE_BUILD_TYPE=RelWithDebInfo -D MPI=OFF -D FFTW=OFF -D CI_TEST=ON -D QC_TEST=ON -D NATIVE=OFF -D SCRIPTS=OFF \
     -D ARCTO=ON -D ARCTO_DIR=$A -D ARCTO_LIB_DIR=$AB/lib > $OUT/mamute.configure.log 2>&1 && cmake --build $MB -j $NP > $OUT/mamute.build.log 2>&1"
 fi
 [ -x "$MAM" ] && pass mamute "$MAMUTE_PIN compila no container (OMP-offload $GFX, ARCTO=ON)" || { fail mamute "build falhou (mamute.configure.log / mamute.build.log)"; grep -m3 -E 'error' "$OUT/mamute.build.log" "$OUT/mamute.configure.log" 2>/dev/null; }
