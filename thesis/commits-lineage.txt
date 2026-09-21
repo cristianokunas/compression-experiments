@@ -1,8 +1,12 @@
-# degraus S0..S4 + tip + agregado (PLANO §2.1); os mesmos SHAs nas cinco GPUs (K5, K6, I.10)
-1cea1b3
-4d49ad2
-39768fb
-46eac67
-35a6442
-062800d
+# degraus S0..S4 + tip + agregado (PLANO §2.1 e I.10b): os mesmos SHAs nas cinco GPUs (K5, K6)
+# overlays refeitos em 21/09 = overlay antigo + a2902c6 (correcao do -x do benchmark), tags ladder-thesis-*
+# S0 8c9d684 (antes 1cea1b3, codigo d973229)   S1 61a3e6c (antes 4d49ad2, codigo 6fe6d30)
+# S2 998ea9a (antes 39768fb, codigo 42ff107)   S3 5658ba5 (antes 46eac67, codigo d29a717)
+# S4 a1c1328 (antes 35a6442, codigo 74ebdd7)   tip 33b3909 (antes 062800d, codigo 2c1d3d6)
+8c9d684
+61a3e6c
+998ea9a
+5658ba5
+a1c1328
+33b3909
 5c60be3
