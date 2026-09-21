@@ -14,8 +14,10 @@ depois; nada aqui depende de estado que só exista num nó.
 | ARCTO, referência "antes" | tag `baseline/post-hipify-2026-08` (`a2902c6`) | idem |
 | ARCTO, linhagem S0..S4, tip, agregado | `8c9d684 61a3e6c 998ea9a 5658ba5 a1c1328 33b3909 5c60be3` = tags `ladder-thesis-{S0..S4,tip}` + `bench/sdrbench-2026-08` | `thesis/commits-lineage.txt` |
 | ARCTO, varredura da tabela | `f3e70b7` (`feat/ht-size-override`) + `-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=N` | `thesis/commits-hashtable.txt` |
-| mamute (store de checkpoint) | `a54c25b1` (`feat/arcto-gpu-ckpt`); baseline sem store `896aaf07` | bundle `mamute-thesis.bundle` |
+| mamute (store de checkpoint) | `bc4f6ec9` (`feat/arcto-gpu-ckpt` = a54c25b1 + packChunks D2D + store no AdjointBMGPU + GpuCkptStats); baseline sem store `896aaf07` | bundle `mamute-thesis.bundle` |
 | fletcher-modern | `b7d6e7a` (`feature/hybrid-compressor`) | bundle `fletcher-thesis.bundle` |
+| fletcher-bench | branch `campaign/thesis-2026-10` (perfis por nó com caminhos sobrescritíveis) | bundle `fletcher-bench.bundle` |
+| insumos do produto escalar | `test/dot-product` do mamute gerado localmente (scripts/data, scipy) | `bundles/dotp-inputs.tar`, cópia em `thesis/results/dotp-inputs.tar` |
 | container | `arcto_toolchain_rocm701.sif` (= `arcto_toolchain.sif` nas homes do G5K), ROCm 7.0.1, receita `singularity/toolchain.def` | cada nó |
 | dados SDRBench | `experiments/sdrbench/fetch-sdrbench.sh` + TTI próprio; MANIFEST com sha256 por campo (TTI 448×448×896 f32) | `SDRBENCH_DATA` de cada perfil |
 
@@ -37,6 +39,20 @@ rsync, nunca por push.
    `$RESULTS_ROOT/<perfil>/<estágio>/`; `--force` refaz.
 5. Ao fim de cada item, colher `$RESULTS_ROOT/<perfil>/` (sem `work/` e `bundles/`) para
    `thesis/results/<perfil>/` nesta branch e commitar.
+
+## Scripts (o que roda)
+
+| script | papel |
+|---|---|
+| `run-thesis.sh` | driver: `--node <perfil> --stages ... | --block K/F/R | --all`; um estágio por item da matriz, `.done` e `provenance.txt` por estágio |
+| `gate-g0.sh` | portão de ambiente (10 passos) |
+| `exp-ring.sh` | I.2a: instrumentação do anel de disco no quick |
+| `gate-dotp.sh`, `dotp-eval.py` | I.7 / R5: produto escalar de Claerbout com o store (bm + lsm na GPU) |
+| `rtm-run.sh`, `rtm-inputs.sh`, `rtm-inputs-big.sh` | bloco R: RTM por caso (quick, med, big, imaging) × store × placement × repetições |
+| `k3-run.sh`, `k3-gen.py` | K3: escalonamento por tamanho, sintéticos por semente e TTI real |
+| `image_metrics.py` | bloco Q: métricas entre duas imagens migradas |
+| `commits-lineage.txt`, `commits-hashtable.txt` | K5/K6 e K4 (via `singularity/commit-sweep.sh`) |
+| `experiments/sdrbench/sdrbench-run.sh` | K1/K2 (via o driver) |
 
 ## Resultados fechados
 
