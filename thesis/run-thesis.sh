@@ -1,0 +1,185 @@
+#!/bin/bash
+# run-thesis.sh -- driver da reexecucao completa da tese (PLANO-REEXECUCAO-TESE.md §13 e §14).
+#
+# Um driver, um perfil por no (nodes/<no>.env), um estagio por item da matriz (K1..K8, F1..F5,
+# R1..R6, mais G0 = portao de ambiente). Regras que o plano fixa e este script cumpre:
+#   - builds e checkpoints em disco local (SCRATCH, NVMe/SSD do no); resultados na home
+#     (RESULTS_ROOT/<no>/<estagio>/), gravados ao fim de cada item, nunca so no /tmp;
+#   - pinos num lugar so (pins.env); o codigo chega por bundle, nunca por push;
+#   - cada estagio deixa provenance.txt e um marcador .done; nao roda de novo sem --force;
+#   - a mesma ordem em todos os nos: G0, K1..K8, F1..F5, R1..R6.
+#
+# Uso:
+#   ./run-thesis.sh --node mi300a --stages "K1 K2"        # estagios escolhidos
+#   ./run-thesis.sh --node lunaris --block K              # bloco inteiro
+#   ./run-thesis.sh --node lunaris --all [--dry-run] [--force] [--reps N]
+#   Bundles (default RESULTS_ROOT/bundles/): ARCTO_BUNDLE, MAMUTE_BUNDLE, FLETCHER_BUNDLE.
+#
+# Estado (Fase 0, 21/09): G0, K1, K2, K4, K5, K6, K7 executaveis; K3, F*, R* sao esqueletos
+# que imprimem a matriz e o que falta (I.5, I.9b, I.1/I.2/I.6/I.7) e saem com rc=3 (TODO).
+set -u
+set -o pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CE="$(cd "$HERE/.." && pwd)"
+NODEP="" STAGES="" DRY=false FORCE=false REPS_OVERRIDE=""
+while [ $# -gt 0 ]; do case "$1" in
+  --node) NODEP="$2"; shift 2 ;;
+  --stages) STAGES="$2"; shift 2 ;;
+  --block) case "$2" in
+      K) STAGES="K1 K2 K3 K4 K5 K6 K7 K8" ;; F) STAGES="F1 F2 F3 F4 F5" ;;
+      R) STAGES="R1 R2 R3 R4 R5 R6" ;; G) STAGES="G0" ;;
+      *) echo "bloco desconhecido: $2" >&2; exit 2 ;; esac; shift 2 ;;
+  --all) STAGES="G0 K1 K2 K3 K4 K5 K6 K7 K8 F1 F2 F3 F4 F5 R1 R2 R3 R4 R5 R6"; shift ;;
+  --dry-run) DRY=true; shift ;;
+  --force) FORCE=true; shift ;;
+  --reps) REPS_OVERRIDE="$2"; shift 2 ;;
+  -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+  *) echo "argumento desconhecido: $1" >&2; exit 2 ;;
+esac; done
+[ -n "$NODEP" ] && [ -n "$STAGES" ] || { echo "obrigatorios: --node e (--stages | --block | --all)" >&2; exit 2; }
+[ -f "$HERE/nodes/$NODEP.env" ] || { echo "perfil nao existe: $HERE/nodes/$NODEP.env" >&2; exit 2; }
+# shellcheck disable=SC1090,SC1091
+source "$HERE/pins.env"; source "$HERE/nodes/$NODEP.env"; node_prelude
+[ -n "$REPS_OVERRIDE" ] && REPS="$REPS_OVERRIDE"
+BUNDLES="$RESULTS_ROOT/bundles"
+ARCTO_BUNDLE=${ARCTO_BUNDLE:-$BUNDLES/arcto-thesis.bundle}
+MAMUTE_BUNDLE=${MAMUTE_BUNDLE:-$BUNDLES/mamute-thesis.bundle}
+FLETCHER_BUNDLE=${FLETCHER_BUNDLE:-$BUNDLES/fletcher-thesis.bundle}
+SDRBENCH_RUN="$CE/experiments/sdrbench/sdrbench-run.sh"
+COMMIT_SWEEP="$CE/singularity/commit-sweep.sh"
+export REPS WARMUP ZFP_BOUNDS
+
+log() { echo "[$(date +%H:%M:%S) $NODE] $*"; }
+run() { if $DRY; then echo "  (dry) $*"; else "$@"; fi; }
+inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" "$SIF" bash -c "$1"; }
+todo() { log "TODO ($1): $2"; return 3; }
+
+RUNTIME_BIN=$(command -v singularity || command -v apptainer || true)
+if ! $DRY; then
+  [ -n "$RUNTIME_BIN" ] || { echo "sem singularity/apptainer" >&2; exit 1; }
+  [ -f "$SIF" ] || { echo "imagem ausente: $SIF" >&2; exit 1; }
+  mkdir -p "$SCRATCH" "$RESULTS_ROOT/$NODE" "$BUNDLES"
+fi
+
+STAGE_DIR=""
+stage_begin() { # nome
+  STAGE_DIR="$RESULTS_ROOT/$NODE/$1"
+  if [ -f "$STAGE_DIR/.done" ] && ! $FORCE; then log "$1 ja feito ($(cat "$STAGE_DIR/.done")); --force para refazer"; return 1; fi
+  log "== $1 comeca =="; $DRY || mkdir -p "$STAGE_DIR"
+  $DRY || { echo "date=$(date -Is)"; echo "host=$(hostname)"; echo "node=$NODE gfx=$GFX"; echo "sif=$SIF"
+    echo "stage=$1"; echo "reps=$REPS warmup=$WARMUP"; echo "arcto_rc=$ARCTO_RC_TAG mamute=$MAMUTE_PIN fletcher=$FLETCHER_PIN"
+    echo "driver=$(git -C "$CE" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+    echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"; } > "$STAGE_DIR/provenance.txt"
+  return 0
+}
+stage_end() { # nome rc
+  if [ "$2" -eq 0 ]; then $DRY || date -Is > "$STAGE_DIR/.done"; log "== $1 ok =="; else log "== $1 FALHOU rc=$2 =="; fi
+}
+
+# ---------------------------------------------------------------- G0: portao de ambiente
+stage_G0() { run bash "$HERE/gate-g0.sh" --node "$NODEP" --out "$STAGE_DIR"; }
+
+# ---------------------------------------------------------------- K: kernel (ARCTO isolado)
+sdrbench_manifest() { # dims reais do TTI no MANIFEST do no (o de agosto trazia 0,0,0)
+  local MF="$SDRBENCH_DATA/MANIFEST.tsv"
+  $DRY || sed -i 's/^\(tti_wavefield\t[^\t]*\t\)0,0,0\t/\1448,448,896\t/' "$MF"
+}
+stage_K1() { # SDRBench lossless: 5 campos x lz4/snappy/cascaded x 2 refs
+  sdrbench_manifest
+  SDR_SKIP_ZFP=1 run bash "$SDRBENCH_RUN" --sif "$SIF" --source "$ARCTO_BUNDLE" --data "$SDRBENCH_DATA" \
+    --out "$STAGE_DIR" --work "$SCRATCH/sdrbench-work" --refs "$ARCTO_PORT_TAG $ARCTO_RC_TAG" --reps "$REPS"
+}
+stage_K2() { # SDRBench zfp: 5 campos x acc 1e-6..1e-9 (+rate16) x 2 refs; TTI com a forma 3D real
+  sdrbench_manifest
+  SDR_SKIP_LOSSLESS=1 ZFP_BOUNDS="$ZFP_BOUNDS" ZFP_BOUND_MODE=abs run bash "$SDRBENCH_RUN" --sif "$SIF" \
+    --source "$ARCTO_BUNDLE" --data "$SDRBENCH_DATA" --out "$STAGE_DIR" --work "$SCRATCH/sdrbench-work" \
+    --refs "$ARCTO_PORT_TAG $ARCTO_RC_TAG" --reps "$REPS"
+}
+stage_K3() { todo "I.9b" "escalonamento por tamanho (TTI, binary, random, zeros x 10/100/1024/4096 MB x 4 codecs, 30 reps, port e rc): precisa do gerador sintetico com semente e do runner por tamanho"; }
+stage_K4() { # varredura da tabela: f3e70b7 + knob, 9 tamanhos x 2 chunks, t050 x512; o benchmark
+  # desse commit nao tem per-rep, entao cada repeticao e um processo (como no htsweep de 14/09)
+  local C W B i N R rc=0
+  for C in 65536 8192; do
+    run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-hashtable.txt" \
+      --out "$STAGE_DIR/chunk$C" --reps 1 --chunk "$C" --dup 512 --input tests/data/tti_rsf_64x64x64_t050.bin || true
+    W="$STAGE_DIR/chunk$C/work/arcto"; i=0
+    for N in 16384 8192 4096 2048 1024 512 256 128 64; do
+      i=$((i+1)); B=build_f3e70b7; [ $i -gt 1 ] && B=build_f3e70b7_v$i
+      $DRY && { echo "  (dry) 30x $B chunk $C -> $STAGE_DIR/runs/ht${N}_c${C}_r*.csv"; continue; }
+      [ -x "$W/$B/bin/benchmark_lz4_chunked" ] || { log "K4: sem $B"; rc=1; continue; }
+      mkdir -p "$STAGE_DIR/runs"
+      for R in $(seq 1 "$REPS"); do
+        inSIF "cd $W && LD_LIBRARY_PATH=$W/$B/lib:/opt/rocm/lib $W/$B/bin/benchmark_lz4_chunked \
+          -f tests/data/tti_rsf_64x64x64_t050.bin -p $C -x 512 -w $WARMUP -i 1 -c true -g 0" \
+          > "$STAGE_DIR/runs/ht${N}_c${C}_r${R}.csv" 2> "$STAGE_DIR/runs/ht${N}_c${C}_r${R}.err" || { rc=1; log "K4 falhou ht=$N c=$C r=$R"; }
+      done
+      log "K4 ht=$N chunk=$C: $(ls "$STAGE_DIR/runs/ht${N}_c${C}"_r*.csv | wc -l) runs"
+    done
+  done
+  return $rc
+}
+stage_K5() { # linhagem S0..S4 + tip + agregado, portao de bytes + 30 reps (tambem e o I.10)
+  run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-lineage.txt" \
+    --out "$STAGE_DIR" --reps "$REPS" --chunk 65536 --dup 512 --input tests/data/tti_rsf_64x64x64_t050.bin
+}
+stage_K6() { # regime pequeno (dup 16) na linhagem, 10 reps
+  run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-lineage.txt" \
+    --out "$STAGE_DIR" --reps 10 --chunk 65536 --dup 16 --input tests/data/tti_rsf_64x64x64_t050.bin
+}
+stage_K7() { # contadores nos 4 estados (E18): TCP, TCC, SQ, GRBM (+ SQ_INSTS para roofline)
+  [ "$PMC" = no ] && { log "K7: sem contadores neste no"; return 0; }
+  local W="$RESULTS_ROOT/$NODE/K5/work/arcto" S G B rc=0
+  [ -d "$W" ] || W="$STAGE_DIR/work/arcto"
+  local GROUPS_ALL="TCP_TOTAL_CACHE_ACCESSES_sum,TCP_TCC_READ_REQ_sum TCC_HIT_sum,TCC_MISS_sum SQ_WAVES,SQ_BUSY_CYCLES GRBM_COUNT,GRBM_GUI_ACTIVE SQ_INSTS_VALU,SQ_INSTS_LDS,SQ_INSTS_VMEM_RD,SQ_INSTS_VMEM_WR"
+  [ "$PMC" = sq ] && GROUPS_ALL="SQ_WAVES,SQ_BUSY_CYCLES SQ_INSTS_VALU,SQ_INSTS_LDS,SQ_INSTS_VMEM_RD,SQ_INSTS_VMEM_WR"
+  for S in 1cea1b3 4d49ad2 46eac67 35a6442; do
+    B="$W/build_$S"
+    for G in $GROUPS_ALL; do
+      $DRY && { echo "  (dry) rocprofv3 --pmc ${G//,/ } $S"; continue; }
+      [ -x "$B/bin/benchmark_lz4_chunked" ] || { log "K7: sem build $S (rode K5 antes)"; rc=1; break; }
+      mkdir -p "$STAGE_DIR/$S/${G%%,*}"
+      inSIF "cd $W && LD_LIBRARY_PATH=$B/lib:/opt/rocm/lib rocprofv3 --pmc ${G//,/ } --kernel-trace \
+        --output-format csv -d $STAGE_DIR/$S/${G%%,*} -o pmc -- $B/bin/benchmark_lz4_chunked \
+        -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0" \
+        > "$STAGE_DIR/$S/${G%%,*}.log" 2>&1 || { rc=1; log "K7 falhou $S ${G%%,*}"; }
+    done
+  done
+  return $rc
+}
+stage_K8() { log "K8: razao x tabela em bytes sai dos ratio_*.csv do K4 (nada a rodar)"; return 0; }
+
+# ---------------------------------------------------------------- F: Fletcher (forward + snapshots)
+fletcher_exp() { # NN-nome  extra env...
+  local FB="$SCRATCH/fletcher-bench" E="$1"; shift
+  [ -d "$FB/experiments/$E" ] || { todo "I.5" "fletcher-bench em $FB com o perfil config/nodes/$FLETCHER_NODE.env e os binarios HIP (scalar e float2) contra o ARCTO $ARCTO_RC_TAG"; return 3; }
+  ( cd "$FB" && env WARMUP=2 REPEAT="$REPS" "$@" run bash "experiments/$E/run.sh" "$FLETCHER_NODE" ) \
+    && { $DRY || cp -r "$FB/results/$FLETCHER_NODE/." "$STAGE_DIR/"; }
+}
+stage_F1() { fletcher_exp 01-compute; }
+stage_F2() { fletcher_exp 02-io-codecs; }
+stage_F3() { fletcher_exp 03-waterfall; }
+stage_F4() { fletcher_exp 04-io-scale; }
+stage_F5() { fletcher_exp 06-zfp-quality REPEAT=1 && fletcher_exp 08-viz REPEAT=1; }
+
+# ---------------------------------------------------------------- R: RTM (mamute)
+# casos: quick 31^3x501 (20 tiros), med 89^3x601 (20), big 89^3x1501 step 1 (36; 81 GB residentes),
+# imaging 200^3x3001 step 8 (36; fonte na superficie, mute 10). stores: none | host raw/lz4/snappy/
+# cascaded/zfp{1e-4,1e-6..1e-9} | disk raw/lz4/snappy/zfp{1e-6,1e-9} | ckptr | tr. 3 x 20 tiros.
+rtm_todo() { todo "I.1/I.2/I.6/I.7 + rtm-run.sh (I.9b)" "$1"; }
+stage_R1() { rtm_todo "quick e med em host: none raw lz4 snappy cascaded zfp{1e-4,1e-6,1e-7,1e-8,1e-9} ckptr tr, 3x20 tiros (RX: med sem none)"; }
+stage_R2() { rtm_todo "med em disco local ($RTM_DISK): raw lz4 snappy zfp1e-6 zfp1e-9, 3x20 tiros"; }
+stage_R3() { rtm_todo "capacity case 81 GB: none (RESIDENT_BIG=$RESIDENT_BIG), lz4/zfp1e-6 em host, lz4/zfp em disco, 1x36"; }
+stage_R4() { [ "$RESIDENT_IMAGING" = yes ] || { log "R4: imaging so onde o residente cabe (aqui nao)"; return 0; }; rtm_todo "imaging 200^3: none lz4 zfp{1e-4,1e-6,1e-9} ckptr tr, imagem normalizada e bruta, 1x36"; }
+stage_R5() { rtm_todo "gates no pino final: stride, disco, VERIFY, produto escalar (I.7) em quick/med"; }
+stage_R6() { [ "$NODE" = mi300a ] || return 0; rtm_todo "imagem parcial a cada 6 tiros dentro do R4"; }
+
+# ---------------------------------------------------------------- laco principal
+FAILED=""
+for S in $STAGES; do
+  type "stage_$S" >/dev/null 2>&1 || { echo "estagio desconhecido: $S" >&2; exit 2; }
+  stage_begin "$S" || continue
+  "stage_$S" > >(tee -a "${STAGE_DIR:-/dev/null}/stage.log" 2>/dev/null || cat) 2>&1; rc=$?
+  stage_end "$S" "$rc"; [ "$rc" -eq 0 ] || FAILED="$FAILED $S"
+done
+[ -z "$FAILED" ] && { log "todos os estagios ok: $STAGES"; exit 0; }
+log "estagios com falha ou pendentes:$FAILED"; exit 1

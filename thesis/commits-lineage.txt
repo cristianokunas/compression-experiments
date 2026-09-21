@@ -1,0 +1,8 @@
+# degraus S0..S4 + tip + agregado (PLANO §2.1); os mesmos SHAs nas cinco GPUs (K5, K6, I.10)
+1cea1b3
+4d49ad2
+39768fb
+46eac67
+35a6442
+062800d
+5c60be3

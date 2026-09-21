@@ -6,7 +6,9 @@
 # Uso:
 #   ./sdrbench-run.sh --sif IMG --source BUNDLE --data ROOT --out DIR \
 #       [--refs "refA refB"] [--reps N] [--only REGEX]
+#       [--work DIR]   (clone+builds em disco local; default --out/work)
 #   env: ZFP_BOUNDS="1e-6 1e-7 1e-8 1e-9"  ZFP_BOUND_MODE=abs|rel  ZFP_RATE16=1
+#        SDR_SKIP_LOSSLESS=1 (so zfp, estagio K2)  SDR_SKIP_ZFP=1 (so lossless, estagio K1)
 #
 # Por campo do MANIFEST.tsv:
 #   lz4/snappy/cascaded chunked (-p 65536, 30 reps, per-rep CSV, ratio no CSV)
@@ -15,7 +17,7 @@
 set -u
 set -o pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SIF="" SRC="" DATA="" OUTDIR="" REPS=30 ONLY="."
+SIF="" SRC="" DATA="" OUTDIR="" WORK="" REPS=30 ONLY="."
 REFS="baseline/post-hipify-2026-08 bench/sdrbench-2026-08"
 while [ $# -gt 0 ]; do case "$1" in
   --sif) SIF="$2"; shift 2 ;;
@@ -25,6 +27,7 @@ while [ $# -gt 0 ]; do case "$1" in
   --refs) REFS="$2"; shift 2 ;;
   --reps) REPS="$2"; shift 2 ;;
   --only) ONLY="$2"; shift 2 ;;
+  --work) WORK="$2"; shift 2 ;;
   *) echo "arg desconhecido: $1" >&2; exit 2 ;;
 esac; done
 [ -n "$SIF" ] && [ -n "$SRC" ] && [ -n "$DATA" ] && [ -n "$OUTDIR" ] || { echo "obrigatorios: --sif --source --data --out" >&2; exit 2; }
@@ -35,8 +38,10 @@ eval "$("$HERE/../../singularity/check-node.sh" --sif "$SIF" 2>/dev/null | grep 
 [ "${GPU_DEV:-no}" = yes ] || { echo "sem /dev/kfd" >&2; exit 1; }
 [ -n "${GFX_ARCH:-}" ] || { echo "gfx nao detectado" >&2; exit 1; }
 export HIP_VISIBLE_DEVICES=${HIP_VISIBLE_DEVICES:-0}
-mkdir -p "$OUTDIR"; OUTDIR=$(readlink -f "$OUTDIR"); WORK="$OUTDIR/work"; mkdir -p "$WORK"
-inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$OUTDIR" -B "$DATA" "$SIF" bash -c "$1"; }
+mkdir -p "$OUTDIR"; OUTDIR=$(readlink -f "$OUTDIR")
+# --work: clone e builds num disco local (NVMe); default dentro de --out
+[ -n "$WORK" ] || WORK="$OUTDIR/work"; mkdir -p "$WORK"; WORK=$(readlink -f "$WORK")
+inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$OUTDIR" -B "$DATA" -B "$WORK" "$SIF" bash -c "$1"; }
 
 [ -d "$WORK/arcto/.git" ] || git clone -q "$SRC" "$WORK/arcto"
 cd "$WORK/arcto"
@@ -68,6 +73,7 @@ for REF in $REFS; do
   tail -n +2 "$MF" | while IFS=$'\t' read -r NAME PATH_ DIMS DTYPE SHA MN MX; do
     echo "$NAME" | grep -qE "$ONLY" || continue
     for CODEC in lz4 snappy cascaded; do
+      [ "${SDR_SKIP_LOSSLESS:-0}" = 1 ] && break
       inSIF "cd $WORK/arcto && LD_LIBRARY_PATH=$B/lib:/opt/rocm/lib \
         ARCTO_PER_REP_CSV=$OUTDIR/perrep.csv ARCTO_PER_REP_TAG=${TAG}_${CODEC}_${NAME} \
         $B/bin/benchmark_${CODEC}_chunked -f '$PATH_' -p 65536 -w 3 -i $REPS -c true -g 0" \
@@ -75,6 +81,7 @@ for REF in $REFS; do
       echo "  [$TAG] $CODEC $NAME rc=$?"
     done
     ZF="$PATH_"; [ "$DTYPE" = f64 ] && ZF="$PATH_.as_f32"
+    [ "${SDR_SKIP_ZFP:-0}" = 1 ] && continue
     if [ -f "$ZF" ] && [ "$DIMS" != "0,0,0" ]; then
       # ZFP configs: ZFP_BOUNDS lists fixed_accuracy tolerances (thesis range 1e-6..1e-9);
       # ZFP_BOUND_MODE=abs uses them as absolute per-sample bounds (the RTM store's contract),
