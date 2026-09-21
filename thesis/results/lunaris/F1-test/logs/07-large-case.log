@@ -1,0 +1,11 @@
+  none      ovl=0 total=99.717259s rsf=72291975168
+  none      ovl=1 total=50.171703s rsf=72291975168
+  lz4       ovl=0 total=88.028264s rsf=52751795750
+  lz4       ovl=1 total=50.599081s rsf=52751795750
+  snappy    ovl=0 total=87.675436s rsf=53508612604
+  snappy    ovl=1 total=50.693493s rsf=53508612604
+  cascaded  ovl=0 total=86.320096s rsf=54977807068
+  cascaded  ovl=1 total=48.901011s rsf=54977807068
+  zfp       ovl=0 total=66.505200s rsf=32843810776
+  zfp       ovl=1 total=44.354206s rsf=32843810776
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/large_case.csv

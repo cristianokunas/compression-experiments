@@ -1,0 +1,6 @@
+  acc=1e-1   ratio=31.26  max_err=1.210e-02
+  acc=1e-3   ratio=30.33  max_err=2.212e-04
+  acc=1e-6   ratio=26.22  max_err=2.996e-07
+  acc=1e-9   ratio=20.62  max_err=2.980e-08
+  acc=1e-13  ratio=16.23  max_err=2.980e-08
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/zfp_quality.csv

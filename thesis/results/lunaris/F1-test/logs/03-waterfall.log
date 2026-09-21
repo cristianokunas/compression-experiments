@@ -1,0 +1,18 @@
+  NX=248  scalar-raw   last total=2.681401s
+  NX=248  +float2      last total=2.580359s
+  NX=248  +overlap     last total=1.338897s
+  NX=248  +lz4         last total=1.146396s
+  NX=248  +zfp         last total=1.062704s
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/waterfall_248.csv
+  NX=392  scalar-raw   last total=9.379539s
+  NX=392  +float2      last total=9.049063s
+  NX=392  +overlap     last total=4.744176s
+  NX=392  +lz4         last total=3.890652s
+  NX=392  +zfp         last total=3.882106s
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/waterfall_392.csv
+  NX=472  scalar-raw   last total=14.879496s
+  NX=472  +float2      last total=14.588937s
+  NX=472  +overlap     last total=7.532077s
+  NX=472  +lz4         last total=6.054390s
+  NX=472  +zfp         last total=6.118710s
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/waterfall_472.csv

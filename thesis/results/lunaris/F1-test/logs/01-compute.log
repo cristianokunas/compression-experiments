@@ -1,0 +1,19 @@
+  N=248  naive      scalar  last=1251 MS/s
+  N=248  naive      float2  last=1395 MS/s
+  N=248  2d         scalar  last=3699 MS/s
+  N=248  2d         float2  last=4332 MS/s
+  N=248  2d_shared  scalar  last=4404 MS/s
+  N=248  2d_shared  float2  last=5037 MS/s
+  N=392  naive      scalar  last=1184 MS/s
+  N=392  naive      float2  last=1347 MS/s
+  N=392  2d         scalar  last=2955 MS/s
+  N=392  2d         float2  last=3859 MS/s
+  N=392  2d_shared  scalar  last=3902 MS/s
+  N=392  2d_shared  float2  last=4308 MS/s
+  N=472  naive      scalar  last=1246 MS/s
+  N=472  naive      float2  last=1398 MS/s
+  N=472  2d         scalar  last=3666 MS/s
+  N=472  2d         float2  last=4087 MS/s
+  N=472  2d_shared  scalar  last=4351 MS/s
+  N=472  2d_shared  float2  last=4587 MS/s
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/compute.csv

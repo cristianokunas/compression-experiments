@@ -1,0 +1,13 @@
+  tmax=0.2  none      frames=21   total=9.050093s rsf=6772211712
+  tmax=0.2  lz4       frames=21   total=4.110173s rsf=352813555
+  tmax=0.2  zfp       frames=21   total=4.033036s rsf=238036376
+  tmax=0.5  none      frames=51   total=22.042810s rsf=16446799872
+  tmax=0.5  lz4       frames=51   total=12.266745s rsf=3288363791
+  tmax=0.5  zfp       frames=51   total=10.274810s rsf=1059709632
+  tmax=1.0  none      frames=101  total=46.193749s rsf=32571113472
+  tmax=1.0  lz4       frames=101  total=33.830841s rsf=17171803875
+  tmax=1.0  zfp       frames=101  total=24.931097s rsf=7612250728
+  tmax=2.0  none      frames=201  total=92.459629s rsf=64819740672
+  tmax=2.0  lz4       frames=201  total=82.404068s rsf=47978919013
+  tmax=2.0  zfp       frames=201  total=62.763062s rsf=30058517104
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/io_scale.csv

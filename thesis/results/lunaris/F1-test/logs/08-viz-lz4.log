@@ -1,0 +1,15 @@
+== plain run (raw, no compression) ==
+backend=HIP kernel=2d_shared grid=200x200x200 absorb=16 st=400 frames=41
+total time (s)         = 2.936900
+== compressed run (lz4) ==
+backend=HIP kernel=2d_shared grid=200x200x200 absorb=16 st=400 frames=41
+total time (s)         = 2.293961
+compression            = lz4, 2267136000 -> 1205176176 bytes, ratio 1.88x
+== decompress -> raw ==
+decompressed 41 frames (lz4) -> TTI_dec.rsf@
+== render ==
+wrote /ssd/cakunas/fletcher-bench/figures/viz/lunaris/wave.gif (41 frames)
+max|A-B|=0.000e+00  mean|A-B|=0.000e+00  peak|A|=1.371e-02
+wrote /ssd/cakunas/fletcher-bench/figures/viz/lunaris/compare_lz4.png
+wrote /ssd/cakunas/fletcher-bench/figures/viz/lunaris/compare_lz4.gif (41 frames)
+artifacts: /ssd/cakunas/fletcher-bench/figures/viz/lunaris/{wave.gif,compare_lz4.png,compare_lz4.gif}

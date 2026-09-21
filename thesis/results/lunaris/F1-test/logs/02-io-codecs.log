@@ -1,0 +1,21 @@
+  N=392  none      ovl=0 last total=8.989633s bytes=6772211712
+  N=392  none      ovl=1 last total=4.724175s bytes=6772211712
+  N=392  lz4       ovl=0 last total=4.106818s bytes=352813555
+  N=392  lz4       ovl=1 last total=3.890388s bytes=352813555
+  N=392  snappy    ovl=0 last total=4.676982s bytes=603907160
+  N=392  snappy    ovl=1 last total=4.303952s bytes=603907160
+  N=392  cascaded  ovl=0 last total=4.148903s bytes=443385108
+  N=392  cascaded  ovl=1 last total=3.876674s bytes=443385108
+  N=392  zfp       ovl=0 last total=4.031569s bytes=238036376
+  N=392  zfp       ovl=1 last total=3.881734s bytes=238036376
+  N=472  none      ovl=0 last total=14.590231s bytes=11274289152
+  N=472  none      ovl=1 last total=7.501428s bytes=11274289152
+  N=472  lz4       ovl=0 last total=6.277082s bytes=389386594
+  N=472  lz4       ovl=1 last total=6.062881s bytes=389386594
+  N=472  snappy    ovl=0 last total=7.303542s bytes=823188896
+  N=472  snappy    ovl=1 last total=6.765486s bytes=823188896
+  N=472  cascaded  ovl=0 last total=6.368349s bytes=497671412
+  N=472  cascaded  ovl=1 last total=6.055044s bytes=497671412
+  N=472  zfp       ovl=0 last total=6.340213s bytes=380924576
+  N=472  zfp       ovl=1 last total=6.111329s bytes=380924576
+CSV: /ssd/cakunas/fletcher-bench/results/lunaris/io_codecs.csv
