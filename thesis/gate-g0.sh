@@ -64,6 +64,7 @@ git -C "$A" fetch -q "$ARCTO_BUNDLE" "refs/tags/*:refs/tags/*" 2>/dev/null || tr
 git -C "$A" checkout -q "$ARCTO_RC_TAG" 2>>"$OUT/arcto.log" && [ -e "$A/third_party/zfp/CMakeLists.txt" ] || git -C "$A" submodule update --init third_party/zfp >>"$OUT/arcto.log" 2>&1
 ASHA=$(git -C "$A" rev-parse --short HEAD)
 if [ ! -x "$AB/bin/benchmark_zfp_single" ]; then
+  rm -rf "$AB"
   inSIF "cd $A && cmake -S . -B $AB -D CMAKE_PREFIX_PATH=/opt/rocm -D CMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -D CMAKE_HIP_ARCHITECTURES=$GFX -D CMAKE_BUILD_TYPE=Release -D BUILD_BENCHMARKS=ON -D BUILD_TESTS=ON $WAVE32_FLAG \
     > $OUT/arcto.configure.log 2>&1 && cmake --build $AB -j $NP > $OUT/arcto.build.log 2>&1"
@@ -104,6 +105,7 @@ M="$G/mamute"; MB="$M/build_rc"; MAM="$MB/src/interfaces/mamute"
 [ -d "$M/.git" ] || git clone -q "$MAMUTE_BUNDLE" "$M" 2>>"$OUT/mamute.log"
 git -C "$M" checkout -q "$MAMUTE_PIN" 2>>"$OUT/mamute.log"
 if [ ! -x "$MAM" ]; then
+  rm -rf "$MB"
   inSIF "cd $M && cmake -S . -B $MB -D CMAKE_C_COMPILER=amdclang -D CMAKE_CXX_COMPILER=amdclang++ -D GPUAPI=OMP -D CMAKE_HIP_ARCHITECTURES=$GFX \
     -D CMAKE_BUILD_TYPE=RelWithDebInfo -D MPI=OFF -D FFTW=OFF -D CI_TEST=ON -D NATIVE=OFF -D SCRIPTS=OFF \
     -D ARCTO=ON -D ARCTO_DIR=$A -D ARCTO_LIB_DIR=$AB/lib > $OUT/mamute.configure.log 2>&1 && cmake --build $MB -j $NP > $OUT/mamute.build.log 2>&1"
@@ -116,6 +118,7 @@ F="$G/fletcher-modern"
 [ -d "$F/.git" ] || git clone -q "$FLETCHER_BUNDLE" "$F" 2>>"$OUT/fletcher.log"
 git -C "$F" checkout -q "$FLETCHER_PIN" 2>>"$OUT/fletcher.log"
 for V in hip:OFF hip_f2:ON; do BD="$F/build_${V%%:*}"
+  [ -x "$BD/fletcher_HIP" ] || rm -rf "$BD"
   [ -x "$BD/fletcher_HIP" ] || inSIF "cd $F && cmake -S . -B $BD -D BACKEND=HIP -D CMAKE_CXX_COMPILER=hipcc -D AMD_GPU_ARCH=$GFX \
     -D CMAKE_BUILD_TYPE=Release -D WITH_ARCTO=ON -D WITH_FLOAT2=${V##*:} -D ARCTO_DIR=$A -D ARCTO_LIB=$AB/lib/libarcto.so \
     > $OUT/fletcher_${V%%:*}.configure.log 2>&1 && cmake --build $BD -j $NP > $OUT/fletcher_${V%%:*}.build.log 2>&1"
