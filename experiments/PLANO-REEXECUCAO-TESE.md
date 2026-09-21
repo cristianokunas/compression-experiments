@@ -69,6 +69,18 @@ do repo de resultados aponta os três.
   protocolo pede.
 - **Snapshot do nó** por campanha (`snapshot-node.sh`) e `provenance.txt` por item.
 
+### 2.0 Isolamento da campanha (pedido de 21/09)
+
+Tudo que roda ou rodou para o artigo fica em branch e commits isolados, para que o repositório
+de artefato (scripts, formas de rodar, resultados fechados, pino) seja extraído depois sem
+arqueologia. Em `compression-experiments` é a branch `campaign/thesis-2026-10`: driver e perfis
+(`thesis/`), pinos (`thesis/pins.env`, `thesis/ARTIFACT.md`), listas de commits, este plano, e os
+resultados colhidos dos nós **ao fim de cada item** em `thesis/results/<nó>/<item>/` (sem `work/`,
+sem bundles, sem logs de build). No arcto, `bench/thesis-2026-10` com as tags
+`bench/thesis-2026-10-rc1` e `ladder-thesis-*`; no mamute, `feat/arcto-gpu-ckpt`; no
+fletcher-modern, `feature/hybrid-compressor`. A análise e as figuras do artigo ficam em
+`paper-arcto-optim/pdp2027` e apontam para esta branch por commit. Nada de resultado fica só num nó.
+
 ### 2.1 Pinagem dos degraus S0 a S4 da linhagem (validar antes de medir)
 
 Os degraus da `fig_lineage` e do `opt_1-5c_mi300a_regimes` são estes commits (os "overlays"
