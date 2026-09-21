@@ -1,0 +1,5 @@
+date=2026-09-21T17:13:46-03:00
+host=lunaris node=lunaris gfx=gfx1100
+case=quick stores=none place=host reps=1 shots=2 verify=0
+mamute=a54c25b arcto=bench/thesis-2026-10-rc1
+sif=/ssd/cakunas/images/arcto_toolchain_rocm701.sif disk=/ssd/cakunas/thesis/ckpt-disk

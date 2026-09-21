@@ -1,0 +1,3 @@
+none rep1 rc=134 wall=1.368s ratio=n/a shots=0
+lz4 rep1 rc=0 wall=16.316s ratio=1.25841 shots=2
+zfp1e-6 rep1 rc=0 wall=19.689s ratio=3.92271 shots=2

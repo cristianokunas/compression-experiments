@@ -1,0 +1,7 @@
+node,case,store,place,rep,shot,time_s,mem_mb,shot_ratio
+lunaris,quick,lz4,host,1,0,3.849,9543.68,1.33425
+lunaris,quick,lz4,host,1,1,2.43823,9553.92,1.33425
+lunaris,quick,zfp1e-6,host,1,0,3.56088,12298.2,3.76551
+lunaris,quick,zfp1e-6,host,1,1,1.82378,12308.5,3.76551
+lunaris,quick,none,host,1,0,0.502401,185.18,
+lunaris,quick,none,host,1,1,0.49606,193.74,
