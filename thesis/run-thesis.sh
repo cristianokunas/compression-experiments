@@ -15,8 +15,8 @@
 #   ./run-thesis.sh --node lunaris --all [--dry-run] [--force] [--reps N]
 #   Bundles (default RESULTS_ROOT/bundles/): ARCTO_BUNDLE, MAMUTE_BUNDLE, FLETCHER_BUNDLE.
 #
-# Estado (Fase 0, 21/09): G0, K1, K2, K4, K5, K6, K7 executaveis; K3, F*, R* sao esqueletos
-# que imprimem a matriz e o que falta (I.5, I.9b, I.1/I.2/I.6/I.7) e saem com rc=3 (TODO).
+# Estado (Fase 1, 21/09): G0, K1..K7, F1..F5 (via fletcher-bench), R1..R5 (via rtm-run.sh) executaveis;
+# K3 via k3-run.sh; R6 e esqueleto (rc=3).
 set -u
 set -o pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -95,7 +95,7 @@ stage_K2() { # SDRBench zfp: 5 campos x acc 1e-6..1e-9 (+rate16) x 2 refs; TTI c
     --source "$ARCTO_BUNDLE" --data "$SDRBENCH_DATA" --out "$STAGE_DIR" --work "$SCRATCH/sdrbench-work" \
     --refs "$ARCTO_PORT_TAG $ARCTO_RC_TAG" --reps "$REPS"
 }
-stage_K3() { todo "I.9b" "escalonamento por tamanho (TTI, binary, random, zeros x 10/100/1024/4096 MB x 4 codecs, 30 reps, port e rc): precisa do gerador sintetico com semente e do runner por tamanho"; }
+stage_K3() { run bash "$HERE/k3-run.sh" --node "$NODEP" --out "$STAGE_DIR" --refs "$ARCTO_RC_TAG" --reps "$REPS"; }
 stage_K4() { # varredura da tabela: f3e70b7 + knob, 9 tamanhos x 2 chunks, t050 x512; o benchmark
   # desse commit nao tem per-rep, entao cada repeticao e um processo (como no htsweep de 14/09)
   local C W B i N R rc=0
@@ -149,29 +149,59 @@ stage_K7() { # contadores nos 4 estados (E18): TCP, TCC, SQ, GRBM (+ SQ_INSTS pa
 stage_K8() { log "K8: razao x tabela em bytes sai dos ratio_*.csv do K4 (nada a rodar)"; return 0; }
 
 # ---------------------------------------------------------------- F: Fletcher (forward + snapshots)
-fletcher_exp() { # NN-nome  extra env...
-  local FB="$SCRATCH/fletcher-bench" E="$1"; shift
-  [ -d "$FB/experiments/$E" ] || { todo "I.5" "fletcher-bench em $FB com o perfil config/nodes/$FLETCHER_NODE.env e os binarios HIP (scalar e float2) contra o ARCTO $ARCTO_RC_TAG"; return 3; }
-  ( cd "$FB" && env WARMUP=2 REPEAT="$REPS" "$@" run bash "experiments/$E/run.sh" "$FLETCHER_NODE" ) \
-    && { $DRY || cp -r "$FB/results/$FLETCHER_NODE/." "$STAGE_DIR/"; }
+# fletcher-bench chega por bundle (FLETCHER_BENCH_BUNDLE) e roda contra os builds do G0 no disco
+# local: os perfis de no do fletcher-bench (branch campaign/thesis-2026-10) leem estes caminhos do
+# ambiente. Cada experimento roda com WARMUP=2 e REPEAT=$REPS; o zfp e varrido em ZFP_BOUNDS.
+FLETCHER_BENCH_BUNDLE=${FLETCHER_BENCH_BUNDLE:-$BUNDLES/fletcher-bench.bundle}
+fletcher_env() {
+  local FB="$SCRATCH/fletcher-bench"
+  [ -d "$FB/.git" ] || git clone -q "$FLETCHER_BENCH_BUNDLE" "$FB" 2>/dev/null || return 1
+  [ -x "$SCRATCH/g0/fletcher-modern/build_hip_f2/fletcher_HIP" ] || return 1
+  export FLETCHER_ROOT="$SCRATCH/g0/fletcher-modern" ARCTO_DIR="$SCRATCH/g0/arcto" ARCTO_LIBDIR="$SCRATCH/g0/arcto/build_rc/lib" WDIR="$SCRATCH/benchwork"
+  export WARMUP=2 REPEAT="$REPS"
+  echo "$FB"
+}
+fletcher_exp() { # NN-nome [ZFP_ACC]
+  local FB E="$1" ACC="${2:-}"
+  FB=$(fletcher_env) || { todo "I.5" "fletcher-bench (bundle $FLETCHER_BENCH_BUNDLE) e os binarios HIP do G0 em $SCRATCH/g0/fletcher-modern"; return 3; }
+  $DRY && { echo "  (dry) $FB/experiments/$E/run.sh $FLETCHER_NODE ZFP_ACC=${ACC:-default}"; return 0; }
+  ( cd "$FB" && env ${ACC:+ZFP_ACC=$ACC} bash "experiments/$E/run.sh" "$FLETCHER_NODE" ) || return 1
+  mkdir -p "$STAGE_DIR/${ACC:+zfp$ACC}"; cp -r "$FB/results/$FLETCHER_NODE/." "$STAGE_DIR/${ACC:+zfp$ACC}/"
 }
 stage_F1() { fletcher_exp 01-compute; }
-stage_F2() { fletcher_exp 02-io-codecs; }
-stage_F3() { fletcher_exp 03-waterfall; }
-stage_F4() { fletcher_exp 04-io-scale; }
-stage_F5() { fletcher_exp 06-zfp-quality REPEAT=1 && fletcher_exp 08-viz REPEAT=1; }
+stage_F2() { local A rc=0; for A in $ZFP_BOUNDS; do fletcher_exp 02-io-codecs "$A" || rc=$?; done; return $rc; }
+stage_F3() { local A rc=0; for A in $ZFP_BOUNDS; do fletcher_exp 03-waterfall "$A" || rc=$?; done; return $rc; }
+stage_F4() { fletcher_exp 04-io-scale "$(echo $ZFP_BOUNDS | cut -d' ' -f1)"; }
+stage_F5() { local A rc=0; for A in $ZFP_BOUNDS; do REPEAT=1 fletcher_exp 06-zfp-quality "$A" || rc=$?; done; REPEAT=1 fletcher_exp 08-viz "$(echo $ZFP_BOUNDS | cut -d' ' -f1)" || rc=$?; return $rc; }
 
-# ---------------------------------------------------------------- R: RTM (mamute)
+# ---------------------------------------------------------------- R: RTM (mamute), via rtm-run.sh
 # casos: quick 31^3x501 (20 tiros), med 89^3x601 (20), big 89^3x1501 step 1 (36; 81 GB residentes),
-# imaging 200^3x3001 step 8 (36; fonte na superficie, mute 10). stores: none | host raw/lz4/snappy/
-# cascaded/zfp{1e-4,1e-6..1e-9} | disk raw/lz4/snappy/zfp{1e-6,1e-9} | ckptr | tr. 3 x 20 tiros.
-rtm_todo() { todo "I.1/I.2/I.6/I.7 + rtm-run.sh (I.9b)" "$1"; }
-stage_R1() { rtm_todo "quick e med em host: none raw lz4 snappy cascaded zfp{1e-4,1e-6,1e-7,1e-8,1e-9} ckptr tr, 3x20 tiros (RX: med sem none)"; }
-stage_R2() { rtm_todo "med em disco local ($RTM_DISK): raw lz4 snappy zfp1e-6 zfp1e-9, 3x20 tiros"; }
-stage_R3() { rtm_todo "capacity case 81 GB: none (RESIDENT_BIG=$RESIDENT_BIG), lz4/zfp1e-6 em host, lz4/zfp em disco, 1x36"; }
-stage_R4() { [ "$RESIDENT_IMAGING" = yes ] || { log "R4: imaging so onde o residente cabe (aqui nao)"; return 0; }; rtm_todo "imaging 200^3: none lz4 zfp{1e-4,1e-6,1e-9} ckptr tr, imagem normalizada e bruta, 1x36"; }
-stage_R5() { rtm_todo "gates no pino final: stride, disco, VERIFY, produto escalar (I.7) em quick/med"; }
-stage_R6() { [ "$NODE" = mi300a ] || return 0; rtm_todo "imagem parcial a cada 6 tiros dentro do R4"; }
+# imaging 200^3x3001 step 8 (36; fonte na superficie, mute 10). 3 repeticoes do processo em quick/med.
+RTM_RUN="$HERE/rtm-run.sh"
+rtm() { # subdir caso stores place reps [shots]
+  local SUB=$1 C=$2 ST=$3 PL=$4 RP=$5 SH=${6:-}
+  run bash "$RTM_RUN" --node "$NODEP" --out "$STAGE_DIR/$SUB" --case "$C" --stores "$ST" --place "$PL" --reps "$RP" ${SH:+--shots $SH}
+}
+LOSSY="zfp1e-4 zfp1e-6 zfp1e-7 zfp1e-8 zfp1e-9"
+stage_R1() { local rc=0
+  rtm quick-host quick "none raw lz4 snappy cascaded $LOSSY ckptr tr" host 3 || rc=1
+  if [ "$GPU_MEM_GB" -ge 64 ]; then rtm med-host med "none raw lz4 snappy cascaded $LOSSY ckptr tr" host 3 || rc=1
+  else rtm med-host med "raw lz4 snappy cascaded $LOSSY tr" host 3 || rc=1; fi   # residente nao cabe
+  return $rc; }
+stage_R2() { rtm med-disk med "raw lz4 snappy zfp1e-6 zfp1e-9" disk 3; }
+stage_R3() { local rc=0
+  [ "$RESIDENT_BIG" = yes ] && { rtm big-resident big "none" host 1 || rc=1; }
+  [ "$HOST_MEM_GB" -ge 100 ] && { rtm big-host big "lz4 zfp1e-6" host 1 || rc=1; }
+  rtm big-disk big "lz4 zfp1e-6" disk 1 || rc=1; return $rc; }
+stage_R4() { [ "$RESIDENT_IMAGING" = yes ] || { log "R4: imaging so onde o residente cabe (aqui nao)"; return 0; }
+  rtm imaging imaging "none lz4 zfp1e-4 zfp1e-6 zfp1e-9 ckptr tr" host 1; }
+stage_R5() { # gates de correcao no pino final: bytes (VERIFY) em quick/med e o produto escalar (I.7)
+  local rc=0
+  run bash "$RTM_RUN" --node "$NODEP" --out "$STAGE_DIR/verify-quick" --case quick --stores "none lz4 snappy cascaded" --place host --reps 1 --verify || rc=1
+  run bash "$RTM_RUN" --node "$NODEP" --out "$STAGE_DIR/verify-quick-disk" --case quick --stores "raw lz4 zfp1e-6" --place disk --reps 1 --verify || rc=1
+  [ -f "$RESULTS_ROOT/bundles/dotp-inputs.tar" ] && { run bash "$HERE/gate-dotp.sh" --node "$NODEP" --out "$STAGE_DIR/dotp-host" --inputs "$RESULTS_ROOT/bundles/dotp-inputs.tar" --cases "none lz4 snappy cascaded zfp" --place host || rc=1; }
+  return $rc; }
+stage_R6() { [ "$NODE" = mi300a ] || return 0; todo "R6" "imagem parcial a cada 6 tiros dentro do R4 (precisa de um dump periodico da imagem no mamute)"; }
 
 # ---------------------------------------------------------------- laco principal
 FAILED=""
