@@ -3,7 +3,7 @@
 # parametrizado): modelo de tres camadas com interface inclinada e lente, fontes numa malha
 # quadrada perto da superficie, receptores em toda a superficie, Ricker, e o modeling que gera os
 # dobs. Parametros por ambiente: NX DX T DT FPEAK NSRC MUTE ILLUM FILTER STEP SRCZ RCVZ.
-#   med:     NX=89  T=0.3  DT=0.0005 NSRC=20 STEP=1        (601 niveis)
+#   med:     NX=89  T=0.3  DT=0.0005 NSRC=16 STEP=1        (601 niveis; NSRC tem de ser quadrado perfeito)
 #   big:     NX=89  T=1.2  DT=0.0008 NSRC=36 STEP=1        (1501 niveis, 81 GB residentes: capacity case)
 #   imaging: NX=200 T=2.4  DT=0.0008 NSRC=36 STEP=8 MUTE=10 SRCZ=1 (3001 niveis: imaging case)
 # Uso: rtm-inputs-big.sh <repo mamute> <binario mamute> <dir de saida>

@@ -6,7 +6,7 @@
 # primeira repeticao de cada store fica em <out>/<store>/rep1/ para o bloco Q (image_metrics.py).
 #
 # Casos (insumos: quick = rtm-inputs.sh; os outros = rtm-inputs-big.sh com os parametros abaixo):
-#   quick    31^3, 501 niveis, 20 tiros            med      89^3, 601 niveis, 20 tiros
+#   quick    31^3, 501 niveis, 20 tiros            med      89^3, 601 niveis, 16 tiros (4x4)
 #   big      89^3, 1501 niveis, 36 tiros (81 GB)   imaging  200^3, 3001 niveis, step 8, 36 tiros
 # Stores: none | raw | lz4 | snappy | cascaded | zfp<tol> (ex.: zfp1e-6) | ckptr | tr
 #   (ckptr = residente com borda aleatoria; tr = time-reversal, sem store). --place host|disk.
@@ -31,7 +31,7 @@ mkdir -p "$OUT" "$RTM_DISK"
 IN="$SCRATCH/rtm-inputs-$CASE"
 case "$CASE" in
   quick)   inSIF "export LD_LIBRARY_PATH=$AB/lib:/opt/rocm/lib; bash $HERE/rtm-inputs.sh $M $MAM $IN" ;;
-  med)     NX=89 T=0.3 DT=0.0005 NSRC=20 STEP=1 inSIF "export LD_LIBRARY_PATH=$AB/lib:/opt/rocm/lib NX=89 T=0.3 DT=0.0005 NSRC=20 STEP=1; bash $HERE/rtm-inputs-big.sh $M $MAM $IN" ;;
+  med)     inSIF "export LD_LIBRARY_PATH=$AB/lib:/opt/rocm/lib NX=89 T=0.3 DT=0.0005 NSRC=16 STEP=1; bash $HERE/rtm-inputs-big.sh $M $MAM $IN" ;;   # 16 = 4x4: a malha de fontes e quadrada
   big)     inSIF "export LD_LIBRARY_PATH=$AB/lib:/opt/rocm/lib NX=89 T=1.2 DT=0.0008 NSRC=36 STEP=1; bash $HERE/rtm-inputs-big.sh $M $MAM $IN" ;;
   imaging) inSIF "export LD_LIBRARY_PATH=$AB/lib:/opt/rocm/lib NX=200 T=2.4 DT=0.0008 NSRC=36 STEP=8 MUTE=10 SRCZ=1; bash $HERE/rtm-inputs-big.sh $M $MAM $IN" ;;
   *) echo "caso desconhecido: $CASE" >&2; exit 2 ;;
