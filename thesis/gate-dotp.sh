@@ -15,8 +15,10 @@ while [ $# -gt 0 ]; do case "$1" in
   --node) NODEP="$2"; shift 2 ;; --out) OUT="$2"; shift 2 ;; --inputs) TAR="$2"; shift 2 ;;
   --cases) CASES="$2"; shift 2 ;; --place) PLACE="$2"; shift 2 ;;
   *) echo "argumento desconhecido: $1" >&2; exit 2 ;; esac; done
+BOUNDS_ENV="${ZFP_BOUNDS:-}"   # a lista pedida na linha de comando vence a de pins.env
 # shellcheck disable=SC1090,SC1091
 source "$HERE/pins.env"; source "$HERE/nodes/$NODEP.env"; node_prelude
+[ -n "$BOUNDS_ENV" ] && ZFP_BOUNDS="$BOUNDS_ENV"
 G="$SCRATCH/g0"; M="$G/mamute"; MAM="$M/build_rc/src/interfaces/mamute"; AB="$G/arcto/build_rc"
 RUNTIME_BIN=$(command -v singularity || command -v apptainer)
 inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" "$SIF" bash -c "$1"; }
