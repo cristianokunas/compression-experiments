@@ -155,7 +155,7 @@ stage_K8() { log "K8: razao x tabela em bytes sai dos ratio_*.csv do K4 (nada a 
 FLETCHER_BENCH_BUNDLE=${FLETCHER_BENCH_BUNDLE:-$BUNDLES/fletcher-bench.bundle}
 fletcher_env() {
   local FB="$SCRATCH/fletcher-bench"
-  [ -d "$FB/.git" ] || git clone -q "$FLETCHER_BENCH_BUNDLE" "$FB" 2>/dev/null || return 1
+  [ -d "$FB/.git" ] || git clone -q -b campaign/thesis-2026-10 "$FLETCHER_BENCH_BUNDLE" "$FB" 2>/dev/null || return 1   # o bundle nao traz HEAD
   [ -x "$SCRATCH/g0/fletcher-modern/build_hip_f2/fletcher_HIP" ] || return 1
   export FLETCHER_ROOT="$SCRATCH/g0/fletcher-modern" ARCTO_DIR="$SCRATCH/g0/arcto" ARCTO_LIBDIR="$SCRATCH/g0/arcto/build_rc/lib" WDIR="$SCRATCH/benchwork"
   export WARMUP=2 REPEAT="$REPS"
