@@ -1,0 +1,7 @@
+host:    vianden-1  (2026-09-22T01:55:16+02:00)
+so:      Ubuntu 24.04.3 LTS  kernel 6.8.0-83-generic
+cpu:     Intel(R) Xeon(R) Platinum 8470  x208
+mem:     2015 GiB
+governor:powersave  smt:on
+gpu:     AMD (gfx942)  driver amdgpu 6.14.14
+result:  /home/ckunas/thesis-2026-10/vianden-mi300x/K2 em nfs:/export/home/ckunas nfs4

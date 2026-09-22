@@ -1,0 +1,40 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+[snapshot-node] escrito em /home/ckunas/thesis-2026-10/larochette-mi210/K1/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/thesis/sdrbench-work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+== ref baseline/post-hipify-2026-08 (a2902c6, baseline/post-hipify-2026-08) ==
+  [a2902c6] lz4 nyx_baryon_density rc=0
+  [a2902c6] snappy nyx_baryon_density rc=0
+  [a2902c6] cascaded nyx_baryon_density rc=0
+  [a2902c6] lz4 miranda_density rc=0
+  [a2902c6] snappy miranda_density rc=0
+  [a2902c6] cascaded miranda_density rc=0
+  [a2902c6] lz4 miranda_pressure rc=0
+  [a2902c6] snappy miranda_pressure rc=0
+  [a2902c6] cascaded miranda_pressure rc=0
+  [a2902c6] lz4 miranda_velocityx rc=0
+  [a2902c6] snappy miranda_velocityx rc=0
+  [a2902c6] cascaded miranda_velocityx rc=0
+  [a2902c6] lz4 tti_wavefield rc=0
+  [a2902c6] snappy tti_wavefield rc=0
+  [a2902c6] cascaded tti_wavefield rc=0
+== ref bench/thesis-2026-10-rc1 (39a5ee4, bench/thesis-2026-10-rc1) ==
+  [39a5ee4] lz4 nyx_baryon_density rc=0
+  [39a5ee4] snappy nyx_baryon_density rc=0
+  [39a5ee4] cascaded nyx_baryon_density rc=0
+  [39a5ee4] lz4 miranda_density rc=0
+  [39a5ee4] snappy miranda_density rc=0
+  [39a5ee4] cascaded miranda_density rc=0
+  [39a5ee4] lz4 miranda_pressure rc=0
+  [39a5ee4] snappy miranda_pressure rc=0
+  [39a5ee4] cascaded miranda_pressure rc=0
+  [39a5ee4] lz4 miranda_velocityx rc=0
+  [39a5ee4] snappy miranda_velocityx rc=0
+  [39a5ee4] cascaded miranda_velocityx rc=0
+  [39a5ee4] lz4 tti_wavefield rc=0
+  [39a5ee4] snappy tti_wavefield rc=0
+  [39a5ee4] cascaded tti_wavefield rc=0
+python3: can't open file '/home/ckunas/ce/experiments/sdrbench/summarize.py': [Errno 2] No such file or directory
+===== SDRBENCH DONE =====
+resultados: /home/ckunas/thesis-2026-10/larochette-mi210/K1 (summary.txt)
