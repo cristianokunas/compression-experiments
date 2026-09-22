@@ -48,3 +48,4 @@ results/
 # resultados fechados da campanha da tese ficam versionados (ver thesis/ARTIFACT.md)
 !thesis/results/
 !thesis/results/**
+thesis/results/**/rep1/*.bin

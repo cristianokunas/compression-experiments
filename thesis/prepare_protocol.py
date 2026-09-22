@@ -81,3 +81,46 @@ for p in sorted(glob.glob(f"{R}/*/G0/report.txt")):
         m = re.match(r"^(PASS|FAIL|SKIP) (\w+): (.*)$", line.strip())
         if m: g.append([node, m.group(2), m.group(1), m.group(3)])
 w("gates.csv", ["node", "step", "status", "detail"], g)
+
+# ---- razoes e fidelidade do kernel (CSV agregado por tag: uma linha por configuracao)
+kr = []
+for p in sorted(glob.glob(f"{R}/*/K[12]/*.csv")):
+    fn = os.path.basename(p)
+    if fn in ("perrep.csv",) or fn.startswith("ratio_"): continue
+    rel = os.path.relpath(p, R).split(os.sep); node, item = rel[0], rel[1]
+    tag = fn[:-4]; sha, codec, cfg, ds = parse_tag(tag)
+    try:
+        rows_ = list(csv.DictReader(open(p)))
+    except Exception:
+        continue
+    if not rows_: continue
+    r = rows_[0]
+    unc = r.get("Ucompressed size in bytes") or r.get("Uncompressed size in bytes") or ""
+    comp = r.get("Compressed size in bytes", ""); ratio = r.get("Compression ratio", "")
+    kr.append([node, item, sha, codec, cfg, ds, unc, comp, ratio, r.get("Max abs diff", ""), r.get("RMSE", ""), r.get("PSNR (dB)", "")])
+w("kernel_ratio.csv", "node,item,ref,codec,config,dataset,unc_bytes,comp_bytes,ratio,zfp_max_abs_err,zfp_rmse,zfp_psnr_db".split(","), kr)
+# ---- fidelidade das imagens do RTM (rep1 de cada store contra none), via image_metrics.py
+import subprocess, json
+im = []
+IM = os.path.join(HERE, "image_metrics.py")
+for base in sorted(glob.glob(f"{R}/*/R[0-9]*/*-host") + glob.glob(f"{R}/*/R[0-9]*/*-disk") + glob.glob(f"{R}/*/R[0-9]*/imaging") + glob.glob(f"{R}/*/R[0-9]*/big-*")):
+    rel = os.path.relpath(base, R).split(os.sep); node, item, sub = rel[0], rel[1], rel[2]
+    ref = os.path.join(base, "none", "rep1", "rtm_image.bin")
+    if not os.path.isfile(ref):
+        # sem residente (nao cabe): a referencia e o lz4 (bit-exato ao residente onde ambos existem)
+        ref = os.path.join(base, "lz4", "rep1", "rtm_image.bin")
+    if not os.path.isfile(ref): continue
+    refname = os.path.basename(os.path.dirname(os.path.dirname(ref)))
+    for st in sorted(os.listdir(base)):
+        img = os.path.join(base, st, "rep1", "rtm_image.bin")
+        if not os.path.isfile(img) or os.path.samefile(img, ref): continue
+        j = {}
+        try:
+            import tempfile
+            with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tf: jp = tf.name
+            subprocess.run(["python3", IM, ref, img, "--tag", st, "--json", jp], capture_output=True, text=True, timeout=900, check=True)
+            j = json.load(open(jp)); os.unlink(jp)
+        except Exception as e:
+            print(f"  image_metrics falhou em {img}: {e}", file=sys.stderr)
+        im.append([node, item, sub, refname, st, j.get("identical", ""), j.get("max_abs_err_over_range", ""), j.get("rmse_over_rms_ref", ""), j.get("psnr_db", ""), j.get("pearson", ""), j.get("ssim", "")])
+w("rtm_image_metrics.csv", "node,item,case,ref_store,store,identical,max_err_over_range,rmse_over_rms,psnr_db,pearson,ssim".split(","), im)

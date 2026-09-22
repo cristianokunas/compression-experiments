@@ -1,0 +1,5 @@
+date=2026-09-21T21:18:19-03:00
+host=sdumont2nd4010 node=mi300a gfx=gfx942
+case=quick stores=none raw lz4 snappy cascaded zfp1e-4 zfp1e-6 zfp1e-7 zfp1e-8 zfp1e-9 ckptr tr place=host reps=3 shots=all verify=0
+mamute=a54c25b arcto=bench/thesis-2026-10-rc1
+sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif disk=/tmp/cristiano.kunas/thesis/ckpt-disk
