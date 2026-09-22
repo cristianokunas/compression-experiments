@@ -39,13 +39,13 @@ GPU[2]		: VBIOS version: 113-D67301V-073
 GPU[3]		: VBIOS version: 113-D67301V-073
 ==========================================================================================
 ====================================== Temperature =======================================
-GPU[0]		: Temperature (Sensor edge) (C): 34.0
-GPU[0]		: Temperature (Sensor junction) (C): 36.0
-GPU[0]		: Temperature (Sensor memory) (C): 30.0
-GPU[0]		: Temperature (Sensor HBM 0) (C): 29.0
-GPU[0]		: Temperature (Sensor HBM 1) (C): 30.0
-GPU[0]		: Temperature (Sensor HBM 2) (C): 29.0
-GPU[0]		: Temperature (Sensor HBM 3) (C): 28.0
+GPU[0]		: Temperature (Sensor edge) (C): 32.0
+GPU[0]		: Temperature (Sensor junction) (C): 34.0
+GPU[0]		: Temperature (Sensor memory) (C): 28.0
+GPU[0]		: Temperature (Sensor HBM 0) (C): 27.0
+GPU[0]		: Temperature (Sensor HBM 1) (C): 28.0
+GPU[0]		: Temperature (Sensor HBM 2) (C): 27.0
+GPU[0]		: Temperature (Sensor HBM 3) (C): 25.0
 GPU[1]		: Temperature (Sensor edge) (C): 27.0
 GPU[1]		: Temperature (Sensor junction) (C): 30.0
 GPU[1]		: Temperature (Sensor memory) (C): 29.0
@@ -53,8 +53,8 @@ GPU[1]		: Temperature (Sensor HBM 0) (C): 27.0
 GPU[1]		: Temperature (Sensor HBM 1) (C): 28.0
 GPU[1]		: Temperature (Sensor HBM 2) (C): 26.0
 GPU[1]		: Temperature (Sensor HBM 3) (C): 29.0
-GPU[2]		: Temperature (Sensor edge) (C): 33.0
-GPU[2]		: Temperature (Sensor junction) (C): 35.0
+GPU[2]		: Temperature (Sensor edge) (C): 34.0
+GPU[2]		: Temperature (Sensor junction) (C): 36.0
 GPU[2]		: Temperature (Sensor memory) (C): 28.0
 GPU[2]		: Temperature (Sensor HBM 0) (C): 28.0
 GPU[2]		: Temperature (Sensor HBM 1) (C): 27.0
@@ -123,10 +123,10 @@ GPU[2]		: get_power_profiles, Not supported on the given system
 GPU[3]		: get_power_profiles, Not supported on the given system
 ==========================================================================================
 =================================== Power Consumption ====================================
-GPU[0]		: Average Graphics Package Power (W): 55.0
-GPU[1]		: Average Graphics Package Power (W): 41.0
-GPU[2]		: Average Graphics Package Power (W): 43.0
-GPU[3]		: Average Graphics Package Power (W): 43.0
+GPU[0]		: Average Graphics Package Power (W): 40.0
+GPU[1]		: Average Graphics Package Power (W): 42.0
+GPU[2]		: Average Graphics Package Power (W): 42.0
+GPU[3]		: Average Graphics Package Power (W): 42.0
 ==========================================================================================
 ============================== Supported clock frequencies ===============================
 GPU[0]		: 
@@ -228,18 +228,18 @@ GPU[3]		:
 ==========================================================================================
 =================================== % time GPU is busy ===================================
 GPU[0]		: GPU use (%): 0
-GPU[0]		: GFX Activity: 19733751
+GPU[0]		: GFX Activity: 21014481
 GPU[1]		: GPU use (%): 0
-GPU[1]		: GFX Activity: 5305
+GPU[1]		: GFX Activity: 6797
 GPU[2]		: GPU use (%): 0
-GPU[2]		: GFX Activity: 5508
+GPU[2]		: GFX Activity: 7071
 GPU[3]		: GPU use (%): 0
-GPU[3]		: GFX Activity: 5646
+GPU[3]		: GFX Activity: 7299
 ==========================================================================================
 =================================== Current Memory Use ===================================
 GPU[0]		: GPU Memory Allocated (VRAM%): 0
 GPU[0]		: GPU Memory Read/Write Activity (%): 0
-GPU[0]		: Memory Activity: 2833138
+GPU[0]		: Memory Activity: 3190522
 GPU[0]		: Avg. Memory Bandwidth: 0
 GPU[1]		: GPU Memory Allocated (VRAM%): 0
 GPU[1]		: GPU Memory Read/Write Activity (%): 0
@@ -435,14 +435,14 @@ WARNING: GPU[3]	: Voltage curve Points unsupported.
 ================================== Voltage Curve Points ==================================
 ==========================================================================================
 ==================================== Consumed Energy =====================================
-GPU[0]		: Energy counter: 66452247007
-GPU[0]		: Accumulated Energy (uJ): 1016719391881.86
-GPU[1]		: Energy counter: 66810217564
-GPU[1]		: Accumulated Energy (uJ): 1022196341472.24
-GPU[2]		: Energy counter: 67908801962
-GPU[2]		: Accumulated Energy (uJ): 1039004682971.18
-GPU[3]		: Energy counter: 67871710981
-GPU[3]		: Accumulated Energy (uJ): 1038437190954.8
+GPU[0]		: Energy counter: 70308355449
+GPU[0]		: Accumulated Energy (uJ): 1075717851779.95
+GPU[1]		: Energy counter: 70635605616
+GPU[1]		: Accumulated Energy (uJ): 1080724779397.47
+GPU[2]		: Energy counter: 71800744618
+GPU[2]		: Accumulated Energy (uJ): 1098551406350.31
+GPU[3]		: Energy counter: 71762245899
+GPU[3]		: Accumulated Energy (uJ): 1097962375942.26
 ==========================================================================================
 =============================== Current Compute Partition ================================
 GPU[0]		: Not supported on the given system
@@ -458,19 +458,19 @@ GPU[3]		: Not supported on the given system
 ==========================================================================================
 ====================================== GPU Metrics =======================================
 GPU[0]		: Metric Version and Size (Bytes): 1.3 120
-GPU[0]		: temperature_edge (C): 34
-GPU[0]		: temperature_hotspot (C): 36
-GPU[0]		: temperature_mem (C): 30
-GPU[0]		: temperature_vrgfx (C): 32
-GPU[0]		: temperature_vrsoc (C): 32
-GPU[0]		: temperature_vrmem (C): 33
+GPU[0]		: temperature_edge (C): 32
+GPU[0]		: temperature_hotspot (C): 34
+GPU[0]		: temperature_mem (C): 28
+GPU[0]		: temperature_vrgfx (C): 30
+GPU[0]		: temperature_vrsoc (C): 31
+GPU[0]		: temperature_vrmem (C): 32
 GPU[0]		: average_gfx_activity (%): 0
 GPU[0]		: average_umc_activity (%): 0
 GPU[0]		: average_mm_activity (%): N/A
-GPU[0]		: average_socket_power (W): 55
-GPU[0]		: energy_accumulator (15.259uJ (2^-16)): 66452252357
-GPU[0]		: system_clock_counter (ns): 24220061300863
-GPU[0]		: average_gfxclk_frequency (MHz): 796
+GPU[0]		: average_socket_power (W): 40
+GPU[0]		: energy_accumulator (15.259uJ (2^-16)): 70308358117
+GPU[0]		: system_clock_counter (ns): 25606757554431
+GPU[0]		: average_gfxclk_frequency (MHz): 797
 GPU[0]		: average_socclk_frequency (MHz): 999
 GPU[0]		: average_uclk_frequency (MHz): 1599
 GPU[0]		: average_vclk0_frequency (MHz): 0
@@ -488,10 +488,10 @@ GPU[0]		: throttle_status: 0
 GPU[0]		: current_fan_speed (rpm): 0
 GPU[0]		: pcie_link_width (Lanes): 16
 GPU[0]		: pcie_link_speed (0.1 GT/s): 160
-GPU[0]		: gfx_activity_acc (%): 19733751
-GPU[0]		: mem_activity_acc (%): 2833138
-GPU[0]		: temperature_hbm (C): [29, 30, 29, 28]
-GPU[0]		: firmware_timestamp (10ns resolution): 24305916727560
+GPU[0]		: gfx_activity_acc (%): 21014481
+GPU[0]		: mem_activity_acc (%): 3190522
+GPU[0]		: temperature_hbm (C): [27, 28, 26, 25]
+GPU[0]		: firmware_timestamp (10ns resolution): 25692602935560
 GPU[0]		: voltage_soc (mV): N/A
 GPU[0]		: voltage_gfx (mV): N/A
 GPU[0]		: voltage_mem (mV): N/A
@@ -600,18 +600,18 @@ GPU[0] XCP[7]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/
 ==========================================================================================
 GPU[1]		: Metric Version and Size (Bytes): 1.3 120
 GPU[1]		: temperature_edge (C): 27
-GPU[1]		: temperature_hotspot (C): 29
+GPU[1]		: temperature_hotspot (C): 30
 GPU[1]		: temperature_mem (C): 29
-GPU[1]		: temperature_vrgfx (C): 31
+GPU[1]		: temperature_vrgfx (C): 30
 GPU[1]		: temperature_vrsoc (C): 32
-GPU[1]		: temperature_vrmem (C): 30
+GPU[1]		: temperature_vrmem (C): 31
 GPU[1]		: average_gfx_activity (%): 0
 GPU[1]		: average_umc_activity (%): 0
 GPU[1]		: average_mm_activity (%): N/A
-GPU[1]		: average_socket_power (W): 41
-GPU[1]		: energy_accumulator (15.259uJ (2^-16)): 66810233849
-GPU[1]		: system_clock_counter (ns): 24220066195449
-GPU[1]		: average_gfxclk_frequency (MHz): 793
+GPU[1]		: average_socket_power (W): 42
+GPU[1]		: energy_accumulator (15.259uJ (2^-16)): 70635616755
+GPU[1]		: system_clock_counter (ns): 25606760506559
+GPU[1]		: average_gfxclk_frequency (MHz): 792
 GPU[1]		: average_socclk_frequency (MHz): 999
 GPU[1]		: average_uclk_frequency (MHz): 1599
 GPU[1]		: average_vclk0_frequency (MHz): 0
@@ -629,10 +629,10 @@ GPU[1]		: throttle_status: 0
 GPU[1]		: current_fan_speed (rpm): 0
 GPU[1]		: pcie_link_width (Lanes): 16
 GPU[1]		: pcie_link_speed (0.1 GT/s): 160
-GPU[1]		: gfx_activity_acc (%): 5305
+GPU[1]		: gfx_activity_acc (%): 6797
 GPU[1]		: mem_activity_acc (%): 0
-GPU[1]		: temperature_hbm (C): [27, 28, 26, 29]
-GPU[1]		: firmware_timestamp (10ns resolution): 24306084369280
+GPU[1]		: temperature_hbm (C): [27, 27, 26, 29]
+GPU[1]		: firmware_timestamp (10ns resolution): 25692777939840
 GPU[1]		: voltage_soc (mV): N/A
 GPU[1]		: voltage_gfx (mV): N/A
 GPU[1]		: voltage_mem (mV): N/A
@@ -749,12 +749,12 @@ GPU[2]		: temperature_vrmem (C): 32
 GPU[2]		: average_gfx_activity (%): 0
 GPU[2]		: average_umc_activity (%): 0
 GPU[2]		: average_mm_activity (%): N/A
-GPU[2]		: average_socket_power (W): 43
-GPU[2]		: energy_accumulator (15.259uJ (2^-16)): 67908832992
-GPU[2]		: system_clock_counter (ns): 24220071280392
+GPU[2]		: average_socket_power (W): 42
+GPU[2]		: energy_accumulator (15.259uJ (2^-16)): 71800764204
+GPU[2]		: system_clock_counter (ns): 25606763541231
 GPU[2]		: average_gfxclk_frequency (MHz): 803
 GPU[2]		: average_socclk_frequency (MHz): 999
-GPU[2]		: average_uclk_frequency (MHz): 1598
+GPU[2]		: average_uclk_frequency (MHz): 1599
 GPU[2]		: average_vclk0_frequency (MHz): 0
 GPU[2]		: average_dclk0_frequency (MHz): 0
 GPU[2]		: average_vclk1_frequency (MHz): N/A
@@ -770,10 +770,10 @@ GPU[2]		: throttle_status: 0
 GPU[2]		: current_fan_speed (rpm): 0
 GPU[2]		: pcie_link_width (Lanes): 16
 GPU[2]		: pcie_link_speed (0.1 GT/s): 160
-GPU[2]		: gfx_activity_acc (%): 5508
+GPU[2]		: gfx_activity_acc (%): 7071
 GPU[2]		: mem_activity_acc (%): 0
-GPU[2]		: temperature_hbm (C): [28, 27, 27, 28]
-GPU[2]		: firmware_timestamp (10ns resolution): 24306103696080
+GPU[2]		: temperature_hbm (C): [28, 27, 27, 27]
+GPU[2]		: firmware_timestamp (10ns resolution): 25692796018000
 GPU[2]		: voltage_soc (mV): N/A
 GPU[2]		: voltage_gfx (mV): N/A
 GPU[2]		: voltage_mem (mV): N/A
@@ -882,7 +882,7 @@ GPU[2] XCP[7]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/
 ==========================================================================================
 GPU[3]		: Metric Version and Size (Bytes): 1.3 120
 GPU[3]		: temperature_edge (C): 31
-GPU[3]		: temperature_hotspot (C): 38
+GPU[3]		: temperature_hotspot (C): 37
 GPU[3]		: temperature_mem (C): 29
 GPU[3]		: temperature_vrgfx (C): 31
 GPU[3]		: temperature_vrsoc (C): 32
@@ -890,10 +890,10 @@ GPU[3]		: temperature_vrmem (C): 32
 GPU[3]		: average_gfx_activity (%): 0
 GPU[3]		: average_umc_activity (%): 0
 GPU[3]		: average_mm_activity (%): N/A
-GPU[3]		: average_socket_power (W): 43
-GPU[3]		: energy_accumulator (15.259uJ (2^-16)): 67871756141
-GPU[3]		: system_clock_counter (ns): 24220076232147
-GPU[3]		: average_gfxclk_frequency (MHz): 792
+GPU[3]		: average_socket_power (W): 42
+GPU[3]		: energy_accumulator (15.259uJ (2^-16)): 71762271068
+GPU[3]		: system_clock_counter (ns): 25606766275240
+GPU[3]		: average_gfxclk_frequency (MHz): 793
 GPU[3]		: average_socclk_frequency (MHz): 999
 GPU[3]		: average_uclk_frequency (MHz): 1599
 GPU[3]		: average_vclk0_frequency (MHz): 0
@@ -911,10 +911,10 @@ GPU[3]		: throttle_status: 0
 GPU[3]		: current_fan_speed (rpm): 0
 GPU[3]		: pcie_link_width (Lanes): 16
 GPU[3]		: pcie_link_speed (0.1 GT/s): 160
-GPU[3]		: gfx_activity_acc (%): 5646
+GPU[3]		: gfx_activity_acc (%): 7299
 GPU[3]		: mem_activity_acc (%): 0
-GPU[3]		: temperature_hbm (C): [29, 26, 28, 28]
-GPU[3]		: firmware_timestamp (10ns resolution): 24306202523160
+GPU[3]		: temperature_hbm (C): [29, 25, 28, 28]
+GPU[3]		: firmware_timestamp (10ns resolution): 25692897964480
 GPU[3]		: voltage_soc (mV): N/A
 GPU[3]		: voltage_gfx (mV): N/A
 GPU[3]		: voltage_mem (mV): N/A
