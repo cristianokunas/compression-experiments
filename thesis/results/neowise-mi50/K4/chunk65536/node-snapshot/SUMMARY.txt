@@ -1,0 +1,7 @@
+host:    neowise-3  (2026-09-29T04:39:21+02:00)
+so:      Ubuntu 24.04.3 LTS  kernel 6.8.0-83-generic
+cpu:     AMD EPYC 7642 48-Core Processor  x96
+mem:     504 GiB
+governor:schedutil  smt:on
+gpu:     AMD (gfx906)  driver amdgpu 6.14.14
+result:  /home/ckunas/thesis-2026-10/neowise-mi50/K4/chunk65536 em nfs:/export/home/ckunas nfs

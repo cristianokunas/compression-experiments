@@ -1,0 +1,108 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+HIP OK 20
+[snapshot-node] escrito em /home/ckunas/thesis-2026-10/neowise-mi50/K4/chunk65536/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/thesis/K4-work-c65536/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[05:05:57 neowise-mi50] K4 ht=16384 chunk=65536: 30 runs
+[05:08:49 neowise-mi50] K4 ht=8192 chunk=65536: 30 runs
+[05:11:38 neowise-mi50] K4 ht=4096 chunk=65536: 30 runs
+[05:14:26 neowise-mi50] K4 ht=2048 chunk=65536: 30 runs
+[05:17:14 neowise-mi50] K4 ht=1024 chunk=65536: 30 runs
+[05:20:02 neowise-mi50] K4 ht=512 chunk=65536: 30 runs
+[05:22:50 neowise-mi50] K4 ht=256 chunk=65536: 30 runs
+[05:25:38 neowise-mi50] K4 ht=128 chunk=65536: 30 runs
+[05:28:26 neowise-mi50] K4 ht=64 chunk=65536: 30 runs
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+HIP OK 20
+[snapshot-node] escrito em /home/ckunas/thesis-2026-10/neowise-mi50/K4/chunk8192/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/thesis/K4-work-c8192/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[05:59:24 neowise-mi50] K4 ht=16384 chunk=8192: 30 runs
+[06:05:01 neowise-mi50] K4 ht=8192 chunk=8192: 30 runs
+[06:10:36 neowise-mi50] K4 ht=4096 chunk=8192: 30 runs
+[06:16:10 neowise-mi50] K4 ht=2048 chunk=8192: 30 runs
+[06:21:44 neowise-mi50] K4 ht=1024 chunk=8192: 30 runs
+[06:27:18 neowise-mi50] K4 ht=512 chunk=8192: 30 runs
+[06:32:53 neowise-mi50] K4 ht=256 chunk=8192: 30 runs
+[06:38:26 neowise-mi50] K4 ht=128 chunk=8192: 30 runs
+[06:44:01 neowise-mi50] K4 ht=64 chunk=8192: 30 runs
