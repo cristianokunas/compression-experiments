@@ -1,0 +1,11 @@
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+W20260929 06:34:15.952895 139111325515648 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.133224 sec
+W20260929 06:34:15.953673 139111325515648 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_61a3e6c/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.000000 sec
+W20260929 06:34:16.021752 139111325515648 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,68.157440,1040,65.536000,65.536000,68157440,68425760,1.00,3.51,67.49,19.405,1.010,13.311,13.363,46.079,0.018658,0.0000,0.0000,0.0000,0.0000
+W20260929 06:34:16.577104 139111325515648 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_61a3e6c/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.623432 sec
+E20260929 06:34:16.587310 139111325515648 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/larochette-mi210/K7/61a3e6c/TCC_HIT_sum/pmc_kernel_trace.csv
+E20260929 06:34:16.602368 139111325515648 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/larochette-mi210/K7/61a3e6c/TCC_HIT_sum/pmc_counter_collection.csv
+E20260929 06:34:16.611903 139111325515648 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/larochette-mi210/K7/61a3e6c/TCC_HIT_sum/pmc_agent_info.csv
+W20260929 06:34:16.615730 139111325515648 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.036337 sec
