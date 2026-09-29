@@ -66,6 +66,11 @@ stage_begin() { # nome
   STAGE_DIR="$RESULTS_ROOT/$NODE/$1"
   if [ -f "$STAGE_DIR/.done" ] && ! $FORCE; then log "$1 ja feito ($(cat "$STAGE_DIR/.done")); --force para refazer"; return 1; fi
   log "== $1 comeca =="; $DRY || mkdir -p "$STAGE_DIR"
+  if $FORCE && ! $DRY; then   # os benchmarks fazem append no perrep.csv: rotacionar o antigo em vez de misturar corridas
+    local OLD; for OLD in "$STAGE_DIR"/perrep.csv "$STAGE_DIR"/*/perrep.csv; do
+      [ -f "$OLD" ] && { mv "$OLD" "${OLD%.csv}.prev-$(date +%Y%m%d-%H%M).csv"; log "$1: perrep.csv anterior rotacionado ($OLD)"; }
+    done; rm -f "$STAGE_DIR/.done"
+  fi
   $DRY || { echo "date=$(date -Is)"; echo "host=$(hostname)"; echo "node=$NODE gfx=$GFX"; echo "sif=$SIF"
     echo "stage=$1"; echo "reps=$REPS warmup=$WARMUP"; echo "arcto_rc=$ARCTO_RC_TAG mamute=$MAMUTE_PIN fletcher=$FLETCHER_PIN"
     echo "driver=$(git -C "$CE" rev-parse --short HEAD 2>/dev/null || echo unknown)"

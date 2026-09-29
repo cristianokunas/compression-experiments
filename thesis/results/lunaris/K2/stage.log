@@ -54,3 +54,66 @@
 python3: can't open file '/ssd/cakunas/ce/experiments/sdrbench/summarize.py': [Errno 2] No such file or directory
 ===== SDRBENCH DONE =====
 resultados: /ssd/cakunas/thesis-2026-10/lunaris/K2 (summary.txt)
+  (dry) bash /ssd/cakunas/ce/experiments/sdrbench/sdrbench-run.sh --sif /ssd/cakunas/images/arcto_toolchain_rocm701.sif --source /ssd/cakunas/thesis-2026-10/bundles/arcto-thesis.bundle --data /ssd/cakunas/sdrbench/data --out /ssd/cakunas/thesis-2026-10/lunaris/K2 --work /ssd/cakunas/thesis/sdrbench-work --refs baseline/post-hipify-2026-08-perrep bench/thesis-2026-10-rc1 --reps 30
+[snapshot-node] escrito em /ssd/cakunas/thesis-2026-10/lunaris/K2/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+error: pathspec 'baseline/post-hipify-2026-08-perrep' did not match any file(s) known to git
+checkout falhou: baseline/post-hipify-2026-08-perrep
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+[snapshot-node] escrito em /ssd/cakunas/thesis-2026-10/lunaris/K2/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/ssd/cakunas/thesis/sdrbench-work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+== ref baseline/post-hipify-2026-08-perrep (c8bee3f, baseline/post-hipify-2026-08-perrep) ==
+  [c8bee3f] zfp-abs1e-6 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-7 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-8 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-9 nyx_baryon_density rc=0
+  [c8bee3f] zfp-rate16 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-6 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-7 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-8 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-9 miranda_density rc=0
+  [c8bee3f] zfp-rate16 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-6 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-7 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-8 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-9 miranda_pressure rc=0
+  [c8bee3f] zfp-rate16 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-6 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-7 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-8 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-9 miranda_velocityx rc=0
+  [c8bee3f] zfp-rate16 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-6 tti_wavefield rc=0
+  [c8bee3f] zfp-abs1e-7 tti_wavefield rc=0
+  [c8bee3f] zfp-abs1e-8 tti_wavefield rc=0
+  [c8bee3f] zfp-abs1e-9 tti_wavefield rc=0
+  [c8bee3f] zfp-rate16 tti_wavefield rc=0
+== ref bench/thesis-2026-10-rc1 (39a5ee4, bench/thesis-2026-10-rc1) ==
+  [39a5ee4] zfp-abs1e-6 nyx_baryon_density rc=0
+  [39a5ee4] zfp-abs1e-7 nyx_baryon_density rc=0
+  [39a5ee4] zfp-abs1e-8 nyx_baryon_density rc=0
+  [39a5ee4] zfp-abs1e-9 nyx_baryon_density rc=0
+  [39a5ee4] zfp-rate16 nyx_baryon_density rc=0
+  [39a5ee4] zfp-abs1e-6 miranda_density rc=0
+  [39a5ee4] zfp-abs1e-7 miranda_density rc=0
+  [39a5ee4] zfp-abs1e-8 miranda_density rc=0
+  [39a5ee4] zfp-abs1e-9 miranda_density rc=0
+  [39a5ee4] zfp-rate16 miranda_density rc=0
+  [39a5ee4] zfp-abs1e-6 miranda_pressure rc=0
+  [39a5ee4] zfp-abs1e-7 miranda_pressure rc=0
+  [39a5ee4] zfp-abs1e-8 miranda_pressure rc=0
+  [39a5ee4] zfp-abs1e-9 miranda_pressure rc=0
+  [39a5ee4] zfp-rate16 miranda_pressure rc=0
+  [39a5ee4] zfp-abs1e-6 miranda_velocityx rc=0
+  [39a5ee4] zfp-abs1e-7 miranda_velocityx rc=0
+  [39a5ee4] zfp-abs1e-8 miranda_velocityx rc=0
+  [39a5ee4] zfp-abs1e-9 miranda_velocityx rc=0
+  [39a5ee4] zfp-rate16 miranda_velocityx rc=0
+  [39a5ee4] zfp-abs1e-6 tti_wavefield rc=0
+  [39a5ee4] zfp-abs1e-7 tti_wavefield rc=0
+  [39a5ee4] zfp-abs1e-8 tti_wavefield rc=0
+  [39a5ee4] zfp-abs1e-9 tti_wavefield rc=0
+  [39a5ee4] zfp-rate16 tti_wavefield rc=0
+===== SDRBENCH DONE =====
+resultados: /ssd/cakunas/thesis-2026-10/lunaris/K2 (summary.txt)

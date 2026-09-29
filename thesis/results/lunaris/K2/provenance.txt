@@ -1,9 +1,9 @@
-date=2026-09-21T20:50:46-03:00
+date=2026-09-28T22:38:46-03:00
 host=lunaris
 gfx=gfx1100
 sif=/ssd/cakunas/images/arcto_toolchain_rocm701.sif
 rocm=7.0.1
-refs=baseline/post-hipify-2026-08 bench/thesis-2026-10-rc1
+refs=baseline/post-hipify-2026-08-perrep bench/thesis-2026-10-rc1
 reps=30
 manifest_sha=f878d1f73c6e1da06780cd8d2d879ca01c2e29be6ec67bdd5cc9562d6c2f13e8
 HIP_VISIBLE_DEVICES=0
