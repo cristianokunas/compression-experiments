@@ -1,0 +1,19 @@
+Linux neowise-3 6.8.0-83-generic #83-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  5 21:46:54 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-83-generic root=UUID=52c5e9ab-3b60-4da3-8f08-15ac11bd0f7d ro console=tty0 console=ttyS0,115200 modprobe.blacklist=nouveau
+
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.5) 2.39

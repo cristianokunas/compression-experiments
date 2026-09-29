@@ -1,0 +1,11 @@
+smt: on
+boost: 1 no_turbo: 
+policy0: governor=schedutil cur=1500000 min=1500000 max=2300000
+policy1: governor=schedutil cur=1500000 min=1500000 max=2300000
+policy10: governor=schedutil cur=1494631 min=1500000 max=2300000
+policy11: governor=schedutil cur=1500650 min=1500000 max=2300000
+policy12: governor=schedutil cur=1500000 min=1500000 max=2300000
+policy13: governor=schedutil cur=1500000 min=1500000 max=2300000
+policy14: governor=schedutil cur=1500000 min=1500000 max=2300000
+policy15: governor=schedutil cur=1500000 min=1500000 max=2300000
+(politicas: 96)
