@@ -1,0 +1,4 @@
+date=2026-09-28T23:28:05-03:00
+host=lunaris node=lunaris gfx=gfx1100
+refs=bench/thesis-2026-10-rc1 reps=30 sizes_mb=10 100 1024 4096
+sif=/ssd/cakunas/images/arcto_toolchain_rocm701.sif

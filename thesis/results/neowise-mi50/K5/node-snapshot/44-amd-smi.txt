@@ -1,0 +1,2 @@
+RuntimeError: WARNING: User is missing the following required groups: render, video. Please add user to these groups.
+amd-smi ausente
