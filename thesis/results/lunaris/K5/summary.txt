@@ -1,0 +1,20 @@
+== vazao de compressao (mediana [Q1-Q3]) ==
+  8c9d684                  7.31 GB/s  [7.30 - 7.34]  n=30
+  61a3e6c                 16.27 GB/s  [16.25 - 16.33]  n=30  2.226x vs anterior
+  998ea9a                 35.11 GB/s  [34.34 - 35.49]  n=30  2.157x vs anterior
+  5658ba5                 32.55 GB/s  [31.75 - 32.90]  n=30  0.927x vs anterior
+  a1c1328                 35.50 GB/s  [35.06 - 35.96]  n=30  1.091x vs anterior
+  33b3909                 32.27 GB/s  [31.61 - 32.71]  n=30  0.909x vs anterior
+  5c60be3                 35.67 GB/s  [34.77 - 35.98]  n=30  1.105x vs anterior
+  ganho total 5c60be3 / 8c9d684: 4.88x
+
+== portao: bytes exatos por arquivo da escada ==
+  !! synth_binary_1mb             8c9d684=20921225 61a3e6c=20922785 998ea9a=20922785 5658ba5=20922785 a1c1328=20922785 33b3909=20922785 5c60be3=20922785
+     synth_random_1mb             8c9d684=68425760 61a3e6c=68425760 998ea9a=68425760 5658ba5=68425760 a1c1328=68425760 33b3909=68425760 5c60be3=68425760
+     synth_zeros_1mb              8c9d684=277680 61a3e6c=277680 998ea9a=277680 5658ba5=277680 a1c1328=277680 33b3909=277680 5c60be3=277680
+  !! tti_64x64x64_mid             8c9d684=68414905 61a3e6c=68425565 998ea9a=68425565 5658ba5=68425565 a1c1328=68425565 33b3909=68425565 5c60be3=68425565
+     tti_rsf_64x64x64_t000        8c9d684=277680 61a3e6c=277680 998ea9a=277680 5658ba5=277680 a1c1328=277680 33b3909=277680 5c60be3=277680
+  !! tti_rsf_64x64x64_t050        8c9d684=68425565 61a3e6c=68425760 998ea9a=68425760 5658ba5=68425760 a1c1328=68425760 33b3909=68425760 5c60be3=68425760
+
+('!!' = bytes mudaram entre commits: compare com a linha de base da
+ tentativa antes de aceitar; mudanca de razao e o sinal de falha silenciosa)
