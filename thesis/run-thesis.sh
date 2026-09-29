@@ -100,9 +100,10 @@ stage_K4() { # varredura da tabela: f3e70b7 + knob, 9 tamanhos x 2 chunks, t050 
   # desse commit nao tem per-rep, entao cada repeticao e um processo (como no htsweep de 14/09)
   local C W B i N R rc=0
   for C in 65536 8192; do
+    W="$SCRATCH/K4-work-c$C/arcto"   # builds no disco local (a home NFS/Lustre e 5 a 7x mais lenta)
     run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-hashtable.txt" \
-      --out "$STAGE_DIR/chunk$C" --reps 1 --chunk "$C" --dup 512 --input tests/data/tti_rsf_64x64x64_t050.bin || true
-    W="$STAGE_DIR/chunk$C/work/arcto"; i=0
+      --out "$STAGE_DIR/chunk$C" --work "$SCRATCH/K4-work-c$C" --reps 1 --chunk "$C" --dup 512 --input tests/data/tti_rsf_64x64x64_t050.bin || true
+    i=0
     for N in 16384 8192 4096 2048 1024 512 256 128 64; do
       i=$((i+1)); B=build_f3e70b7; [ $i -gt 1 ] && B=build_f3e70b7_v$i
       $DRY && { echo "  (dry) 30x $B chunk $C -> $STAGE_DIR/runs/ht${N}_c${C}_r*.csv"; continue; }
@@ -120,16 +121,16 @@ stage_K4() { # varredura da tabela: f3e70b7 + knob, 9 tamanhos x 2 chunks, t050 
 }
 stage_K5() { # linhagem S0..S4 + tip + agregado, portao de bytes + 30 reps (tambem e o I.10)
   run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-lineage.txt" \
-    --out "$STAGE_DIR" --reps "$REPS" --chunk 65536 --dup 512 --input tests/data/tti_rsf_64x64x64_t050.bin
+    --out "$STAGE_DIR" --work "$SCRATCH/K5-work" --reps "$REPS" --chunk 65536 --dup 512 --input tests/data/tti_rsf_64x64x64_t050.bin
 }
 stage_K6() { # regime pequeno (dup 16) na linhagem, 10 reps
   run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-lineage.txt" \
-    --out "$STAGE_DIR" --reps 10 --chunk 65536 --dup 16 --input tests/data/tti_rsf_64x64x64_t050.bin
+    --out "$STAGE_DIR" --work "$SCRATCH/K5-work" --reps 10 --chunk 65536 --dup 16 --input tests/data/tti_rsf_64x64x64_t050.bin
 }
 stage_K7() { # contadores nos 4 estados (E18): TCP, TCC, SQ, GRBM (+ SQ_INSTS para roofline)
   [ "$PMC" = no ] && { log "K7: sem contadores neste no"; return 0; }
-  local W="$RESULTS_ROOT/$NODE/K5/work/arcto" S G B rc=0
-  [ -d "$W" ] || W="$STAGE_DIR/work/arcto"
+  local W="$SCRATCH/K5-work/arcto" S G B rc=0
+  [ -d "$W" ] || W="$RESULTS_ROOT/$NODE/K5/work/arcto"; [ -d "$W" ] || W="$STAGE_DIR/work/arcto"
   local GROUPS_ALL="TCP_TOTAL_CACHE_ACCESSES_sum,TCP_TCC_READ_REQ_sum TCC_HIT_sum,TCC_MISS_sum SQ_WAVES,SQ_BUSY_CYCLES GRBM_COUNT,GRBM_GUI_ACTIVE SQ_INSTS_VALU,SQ_INSTS_LDS,SQ_INSTS_VMEM_RD,SQ_INSTS_VMEM_WR"
   [ "$PMC" = sq ] && GROUPS_ALL="SQ_WAVES,SQ_BUSY_CYCLES SQ_INSTS_VALU,SQ_INSTS_LDS,SQ_INSTS_VMEM_RD,SQ_INSTS_VMEM_WR"
   for S in 1cea1b3 4d49ad2 46eac67 35a6442; do

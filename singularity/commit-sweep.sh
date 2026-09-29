@@ -21,6 +21,9 @@
 #                      lines starting with # are ignored; the SAME ref may
 #                      appear on several lines with different flags (variants)
 #   --out DIR          results root (default: ./sweep_<host>_<timestamp>)
+#   --work DIR         clone and build dir (default: <out>/work); put it on a
+#                      local disk when --out is on NFS/Lustre (builds there are
+#                      5 to 7x slower)
 #   --reps N           timed repetitions per commit (default 30)
 #   --chunk BYTES      chunk size (default 65536)
 #   --input REL        throughput input, path relative to the repo
@@ -49,6 +52,7 @@ while [ $# -gt 0 ]; do
     --source) SRC="$2"; shift 2 ;;
     --commits) COMMITS="$2"; shift 2 ;;
     --out) OUTDIR="$2"; shift 2 ;;
+    --work) WORKDIR="$2"; shift 2 ;;
     --reps) REPS="$2"; shift 2 ;;
     --chunk) CHUNK="$2"; shift 2 ;;
     --input) INPUT_REL="$2"; shift 2 ;;
@@ -77,7 +81,7 @@ fi
 export HIP_VISIBLE_DEVICES=${HIP_VISIBLE_DEVICES:-0}
 
 OUTDIR=${OUTDIR:-"$PWD/sweep_$(hostname -s)_$(date +%Y%m%d_%H%M%S)"}
-WORK="$OUTDIR/work"
+WORK="${WORKDIR:-$OUTDIR/work}"
 mkdir -p "$OUTDIR" "$WORK"
 # no modo nativo o toolchain do host responde; ROCM_PATH aponta a instalacao
 # (module load rocm costuma exportar; /opt/rocm e o default dos pacotes)
