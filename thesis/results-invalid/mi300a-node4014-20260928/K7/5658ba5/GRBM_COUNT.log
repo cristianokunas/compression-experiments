@@ -1,0 +1,10 @@
+W20260928 23:28:51.029835 140041841098624 simple_timer.cpp:55] [rocprofv3] tool initialization ::     1.123677 sec
+W20260928 23:28:51.036916 140041841098624 simple_timer.cpp:55] [rocprofv3] '/petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K5/work/arcto/build_5658ba5/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.000002 sec
+W20260928 23:28:51.622388 140041841098624 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,68.157440,1040,65.536000,65.536000,68157440,68425760,1.00,13.31,60.47,5.123,1.127,61.104,61.345,127.572,0.004926,0.0000,0.0000,0.0000,0.0000
+W20260928 23:28:54.496496 140041841098624 simple_timer.cpp:55] [rocprofv3] '/petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K5/work/arcto/build_5658ba5/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     3.459582 sec
+E20260928 23:28:54.608120 140041841098624 output_stream.cpp:111] Opened result file: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K7/5658ba5/GRBM_COUNT/pmc_kernel_trace.csv
+E20260928 23:28:54.726347 140041841098624 output_stream.cpp:111] Opened result file: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K7/5658ba5/GRBM_COUNT/pmc_counter_collection.csv
+E20260928 23:28:54.750057 140041841098624 output_stream.cpp:111] Opened result file: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K7/5658ba5/GRBM_COUNT/pmc_agent_info.csv
+W20260928 23:28:54.812271 140041841098624 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.302723 sec
