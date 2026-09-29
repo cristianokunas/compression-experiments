@@ -1,0 +1,2 @@
+model name	: Intel(R) Xeon(R) Platinum 8470
+208
