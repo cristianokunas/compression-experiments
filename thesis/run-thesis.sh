@@ -127,13 +127,13 @@ stage_K6() { # regime pequeno (dup 16) na linhagem, 10 reps
   run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-lineage.txt" \
     --out "$STAGE_DIR" --work "$SCRATCH/K5-work" --reps 10 --chunk 65536 --dup 16 --input tests/data/tti_rsf_64x64x64_t050.bin
 }
-stage_K7() { # contadores nos 4 estados (E18): TCP, TCC, SQ, GRBM (+ SQ_INSTS para roofline)
+stage_K7() { # contadores nos 4 estados S0, S1, S3, S4 (E18): TCP, TCC, SQ, GRBM (+ SQ_INSTS para roofline)
   [ "$PMC" = no ] && { log "K7: sem contadores neste no"; return 0; }
   local W="$SCRATCH/K5-work/arcto" S G B rc=0
   [ -d "$W" ] || W="$RESULTS_ROOT/$NODE/K5/work/arcto"; [ -d "$W" ] || W="$STAGE_DIR/work/arcto"
   local GROUPS_ALL="TCP_TOTAL_CACHE_ACCESSES_sum,TCP_TCC_READ_REQ_sum TCC_HIT_sum,TCC_MISS_sum SQ_WAVES,SQ_BUSY_CYCLES GRBM_COUNT,GRBM_GUI_ACTIVE SQ_INSTS_VALU,SQ_INSTS_LDS,SQ_INSTS_VMEM_RD,SQ_INSTS_VMEM_WR"
   [ "$PMC" = sq ] && GROUPS_ALL="SQ_WAVES,SQ_BUSY_CYCLES SQ_INSTS_VALU,SQ_INSTS_LDS,SQ_INSTS_VMEM_RD,SQ_INSTS_VMEM_WR"
-  for S in 1cea1b3 4d49ad2 46eac67 35a6442; do
+  for S in 8c9d684 61a3e6c 5658ba5 a1c1328; do   # S0, S1, S3, S4 da linhagem (tags ladder-thesis-*), os builds do K5
     B="$W/build_$S"
     for G in $GROUPS_ALL; do
       $DRY && { echo "  (dry) rocprofv3 --pmc ${G//,/ } $S"; continue; }
