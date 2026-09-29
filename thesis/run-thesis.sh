@@ -152,6 +152,11 @@ stage_K7() { # contadores nos 4 estados S0, S1, S3, S4 (E18): TCP, TCC, SQ, GRBM
   done
   return $rc
 }
+stage_K9() { # linhagem do Cascaded: ramo opt/cascaded-2026-08 (base 777135f, 17 commits de codigo) + agregado, 30 reps, TTI denso
+  run bash "$COMMIT_SWEEP" --sif "$SIF" --source "$ARCTO_BUNDLE" --commits "$HERE/commits-cascaded.txt" \
+    --bench benchmark_cascaded_chunked --out "$STAGE_DIR" --work "$SCRATCH/K9-work" --reps "$REPS" --chunk 65536 --dup 512 \
+    --input tests/data/tti_rsf_64x64x64_t050.bin
+}
 stage_K8() { log "K8: razao x tabela em bytes sai dos ratio_*.csv do K4 (nada a rodar)"; return 0; }
 
 # ---------------------------------------------------------------- F: Fletcher (forward + snapshots)

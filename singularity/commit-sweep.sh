@@ -29,6 +29,8 @@
 #   --input REL        throughput input, path relative to the repo
 #                      (default tests/data/tti_rsf_64x64x64_t050.bin)
 #   --dup N            -x duplication for the throughput input (default 512)
+#   --bench NAME       benchmark binary and build target (default benchmark_lz4_chunked;
+#                      e.g. benchmark_cascaded_chunked, benchmark_snappy_chunked)
 #   --clean-builds     remove each build dir after its runs (default: keep,
 #                      so any commit can be re-run without rebuilding)
 #
@@ -45,6 +47,8 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SIF="" SRC="" COMMITS="" OUTDIR="" REPS=30 CHUNK=65536 DUP=512
 INPUT_REL="tests/data/tti_rsf_64x64x64_t050.bin"
 CLEAN_BUILDS=false
+BENCH=benchmark_lz4_chunked
+RUN_TIMEOUT=${RUN_TIMEOUT:-900}   # segundos por execucao: um kernel que trava a GPU nao pode travar a varredura
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -57,6 +61,7 @@ while [ $# -gt 0 ]; do
     --chunk) CHUNK="$2"; shift 2 ;;
     --input) INPUT_REL="$2"; shift 2 ;;
     --dup) DUP="$2"; shift 2 ;;
+    --bench) BENCH="$2"; shift 2 ;;
     --clean-builds) CLEAN_BUILDS=true; shift ;;
     -h|--help) sed -n '2,34p' "$0"; exit 0 ;;
     *) echo "argumento desconhecido: $1" >&2; exit 2 ;;
@@ -152,14 +157,14 @@ grep -vE '^\s*(#|$)' "$COMMITS" | while read -r REF FLAGS; do
   ALLFLAGS="$FLAGS"
 
   echo "[$IDX] $TAG  ($(git log -1 --format=%s | cut -c1-60))  cmake:$WAVE32_FLAG flags:$ALLFLAGS"
-  if [ ! -x "$B/bin/benchmark_lz4_chunked" ]; then
+  if [ ! -x "$B/bin/$BENCH" ]; then
     inSIF "cd $WORK/arcto && cmake -S . -B $B \
       -D CMAKE_PREFIX_PATH=$ROCMP -D CMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -D CMAKE_HIP_ARCHITECTURES=$GFX_ARCH -D CMAKE_BUILD_TYPE=Release \
       -D BUILD_BENCHMARKS=ON -D BUILD_TESTS=OFF $WAVE32_FLAG \
       -D CMAKE_HIP_FLAGS='$ALLFLAGS' -D CMAKE_CXX_FLAGS='$ALLFLAGS' \
       > $B.configure.log 2>&1 \
-      && cmake --build $B -j $NPROC --target benchmark_lz4_chunked > $B.build.log 2>&1" \
+      && cmake --build $B -j $NPROC --target $BENCH > $B.build.log 2>&1" \
       || { echo "[$IDX] BUILD FAIL $TAG"; tail -5 "$B.build.log" 2>/dev/null; continue; }
   fi
   { echo "commit=$(git rev-parse HEAD)"; echo "describe=$(git describe --tags --always 2>/dev/null)"
@@ -169,7 +174,7 @@ grep -vE '^\s*(#|$)' "$COMMITS" | while read -r REF FLAGS; do
   for F in tests/data/*.bin; do
     FN=$(basename "$F" .bin)
     inSIF "cd $WORK/arcto && LD_LIBRARY_PATH=$B/lib:$ROCMP/lib \
-      $B/bin/benchmark_lz4_chunked -f $F -p $CHUNK -w 1 -i 2 -c true -g 0 -x 64" \
+      timeout -k 10 $RUN_TIMEOUT $B/bin/$BENCH -f $F -p $CHUNK -w 1 -i 2 -c true -g 0 -x 64" \
       > "$OUTDIR/ratio_${TAG}_${FN}.csv" 2>/dev/null
   done
   echo "[$IDX] gate $TAG registrado"
@@ -177,7 +182,7 @@ grep -vE '^\s*(#|$)' "$COMMITS" | while read -r REF FLAGS; do
   # vazao por repeticao
   inSIF "cd $WORK/arcto && LD_LIBRARY_PATH=$B/lib:$ROCMP/lib \
     ARCTO_PER_REP_CSV=$OUTDIR/perrep.csv ARCTO_PER_REP_TAG=$TAG \
-    $B/bin/benchmark_lz4_chunked -f $INPUT_REL -p $CHUNK -x $DUP -w 3 -i $REPS -c true -g 0" \
+    timeout -k 10 $RUN_TIMEOUT $B/bin/$BENCH -f $INPUT_REL -p $CHUNK -x $DUP -w 3 -i $REPS -c true -g 0" \
     > "$OUTDIR/${TAG}_perf.csv" 2> "$OUTDIR/${TAG}_perf.err"
   echo "[$IDX] perf $TAG rc=$?"
 

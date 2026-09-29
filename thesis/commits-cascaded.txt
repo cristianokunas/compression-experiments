@@ -1,0 +1,40 @@
+# K9: linhagem do Cascaded, na ordem do ramo opt/cascaded-2026-08 (merge bcdb331 no agregado).
+# Base 777135f = kernels do port + correcoes do benchmark (per-rep, -x); um commit de codigo por linha,
+# os commits so de documentacao ficam de fora; a ultima linha e o agregado (a biblioteca do K1).
+777135f
+# CAS-S2 launch bounds
+512834e
+# CAS-S1 blocos de 256 threads em wave64
+7ef2ea4
+# CAS-C1 min/max em passada unica
+e48d24c
+# CAS-S4 block scans por wave em AMD
+d7a572b
+# CAS-D5 scratch do RLE reaproveita o buffer morto
+f05fa5f
+# CAS-D2 block scan multi-item na descompressao delta
+8fa0cd5
+# CAS-D1 expansao balanceada de runs longos
+de53021
+# CAS-C4 indices incrementais no bitpack
+bfbe09a
+# CAS-C2 slab do RLE em registradores
+9dd9203
+# CAS-S6 block scan de 32 bits
+c375cab
+# CAS-S5 copias cooperativas de 16 bytes
+725a536
+# CAS-H1 bytes comprimidos deterministicos
+b489c28
+# CAS-H2 sem camada delta em chunk vazio (o kernel herdado travava a GPU)
+4e87813
+# CAS-S5s laco por elemento no store final da descompressao
+8f05c42
+# CAS-D1f preenchimento balanceado so quando um run domina
+4498adf
+# CAS-H3 desfaz as camadas na ordem do encoder
+9da953c
+# CAS-D1w + CAS-H1b expansao balanceada local a wave
+ddf1fd0
+# agregado (biblioteca otimizada)
+5c60be3
