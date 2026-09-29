@@ -1,0 +1,11 @@
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+W20260929 06:44:58.507945 127629989863296 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.174743 sec
+W20260929 06:44:58.508611 127629989863296 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_5658ba5/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.000000 sec
+W20260929 06:44:58.633725 127629989863296 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,68.157440,1040,65.536000,65.536000,68157440,68425760,1.00,16.23,35.32,4.200,1.930,17.404,17.473,39.076,0.004038,0.0000,0.0000,0.0000,0.0000
+W20260929 06:44:59.090227 127629989863296 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_5658ba5/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.581616 sec
+E20260929 06:44:59.106890 127629989863296 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/neowise-mi50/K7/5658ba5/GRBM_COUNT/pmc_kernel_trace.csv
+E20260929 06:44:59.131630 127629989863296 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/neowise-mi50/K7/5658ba5/GRBM_COUNT/pmc_counter_collection.csv
+E20260929 06:44:59.142699 127629989863296 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/neowise-mi50/K7/5658ba5/GRBM_COUNT/pmc_agent_info.csv
+W20260929 06:44:59.151131 127629989863296 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.059128 sec

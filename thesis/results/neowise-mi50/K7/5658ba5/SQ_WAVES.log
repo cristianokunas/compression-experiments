@@ -1,0 +1,19 @@
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+W20260929 06:44:54.517930 131078862454656 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.163516 sec
+W20260929 06:44:54.518589 131078862454656 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_5658ba5/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.000000 sec
+W20260929 06:44:54.641989 131078862454656 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+W20260929 06:44:54.856178 131078862454656 tool.cpp:1183] Unable to find all counters for agent 1 (gpu-0, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+W20260929 06:44:54.856246 131078862454656 tool.cpp:1183] Unable to find all counters for agent 2 (gpu-1, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+W20260929 06:44:54.856266 131078862454656 tool.cpp:1183] Unable to find all counters for agent 3 (gpu-2, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+W20260929 06:44:54.856285 131078862454656 tool.cpp:1183] Unable to find all counters for agent 4 (gpu-3, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+W20260929 06:44:54.856304 131078862454656 tool.cpp:1183] Unable to find all counters for agent 5 (gpu-4, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+W20260929 06:44:54.856323 131078862454656 tool.cpp:1183] Unable to find all counters for agent 6 (gpu-5, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+W20260929 06:44:54.856342 131078862454656 tool.cpp:1183] Unable to find all counters for agent 7 (gpu-6, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+W20260929 06:44:54.856361 131078862454656 tool.cpp:1183] Unable to find all counters for agent 8 (gpu-7, gfx906) in [SQ_BUSY_CYCLES, SQ_WAVES]. Found: [SQ_WAVES]. Missing: [SQ_BUSY_CYCLES]
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,68.157440,1040,65.536000,65.536000,68157440,68425760,1.00,16.47,34.98,4.138,1.948,17.432,17.501,39.071,0.003979,0.0000,0.0000,0.0000,0.0000
+W20260929 06:44:55.099201 131078862454656 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_5658ba5/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.580612 sec
+E20260929 06:44:55.116553 131078862454656 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/neowise-mi50/K7/5658ba5/SQ_WAVES/pmc_kernel_trace.csv
+E20260929 06:44:55.141271 131078862454656 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/neowise-mi50/K7/5658ba5/SQ_WAVES/pmc_counter_collection.csv
+E20260929 06:44:55.152601 131078862454656 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/neowise-mi50/K7/5658ba5/SQ_WAVES/pmc_agent_info.csv
+W20260929 06:44:55.161285 131078862454656 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.060271 sec
