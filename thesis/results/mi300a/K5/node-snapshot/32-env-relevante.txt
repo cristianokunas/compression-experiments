@@ -1,0 +1,7 @@
+HIP_PATH=/opt/rocm-7.0.2
+HIP_VISIBLE_DEVICES=0
+HSA_ENABLE_SDMA=0
+PATH=/opt/rocm-7.0.2/bin:/opt/rocm-7.0.2/lib/llvm/bin:/petrobr/parceirosbr/home/cristiano.kunas/.local/bin:/petrobr/parceirosbr/home/cristiano.kunas/bin:/usr/toolworks/totalview.2025.2.6/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+ROCM_PATH=/opt/rocm-7.0.2
+ROCR_VISIBLE_DEVICES=0
+SLURM_JOB_ID=655866

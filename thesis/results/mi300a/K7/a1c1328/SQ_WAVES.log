@@ -1,0 +1,10 @@
+W20260928 23:46:37.989084 140055864651648 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.117259 sec
+W20260928 23:46:37.991083 140055864651648 simple_timer.cpp:55] [rocprofv3] '/tmp/cristiano.kunas/thesis/K5-work/arcto/build_a1c1328/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.000000 sec
+W20260928 23:46:38.086049 140055864651648 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,68.157440,1040,65.536000,65.536000,68157440,68425760,1.00,57.61,212.08,1.183,0.321,25.149,25.248,51.581,0.001138,0.0000,0.0000,0.0000,0.0000
+W20260928 23:46:38.674572 140055864651648 simple_timer.cpp:55] [rocprofv3] '/tmp/cristiano.kunas/thesis/K5-work/arcto/build_a1c1328/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.683490 sec
+E20260928 23:46:38.690073 140055864651648 output_stream.cpp:111] Opened result file: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K7/a1c1328/SQ_WAVES/pmc_kernel_trace.csv
+E20260928 23:46:38.709307 140055864651648 output_stream.cpp:111] Opened result file: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K7/a1c1328/SQ_WAVES/pmc_counter_collection.csv
+E20260928 23:46:38.714408 140055864651648 output_stream.cpp:111] Opened result file: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K7/a1c1328/SQ_WAVES/pmc_agent_info.csv
+W20260928 23:46:38.720611 140055864651648 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.044551 sec
