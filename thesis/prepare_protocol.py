@@ -39,6 +39,7 @@ for p in sorted(glob.glob(f"{R}/*/*/perrep.csv") + glob.glob(f"{R}/*/*/*/perrep.
     rel = os.path.relpath(p, R).split(os.sep); node, item = rel[0], rel[1]
     for r in csv.DictReader(open(p)):
         sha, codec, cfg, ds = parse_tag(r["Tag"])
+        if item == "K9" and ds == "lineage": codec = "cascaded"   # K9 e a linhagem do Cascaded (Tag = so o SHA)
         rows.append([node, item, sha, codec, cfg, ds, r["Rep"], r["ChunkSize"], r["Duplicates"], r["UncompressedBytes"],
                      r["CompThroughputGBs"], r["DecompThroughputGBs"], r["CompTimeMs"], r["DecompTimeMs"]])
 w("kernel_perrep.csv", "node,item,ref,codec,config,dataset,rep,chunk,dup,unc_bytes,comp_gbs,decomp_gbs,comp_ms,decomp_ms".split(","), rows)
