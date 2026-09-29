@@ -16,7 +16,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NODEP=${1:?perfil}; PROCS=${2:-3}
 # shellcheck disable=SC1090,SC1091
 source "$HERE/pins.env"; source "$HERE/nodes/$NODEP.env"; node_prelude
-OUT="$RESULTS_ROOT/$NODE/D1-zfp-numa"; mkdir -p "$OUT"
+OUT="$RESULTS_ROOT/$NODE/${DIAG_NAME:-D1-zfp-numa}"; mkdir -p "$OUT"   # DIAG_NAME, CONDS e SCLK vem do ambiente
 W="$SCRATCH/sdrbench-work/arcto"
 RUNTIME_BIN=$(command -v singularity || command -v apptainer)
 inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" -B "$SDRBENCH_DATA" "$SIF" bash -c "$1"; }
@@ -43,14 +43,16 @@ DIMS=$(awk -F'\t' '$1=="tti_wavefield" {print $3}' "$SDRBENCH_DATA/MANIFEST.tsv"
   echo "numa_balancing=$(cat /proc/sys/kernel/numa_balancing)"; echo "procs=$PROCS reps=$REPS"
   numactl -H | sed 's/^/  /'; } > "$OUT/provenance.txt"
 rm -f "$OUT/perrep.csv"
-SCLK=${SCLK:-2100}
+# teto da faixa valida de sclk do no (MI300X 2100 MHz, MI210 1700 MHz): fora da faixa o rocm-smi recusa
+SCLK=${SCLK:-$(rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showsclkrange 2>/dev/null | sed -n 's/.*Valid sclk range: *[0-9]*Mhz *- *\([0-9]*\)Mhz.*/\1/p' | head -1)}
+SCLK=${SCLK:-2100}; echo "sclk_det=$SCLK" >> "$OUT/provenance.txt"
 for MODE in auto det; do
   if [ $MODE = det ]; then sudo -n rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --setperfdeterminism "$SCLK" 2>&1 | grep -iE "determinism|error|not supported" | head -2
   else sudo -n rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --resetperfdeterminism 2>&1 | grep -iE "determinism|error|not supported" | head -2; fi
   sleep 5
   { echo "== modo $MODE"; rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showperflevel 2>&1 | grep "GPU\["; rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showclocks 2>&1 | grep -i "sclk"; } >> "$OUT/provenance.txt"
   for P in $(seq 1 "$PROCS"); do
-    for COND in free near far; do
+    for COND in ${CONDS:-free near far}; do
       case $COND in free) PIN="" ;; near) PIN="numactl --cpunodebind=$NEAR --membind=$NEAR" ;;
         far) PIN="numactl --cpunodebind=$FAR --membind=$FAR" ;; esac
       for BENCH in zfp lz4 cascaded; do
