@@ -19,8 +19,19 @@ source "$HERE/pins.env"; source "$HERE/nodes/$NODEP.env"; node_prelude
 OUT="$RESULTS_ROOT/$NODE/D1-zfp-numa"; mkdir -p "$OUT"
 W="$SCRATCH/sdrbench-work/arcto"
 RUNTIME_BIN=$(command -v singularity || command -v apptainer)
+inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" -B "$SDRBENCH_DATA" "$SIF" bash -c "$1"; }
+# no recem-deployado nao ha o build do K2: clona do bundle e constroi com a mesma receita do sdrbench-run
+if [ ! -d "$W/.git" ]; then mkdir -p "$(dirname "$W")"; git clone -q "${ARCTO_BUNDLE:-$RESULTS_ROOT/bundles/arcto-thesis.bundle}" "$W" 2>/dev/null; fi
+git -C "$W" checkout -q "$ARCTO_RC_TAG" || { echo "checkout falhou: $ARCTO_RC_TAG" >&2; exit 1; }
+[ -e "$W/third_party/zfp/CMakeLists.txt" ] || git -C "$W" submodule update --init third_party/zfp
 TAG=$(git -C "$W" rev-parse --short "$ARCTO_RC_TAG^{commit}"); B="build_$TAG"   # tag anotada: ^{commit}
-[ -x "$W/$B/bin/benchmark_zfp_single" ] || { echo "sem build $W/$B (rode K2 antes)" >&2; exit 1; }
+if [ ! -x "$W/$B/bin/benchmark_zfp_single" ]; then
+  inSIF "cd $W && cmake -S . -B $B -D CMAKE_PREFIX_PATH=/opt/rocm -D CMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -D CMAKE_HIP_ARCHITECTURES=$GFX -D CMAKE_BUILD_TYPE=Release -D BUILD_BENCHMARKS=ON -D BUILD_TESTS=OFF $WAVE32_FLAG \
+    > $B.configure.log 2>&1 && cmake --build $B -j $(nproc) --target benchmark_lz4_chunked \
+    --target benchmark_cascaded_chunked --target benchmark_zfp_single > $B.build.log 2>&1" \
+    || { echo "BUILD FAIL $ARCTO_RC_TAG" >&2; tail -8 "$W/$B.build.log" >&2; exit 1; }
+fi
 command -v numactl >/dev/null || { echo "sem numactl no host" >&2; exit 1; }
 BUS=$(rocm-smi --showbus 2>/dev/null | awk -v g="GPU[${HIP_VISIBLE_DEVICES:-0}]" '$1==g {print tolower($NF)}')
 NEAR=$(cat "/sys/bus/pci/devices/$BUS/numa_node" 2>/dev/null || echo 0); [ "$NEAR" -lt 0 ] && NEAR=0
