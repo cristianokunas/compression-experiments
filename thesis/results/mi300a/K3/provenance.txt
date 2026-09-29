@@ -1,0 +1,4 @@
+date=2026-09-28T23:53:22-03:00
+host=sdumont2nd4010 node=mi300a gfx=gfx942
+refs=bench/thesis-2026-10-rc1 reps=30 sizes_mb=10 100 1024 4096
+sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif

@@ -1,0 +1,51 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+Submodule 'third_party/zfp' (https://github.com/cristianokunas/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cristiano.kunas/thesis/k3-work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out '6332c5cfb98c416ea88851588930c43448284218'
+  [39a5ee4] lz4 k3_zeros_10mb rc=0
+  [39a5ee4] snappy k3_zeros_10mb rc=0
+  [39a5ee4] cascaded k3_zeros_10mb rc=0
+  [39a5ee4] lz4 k3_zeros_100mb rc=0
+  [39a5ee4] snappy k3_zeros_100mb rc=0
+  [39a5ee4] cascaded k3_zeros_100mb rc=0
+  [39a5ee4] lz4 k3_zeros_1024mb rc=0
+  [39a5ee4] snappy k3_zeros_1024mb rc=0
+  [39a5ee4] cascaded k3_zeros_1024mb rc=0
+  [39a5ee4] lz4 k3_zeros_4096mb rc=0
+  [39a5ee4] snappy k3_zeros_4096mb rc=0
+  [39a5ee4] cascaded k3_zeros_4096mb rc=0
+  [39a5ee4] lz4 k3_binary_10mb rc=0
+  [39a5ee4] snappy k3_binary_10mb rc=0
+  [39a5ee4] cascaded k3_binary_10mb rc=0
+  [39a5ee4] lz4 k3_binary_100mb rc=0
+  [39a5ee4] snappy k3_binary_100mb rc=0
+  [39a5ee4] cascaded k3_binary_100mb rc=0
+  [39a5ee4] lz4 k3_binary_1024mb rc=0
+  [39a5ee4] snappy k3_binary_1024mb rc=0
+  [39a5ee4] cascaded k3_binary_1024mb rc=0
+  [39a5ee4] lz4 k3_binary_4096mb rc=0
+  [39a5ee4] snappy k3_binary_4096mb rc=0
+  [39a5ee4] cascaded k3_binary_4096mb rc=0
+  [39a5ee4] lz4 k3_random_10mb rc=0
+  [39a5ee4] snappy k3_random_10mb rc=0
+  [39a5ee4] cascaded k3_random_10mb rc=0
+  [39a5ee4] lz4 k3_random_100mb rc=0
+  [39a5ee4] snappy k3_random_100mb rc=0
+  [39a5ee4] cascaded k3_random_100mb rc=0
+  [39a5ee4] lz4 k3_random_1024mb rc=0
+  [39a5ee4] snappy k3_random_1024mb rc=0
+  [39a5ee4] cascaded k3_random_1024mb rc=0
+  [39a5ee4] lz4 k3_random_4096mb rc=0
+  [39a5ee4] snappy k3_random_4096mb rc=0
+  [39a5ee4] cascaded k3_random_4096mb rc=0
+  [39a5ee4] lz4 tti x1 rc=0
+  [39a5ee4] lz4 tti x6 rc=0
+  [39a5ee4] snappy tti x1 rc=0
+  [39a5ee4] snappy tti x6 rc=0
+  [39a5ee4] cascaded tti x1 rc=0
+  [39a5ee4] cascaded tti x6 rc=0
+  [39a5ee4] zfp 1e-6 tti rc=0
+  [39a5ee4] zfp 1e-7 tti rc=0
+  [39a5ee4] zfp 1e-8 tti rc=0
+  [39a5ee4] zfp 1e-9 tti rc=0
+== fim: /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K3
