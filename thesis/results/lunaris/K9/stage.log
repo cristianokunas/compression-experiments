@@ -1,0 +1,65 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/thesis-2026-10/lunaris/K9/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/ssd/cakunas/thesis/K9-work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 777135f  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[1] gate 777135f registrado
+[1] perf 777135f rc=0
+[2] 512834e  (cascaded: __launch_bounds__ on the batched compression/decom)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[2] gate 512834e registrado
+[2] perf 512834e rc=0
+[3] 7ef2ea4  (cascaded: 256-thread blocks on wave64 targets [CAS-S1])  cmake:-DUSE_WARPSIZE_32=ON flags:
+[3] gate 7ef2ea4 registrado
+[3] perf 7ef2ea4 rc=0
+[4] e48d24c  (cascaded(comp): single-pass min/max in get_for_bitwidth [CAS)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[4] gate e48d24c registrado
+[4] perf e48d24c rc=0
+[5] d7a572b  (cascaded: BLOCK_SCAN_WARP_SCANS for the RLE/delta block scan)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[5] gate d7a572b registrado
+[5] perf d7a572b rc=0
+[6] f05fa5f  (cascaded(decomp): RLE count bit-unpack scratch aliases the d)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[6] gate f05fa5f registrado
+[6] perf f05fa5f rc=0
+[7] 8fa0cd5  (cascaded(decomp): multi-item block scan in delta decompressi)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[7] gate 8fa0cd5 registrado
+[7] perf 8fa0cd5 rc=0
+[8] de53021  (cascaded(decomp): load-balanced expansion of long RLE runs [)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[8] gate de53021 registrado
+[8] perf de53021 rc=0
+[9] bfbe09a  (cascaded(comp): incremental input-window indices in block_bi)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[9] gate bfbe09a registrado
+[9] perf bfbe09a rc=0
+[10] 9dd9203  (cascaded(comp): RLE compression reads each thread's slab int)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[10] gate 9dd9203 registrado
+[10] perf 9dd9203 rc=0
+[11] c375cab  (cascaded(comp): 32-bit block scan for the in-chunk run count)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[11] gate c375cab registrado
+[11] perf c375cab rc=0
+[12] 725a536  (cascaded: 16-byte cooperative copies for the chunk, layer an)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[12] gate 725a536 registrado
+[12] perf 725a536 rc=0
+[13] b489c28  (cascaded(comp): deterministic compressed bytes — zero the )  cmake:-DUSE_WARPSIZE_32=ON flags:
+[13] gate b489c28 registrado
+[13] perf b489c28 rc=0
+[14] 4e87813  (cascaded(comp): no delta layer on a chunk with no elements l)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[14] gate 4e87813 registrado
+[14] perf 4e87813 rc=0
+[15] 8f05c42  (cascaded(decomp): keep the element loop for the final LDS->g)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[15] gate 8f05c42 registrado
+[15] perf 8f05c42 rc=0
+[16] 4498adf  (cascaded(decomp): balanced RLE fill only when one run domina)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[16] gate 4498adf registrado
+[16] perf 4498adf rc=0
+[17] 9da953c  (cascaded(decomp): undo the layers in the encoder's order —)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[17] gate 9da953c registrado
+[17] perf 9da953c rc=0
+[18] ddf1fd0  (cascaded(decomp): wave-local balanced RLE expansion (wave ba)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[18] gate ddf1fd0 registrado
+[18] perf ddf1fd0 rc=0
+[19] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake:-DUSE_WARPSIZE_32=ON flags:
+[19] gate 5c60be3 registrado
+[19] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /ssd/cakunas/thesis-2026-10/lunaris/K9 (summary.txt)
