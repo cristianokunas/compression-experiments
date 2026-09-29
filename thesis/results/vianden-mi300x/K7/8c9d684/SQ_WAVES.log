@@ -1,0 +1,11 @@
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+W20260929 22:51:04.037905 134882012868480 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.226057 sec
+W20260929 22:51:04.038721 134882012868480 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_8c9d684/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.000000 sec
+W20260929 22:51:04.329703 134882012868480 tool.cpp:2158] HSA version 8.18.1 initialized (instance=0)
+Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
+1,64,68.157440,1040,65.536000,65.536000,68157440,68425565,1.00,5.36,211.67,12.708,0.322,11.865,11.911,36.484,0.012220,0.0000,0.0000,0.0000,0.0000
+W20260929 22:51:04.905519 134882012868480 simple_timer.cpp:55] [rocprofv3] '/tmp/thesis/K5-work/arcto/build_8c9d684/bin/benchmark_lz4_chunked -f tests/data/tti_rsf_64x64x64_t050.bin -x 64 -p 65536 -w 1 -i 1 -c true -g 0' ::     0.866799 sec
+E20260929 22:51:04.917211 134882012868480 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/K7/8c9d684/SQ_WAVES/pmc_kernel_trace.csv
+E20260929 22:51:04.934441 134882012868480 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/K7/8c9d684/SQ_WAVES/pmc_counter_collection.csv
+E20260929 22:51:04.944078 134882012868480 output_stream.cpp:111] Opened result file: /home/ckunas/thesis-2026-10/vianden-mi300x/K7/8c9d684/SQ_WAVES/pmc_agent_info.csv
+W20260929 22:51:04.948993 134882012868480 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.041508 sec
