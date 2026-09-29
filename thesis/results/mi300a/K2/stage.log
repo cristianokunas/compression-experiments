@@ -1,30 +1,34 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
 [snapshot-node] escrito em /petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/mi300a/K2/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
-== ref baseline/post-hipify-2026-08 (a2902c6, baseline/post-hipify-2026-08) ==
-  [a2902c6] zfp-abs1e-6 nyx_baryon_density rc=0
-  [a2902c6] zfp-abs1e-7 nyx_baryon_density rc=0
-  [a2902c6] zfp-abs1e-8 nyx_baryon_density rc=0
-  [a2902c6] zfp-abs1e-9 nyx_baryon_density rc=0
-  [a2902c6] zfp-rate16 nyx_baryon_density rc=0
-  [a2902c6] zfp-abs1e-6 miranda_density rc=0
-  [a2902c6] zfp-abs1e-7 miranda_density rc=0
-  [a2902c6] zfp-abs1e-8 miranda_density rc=0
-  [a2902c6] zfp-abs1e-9 miranda_density rc=0
-  [a2902c6] zfp-rate16 miranda_density rc=0
-  [a2902c6] zfp-abs1e-6 miranda_pressure rc=0
-  [a2902c6] zfp-abs1e-7 miranda_pressure rc=0
-  [a2902c6] zfp-abs1e-8 miranda_pressure rc=0
-  [a2902c6] zfp-abs1e-9 miranda_pressure rc=0
-  [a2902c6] zfp-rate16 miranda_pressure rc=0
-  [a2902c6] zfp-abs1e-6 miranda_velocityx rc=0
-  [a2902c6] zfp-abs1e-7 miranda_velocityx rc=0
-  [a2902c6] zfp-abs1e-8 miranda_velocityx rc=0
-  [a2902c6] zfp-abs1e-9 miranda_velocityx rc=0
-  [a2902c6] zfp-rate16 miranda_velocityx rc=0
-  [a2902c6] zfp-abs1e-6 tti_wavefield rc=0
-  [a2902c6] zfp-abs1e-7 tti_wavefield rc=0
-  [a2902c6] zfp-abs1e-8 tti_wavefield rc=0
-  [a2902c6] zfp-abs1e-9 tti_wavefield rc=0
-  [a2902c6] zfp-rate16 tti_wavefield rc=0
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cristiano.kunas/thesis/sdrbench-work/arcto/third_party/zfp'...
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+== ref baseline/post-hipify-2026-08-perrep (c8bee3f, baseline/post-hipify-2026-08-perrep) ==
+  [c8bee3f] zfp-abs1e-6 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-7 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-8 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-9 nyx_baryon_density rc=0
+  [c8bee3f] zfp-rate16 nyx_baryon_density rc=0
+  [c8bee3f] zfp-abs1e-6 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-7 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-8 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-9 miranda_density rc=0
+  [c8bee3f] zfp-rate16 miranda_density rc=0
+  [c8bee3f] zfp-abs1e-6 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-7 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-8 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-9 miranda_pressure rc=0
+  [c8bee3f] zfp-rate16 miranda_pressure rc=0
+  [c8bee3f] zfp-abs1e-6 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-7 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-8 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-9 miranda_velocityx rc=0
+  [c8bee3f] zfp-rate16 miranda_velocityx rc=0
+  [c8bee3f] zfp-abs1e-6 tti_wavefield rc=0
+  [c8bee3f] zfp-abs1e-7 tti_wavefield rc=0
+  [c8bee3f] zfp-abs1e-8 tti_wavefield rc=0
+  [c8bee3f] zfp-abs1e-9 tti_wavefield rc=0
+  [c8bee3f] zfp-rate16 tti_wavefield rc=0
 == ref bench/thesis-2026-10-rc1 (39a5ee4, bench/thesis-2026-10-rc1) ==
   [39a5ee4] zfp-abs1e-6 nyx_baryon_density rc=0
   [39a5ee4] zfp-abs1e-7 nyx_baryon_density rc=0
