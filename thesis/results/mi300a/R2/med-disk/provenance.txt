@@ -1,0 +1,6 @@
+date=2026-09-21T23:37:05-03:00
+host=sdumont2nd4010 node=mi300a gfx=gfx942
+case=med stores=raw lz4 snappy zfp1e-6 zfp1e-9 place=disk reps=3 shots=all verify=0
+mamute=bc4f6ec9 arcto=bench/thesis-2026-10-rc1
+sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif disk=/tmp/cristiano.kunas/thesis/ckpt-disk
+NX=89 DX=12.5 T=0.3 DT=0.0005 FPEAK=12 NSRC=16 MUTE=10 ILLUM=both FILTER=laplace STEP=1 SRCZ=1 RCVZ=1.5

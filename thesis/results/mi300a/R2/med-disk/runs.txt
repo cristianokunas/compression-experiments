@@ -1,0 +1,9 @@
+snappy rep3 rc=0 wall=771.854s ratio=1.25304 shots=16
+zfp1e-6 rep1 rc=0 wall=226.576s ratio=3.92296 shots=16
+zfp1e-6 rep2 rc=0 wall=224.366s ratio=3.92296 shots=16
+raw rep1 rc=0 wall=692.314s ratio=1 shots=16
+zfp1e-6 rep3 rc=0 wall=230.391s ratio=3.92296 shots=16
+zfp1e-9 rep1 rc=0 wall=231.313s ratio=3.90116 shots=16
+zfp1e-9 rep2 rc=0 wall=223.085s ratio=3.90116 shots=16
+raw rep2 rc=0 wall=676.514s ratio=1 shots=16
+zfp1e-9 rep3 rc=0 wall=218.843s ratio=3.90116 shots=16

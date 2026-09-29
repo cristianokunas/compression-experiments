@@ -1,0 +1,154 @@
+[2026-09-21 23:37:06.295] [[32minfo[0m] [0] Simulation time (T) set to 0.3 s (ns = 601 time steps, dt = 0.0005 s).
+[2026-09-21 23:37:06.297] [[32minfo[0m] [0] Stencil initialized: order 8 (5 coefficients, halo 4).
+Reading model.....................................OK!
+[2026-09-21 23:37:06.593] [[32minfo[0m] [0] CHECKING TIME STEP STABILITY......................OK!
+[2026-09-21 23:37:06.593] [[32minfo[0m] [0] CHECKING CFL CONDITIONS...........................OK!
+[2026-09-21 23:37:06.593] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 23:37:06.593] [[32minfo[0m] [0] ------------------- MODELING OMPGPU -------------------
+[2026-09-21 23:37:06.593] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 23:37:06.609] [[32minfo[0m] [0] Scheduler type: static.
+[2026-09-21 23:37:06.609] [[32minfo[0m] [0] Damping boundary enabled.
+[2026-09-21 23:37:06.725] [[33mwarning[0m] [0] 'src.dt' is not declared: assuming the source wavelet was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-21 23:37:06.725] [[33mwarning[0m] [0] 'src.ns' is not declared: assuming the source wavelet holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-21 23:37:06.729] [[33mwarning[0m] [0] 'dobs.dt' is not declared: assuming the observed data was recorded at the configured interval, dt = 0.0005 s.
+[2026-09-21 23:37:06.729] [[33mwarning[0m] [0] 'dobs.ns' is not declared: assuming the observed data holds the configured count, ns = 601 samples (0.3 s).
+[2026-09-21 23:37:07.229] [[32minfo[0m] [0] No 'mask_3d_type' or 'mask_3d_file' specified; running without a mask.
+[2026-09-21 23:37:07.320] [[32minfo[0m] [0] Imaging condition type: crosscorrelation
+[2026-09-21 23:37:07.320] [[32minfo[0m] [0] Illumination mode: both.
+[2026-09-21 23:37:07.328] [[32minfo[0m] [0] RTM GPU forward-field recovery: checkpoint store.
+[2026-09-21 23:37:07.329] [[32minfo[0m] [0] Accumulation step (anti-aliasing decimation): imaging.step = 1 (auto would be 13 from fpeak=12 sim_dt=0.0005).
+[2026-09-21 23:37:07.329] [[32minfo[0m] [0] Laplace smoothing filter created with lengths (25, 25, 25) m.
+[2026-09-21 23:37:07.329] [[32minfo[0m] [0] Running RTM.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] ------------------------- RTM -------------------------
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] ----------------------- NO MPI ------------------------
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Type:                  Source Data.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Number of coordinates: 16 coords.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Number of traces:      1 traces.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] ******************** Seismic Data *********************
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Type:                  Receiver Data.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Number of coordinates: 625 coords.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Number of traces:      625 traces.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0]   Trace duration:        0.3 s (601 samples).
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] *******************************************************
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] ------------------ Model Information ------------------
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Border size:        625 m.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Border (x, y, z):   (1737.5, 1737.5, 1737.5) m.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Grid size w/border: 6751269 cells.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Domain w/border:    (2362.5, 2362.5, 2362.5) m.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Original grid size: 704969 cells.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Original domain:    (1112.5, 1112.5, 1112.5) m.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] (dx, dy, dz):       (12.5, 12.5, 12.5) m.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Minimum velocity:   1500 m/s.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] Maximum velocity:   3000 m/s.
+[2026-09-21 23:37:07.336] [[32minfo[0m] [0] -------------------------------------------------------
+[2026-09-21 23:37:07.537] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:37:07.594] [[32minfo[0m] [0] RTM GPU checkpoint store: keeping 601 of 601 forward levels (one every 1, the imaging-condition step).
+[2026-09-21 23:37:07.594] [[32minfo[0m] [0] GPU checkpoint store: raw.
+[2026-09-21 23:37:07.594] [[32minfo[0m] [0] GPU checkpoint store: levels on disk under /tmp/cristiano.kunas/thesis/ckpt-disk, ring of 4 pinned slots.
+[2026-09-21 23:37:08.297] [[32minfo[0m] [0] raw checkpoint store [gpu 0]: 601 levels of 53.69 MB in 860 chunks of 64 KB; device working set 268.56 MB, pinned host ring 215 MB in 1 pieces, levels on disk at /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:38:15.166] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:38:15.167] [[32minfo[0m] [0] raw checkpoint store: shot 0 spent 40.7543 s in store() and 25.6248 s in level(); device memory in use at the end of the shot (peak) 2.52 GB.
+[2026-09-21 23:38:15.167] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 41.2149 s (0.820918 GB/s), read 31.51 GB in 15.0212 s (2.25242 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:38:15.167] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00317853 s in the writer, 0 s in the owner, slot wait 40.619 s (597 blocked acquires).
+[2026-09-21 23:38:15.167] [[32minfo[0m] [0] Processed shot 0, memory=1.06 GB, time=67.8303s.
+[2026-09-21 23:38:15.235] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:38:53.846] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:38:53.846] [[32minfo[0m] [0] raw checkpoint store: shot 1 spent 12.9912 s in store() and 25.1 s in level(); device memory in use at the end of the shot (peak) 2.52 GB.
+[2026-09-21 23:38:53.846] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 13.3359 s (2.53706 GB/s), read 31.51 GB in 14.8335 s (2.28092 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:38:53.846] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00229105 s in the writer, 0 s in the owner, slot wait 12.9286 s (597 blocked acquires).
+[2026-09-21 23:38:53.846] [[32minfo[0m] [0] Processed shot 1, memory=1.08 GB, time=38.679s.
+[2026-09-21 23:38:53.916] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:39:34.351] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:39:34.351] [[32minfo[0m] [0] raw checkpoint store: shot 2 spent 16.1287 s in store() and 23.8357 s in level(); device memory in use at the end of the shot (peak) 2.52 GB.
+[2026-09-21 23:39:34.351] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 16.417 s (2.06092 GB/s), read 31.51 GB in 14.1383 s (2.39308 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:39:34.351] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00191508 s in the writer, 0 s in the owner, slot wait 16.0688 s (597 blocked acquires).
+[2026-09-21 23:39:34.351] [[32minfo[0m] [0] Processed shot 2, memory=1.08 GB, time=40.5039s.
+[2026-09-21 23:39:34.421] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:40:17.138] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:40:17.138] [[32minfo[0m] [0] raw checkpoint store: shot 3 spent 20.7801 s in store() and 21.4626 s in level(); device memory in use at the end of the shot (peak) 2.52 GB.
+[2026-09-21 23:40:17.139] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 20.9068 s (1.61833 GB/s), read 31.51 GB in 14.0899 s (2.4013 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:40:17.139] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00175987 s in the writer, 0 s in the owner, slot wait 20.7192 s (597 blocked acquires).
+[2026-09-21 23:40:17.139] [[32minfo[0m] [0] Processed shot 3, memory=1.08 GB, time=42.787s.
+[2026-09-21 23:40:17.209] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:40:57.919] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:40:57.919] [[32minfo[0m] [0] raw checkpoint store: shot 4 spent 12.1627 s in store() and 28.0678 s in level(); device memory in use at the end of the shot (peak) 2.52 GB.
+[2026-09-21 23:40:57.920] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 12.5099 s (2.70458 GB/s), read 31.51 GB in 16.1111 s (2.10005 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:40:57.920] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00156137 s in the writer, 0 s in the owner, slot wait 12.1115 s (597 blocked acquires).
+[2026-09-21 23:40:57.920] [[32minfo[0m] [0] Processed shot 4, memory=1.08 GB, time=40.7801s.
+[2026-09-21 23:40:57.989] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:41:38.623] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:41:38.623] [[32minfo[0m] [0] raw checkpoint store: shot 5 spent 11.7312 s in store() and 28.4222 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:41:38.624] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 12.0399 s (2.81017 GB/s), read 31.51 GB in 16.017 s (2.11238 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:41:38.624] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00153185 s in the writer, 0 s in the owner, slot wait 11.677 s (597 blocked acquires).
+[2026-09-21 23:41:38.624] [[32minfo[0m] [0] Processed shot 5, memory=1.08 GB, time=40.7034s.
+[2026-09-21 23:41:38.693] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:42:17.394] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:42:17.394] [[32minfo[0m] [0] raw checkpoint store: shot 6 spent 11.6117 s in store() and 26.6007 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:42:17.394] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 11.9158 s (2.83943 GB/s), read 31.51 GB in 14.5301 s (2.32854 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:42:17.394] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00155869 s in the writer, 0 s in the owner, slot wait 11.5565 s (597 blocked acquires).
+[2026-09-21 23:42:17.394] [[32minfo[0m] [0] Processed shot 6, memory=1.08 GB, time=38.7701s.
+[2026-09-21 23:42:17.464] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:43:00.232] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:43:00.232] [[32minfo[0m] [0] raw checkpoint store: shot 7 spent 12.8878 s in store() and 29.4023 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:43:00.233] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 13.2239 s (2.55856 GB/s), read 31.51 GB in 15.2931 s (2.21238 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:43:00.233] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00191283 s in the writer, 0 s in the owner, slot wait 12.8338 s (597 blocked acquires).
+[2026-09-21 23:43:00.233] [[32minfo[0m] [0] Processed shot 7, memory=1.08 GB, time=42.8375s.
+[2026-09-21 23:43:00.302] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:43:43.842] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:43:43.843] [[32minfo[0m] [0] raw checkpoint store: shot 8 spent 14.1139 s in store() and 28.8295 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:43:43.843] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 14.4411 s (2.3429 GB/s), read 31.51 GB in 15.9794 s (2.11735 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:43:43.843] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.0019065 s in the writer, 0 s in the owner, slot wait 14.0557 s (597 blocked acquires).
+[2026-09-21 23:43:43.843] [[32minfo[0m] [0] Processed shot 8, memory=1.08 GB, time=43.6095s.
+[2026-09-21 23:43:43.912] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:44:22.666] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:44:22.666] [[32minfo[0m] [0] raw checkpoint store: shot 9 spent 12.8822 s in store() and 25.3105 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:44:22.666] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 13.2661 s (2.55041 GB/s), read 31.51 GB in 14.399 s (2.34975 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:44:22.666] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00236851 s in the writer, 0 s in the owner, slot wait 12.8151 s (597 blocked acquires).
+[2026-09-21 23:44:22.666] [[32minfo[0m] [0] Processed shot 9, memory=1.08 GB, time=38.8224s.
+[2026-09-21 23:44:22.736] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:45:06.820] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:45:06.821] [[32minfo[0m] [0] raw checkpoint store: shot 10 spent 13.7435 s in store() and 29.7365 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:45:06.821] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 14.1313 s (2.39427 GB/s), read 31.51 GB in 15.0279 s (2.25142 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:45:06.821] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00272966 s in the writer, 0 s in the owner, slot wait 13.6883 s (597 blocked acquires).
+[2026-09-21 23:45:06.821] [[32minfo[0m] [0] Processed shot 10, memory=1.08 GB, time=44.1542s.
+[2026-09-21 23:45:06.889] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:45:47.477] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:45:47.477] [[32minfo[0m] [0] raw checkpoint store: shot 11 spent 12.3362 s in store() and 27.7067 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:45:47.477] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 12.7429 s (2.65513 GB/s), read 31.51 GB in 14.4901 s (2.33499 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:45:47.477] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00200448 s in the writer, 0 s in the owner, slot wait 12.2684 s (597 blocked acquires).
+[2026-09-21 23:45:47.477] [[32minfo[0m] [0] Processed shot 11, memory=1.08 GB, time=40.6556s.
+[2026-09-21 23:45:47.547] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:46:30.487] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:46:30.487] [[32minfo[0m] [0] raw checkpoint store: shot 12 spent 15.5529 s in store() and 26.8734 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:46:30.487] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 15.865 s (2.13262 GB/s), read 31.51 GB in 15.2716 s (2.21548 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:46:30.487] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00177852 s in the writer, 0 s in the owner, slot wait 15.4978 s (597 blocked acquires).
+[2026-09-21 23:46:30.487] [[32minfo[0m] [0] Processed shot 12, memory=1.08 GB, time=43.0093s.
+[2026-09-21 23:46:30.557] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:47:12.691] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:47:12.691] [[32minfo[0m] [0] raw checkpoint store: shot 13 spent 14.2272 s in store() and 27.2328 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:47:12.691] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 14.6084 s (2.31607 GB/s), read 31.51 GB in 15.3457 s (2.20479 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:47:12.691] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00158142 s in the writer, 0 s in the owner, slot wait 14.1701 s (597 blocked acquires).
+[2026-09-21 23:47:12.691] [[32minfo[0m] [0] Processed shot 13, memory=1.08 GB, time=42.2031s.
+[2026-09-21 23:47:12.759] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:47:53.145] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:47:53.146] [[32minfo[0m] [0] raw checkpoint store: shot 14 spent 12.1725 s in store() and 27.3462 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:47:53.146] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 12.5876 s (2.68789 GB/s), read 31.51 GB in 14.5383 s (2.32724 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:47:53.146] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00205999 s in the writer, 0 s in the owner, slot wait 12.1083 s (597 blocked acquires).
+[2026-09-21 23:47:53.146] [[32minfo[0m] [0] Processed shot 14, memory=1.08 GB, time=40.4541s.
+[2026-09-21 23:47:53.215] [[32minfo[0m] [0] Saving damping coefficients to file: "./projects/example/coefficients"
+[2026-09-21 23:48:33.713] [[32minfo[0m] [0] raw checkpoint store: shot ratio 1 (31.51 GB -> 31.51 GB across the restored levels).
+[2026-09-21 23:48:33.714] [[32minfo[0m] [0] raw checkpoint store: shot 15 spent 12.0961 s in store() and 27.9218 s in level(); device memory in use at the end of the shot (peak) 2.38 GB.
+[2026-09-21 23:48:33.714] [[32minfo[0m] [0] raw checkpoint store [gpu 0] disk: wrote 31.51 GB in 12.4273 s (2.72257 GB/s), read 31.51 GB in 15.1548 s (2.23256 GB/s); next shot overwrites /tmp/cristiano.kunas/thesis/ckpt-disk/gpu_ckpt_raw_gpu0_348484.bin.
+[2026-09-21 23:48:33.714] [[32minfo[0m] [0] raw checkpoint store [gpu 0] ring: fill-event wait 0.00155573 s in the writer, 0 s in the owner, slot wait 12.044 s (597 blocked acquires).
+[2026-09-21 23:48:33.714] [[32minfo[0m] [0] Processed shot 15, memory=1.08 GB, time=40.5674s.
+[2026-09-21 23:48:33.715] [[32minfo[0m] [0] Saving image to "/tmp/cristiano.kunas/thesis/rtm-run-med-raw-1/./projects/example/partials/rtm_image_before_posprocess_0.bin".
+[2026-09-21 23:48:33.719] [[32minfo[0m] [0] Applying source illumination compensation.
+[2026-09-21 23:48:33.719] [[32minfo[0m] [0] Saving source illumination in "/tmp/cristiano.kunas/thesis/rtm-run-med-raw-1/./projects/example/partials/source_illumination.bin"
+[2026-09-21 23:48:33.723] [[32minfo[0m] [0] Applying receiver illumination compensation.
+[2026-09-21 23:48:33.723] [[32minfo[0m] [0] Saving receiver illumination in "/tmp/cristiano.kunas/thesis/rtm-run-med-raw-1/./projects/example/partials/receiver_illumination.bin"
+[2026-09-21 23:48:34.707] [[32minfo[0m] [0] Writing RTM image to "/tmp/cristiano.kunas/thesis/rtm-run-med-raw-1/./projects/example/data/rtm_image.bin".
+Total execution time: 691.392 seconds.
