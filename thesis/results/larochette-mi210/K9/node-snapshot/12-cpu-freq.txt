@@ -1,0 +1,11 @@
+smt: on
+boost:  no_turbo: 0
+policy0: governor=powersave cur=792197 min=800000 max=4000000
+policy1: governor=powersave cur=1131200 min=800000 max=4000000
+policy10: governor=powersave cur=800000 min=800000 max=4000000
+policy100: governor=powersave cur=800000 min=800000 max=4000000
+policy101: governor=powersave cur=800000 min=800000 max=4000000
+policy102: governor=powersave cur=800000 min=800000 max=4000000
+policy103: governor=powersave cur=800000 min=800000 max=4000000
+policy104: governor=powersave cur=800000 min=800000 max=4000000
+(politicas: 192)
