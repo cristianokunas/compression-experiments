@@ -28,7 +28,7 @@ TAG=$(git -C "$W" rev-parse --short "$ARCTO_RC_TAG^{commit}"); B="build_$TAG"   
 if [ ! -x "$W/$B/bin/benchmark_zfp_single" ]; then
   inSIF "cd $W && cmake -S . -B $B -D CMAKE_PREFIX_PATH=/opt/rocm -D CMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -D CMAKE_HIP_ARCHITECTURES=$GFX -D CMAKE_BUILD_TYPE=Release -D BUILD_BENCHMARKS=ON -D BUILD_TESTS=OFF $WAVE32_FLAG \
-    > $B.configure.log 2>&1 && cmake --build $B -j $(nproc) --target benchmark_lz4_chunked \
+    > $B.configure.log 2>&1 && cmake --build $B -j $(nproc) --target benchmark_lz4_chunked --target benchmark_snappy_chunked \
     --target benchmark_cascaded_chunked --target benchmark_zfp_single > $B.build.log 2>&1" \
     || { echo "BUILD FAIL $ARCTO_RC_TAG" >&2; tail -8 "$W/$B.build.log" >&2; exit 1; }
 fi
