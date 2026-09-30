@@ -17,7 +17,7 @@
   BDFID:                   0                                  
   Compute Unit:            96                                 
   Name:                    gfx90a                             
-  Uuid:                    GPU-6d59ceb7bd4f720f               
+  Uuid:                    GPU-8ef36215c7a2390a               
   Marketing Name:          AMD Instinct MI210                 
   Vendor Name:             AMD                                
   Cache Info:              

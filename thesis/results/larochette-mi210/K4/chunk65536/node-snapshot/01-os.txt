@@ -1,4 +1,4 @@
-Linux larochette-2 6.8.0-83-generic #83-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  5 21:46:54 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+Linux larochette-1 6.8.0-83-generic #83-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  5 21:46:54 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
 
 PRETTY_NAME="Ubuntu 24.04.3 LTS"
 NAME="Ubuntu"
@@ -14,6 +14,6 @@ PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-poli
 UBUNTU_CODENAME=noble
 LOGO=ubuntu-logo
 
-BOOT_IMAGE=/boot/vmlinuz-6.8.0-83-generic root=UUID=e16bd81d-c46a-4c6f-a877-25224376d885 ro console=tty0 console=ttyS0,115200 modprobe.blacklist=nouveau
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-83-generic root=UUID=39ff2104-1c70-43e2-a283-8db1b8167e64 ro console=tty0 console=ttyS0,115200 modprobe.blacklist=nouveau
 
 ldd (Ubuntu GLIBC 2.39-0ubuntu8.5) 2.39
