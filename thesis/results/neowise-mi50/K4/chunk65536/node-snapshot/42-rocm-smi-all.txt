@@ -67,30 +67,30 @@ GPU[6]		: VBIOS version: 113-D1631700-111
 GPU[7]		: VBIOS version: 113-D1631700-111
 ==========================================================================================
 ====================================== Temperature =======================================
-GPU[0]		: Temperature (Sensor edge) (C): 26.0
-GPU[0]		: Temperature (Sensor junction) (C): 26.0
-GPU[0]		: Temperature (Sensor memory) (C): 24.0
-GPU[1]		: Temperature (Sensor edge) (C): 25.0
-GPU[1]		: Temperature (Sensor junction) (C): 27.0
-GPU[1]		: Temperature (Sensor memory) (C): 29.0
-GPU[2]		: Temperature (Sensor edge) (C): 30.0
-GPU[2]		: Temperature (Sensor junction) (C): 31.0
-GPU[2]		: Temperature (Sensor memory) (C): 28.0
-GPU[3]		: Temperature (Sensor edge) (C): 27.0
-GPU[3]		: Temperature (Sensor junction) (C): 31.0
-GPU[3]		: Temperature (Sensor memory) (C): 27.0
-GPU[4]		: Temperature (Sensor edge) (C): 25.0
-GPU[4]		: Temperature (Sensor junction) (C): 26.0
-GPU[4]		: Temperature (Sensor memory) (C): 25.0
-GPU[5]		: Temperature (Sensor edge) (C): 26.0
-GPU[5]		: Temperature (Sensor junction) (C): 27.0
-GPU[5]		: Temperature (Sensor memory) (C): 24.0
-GPU[6]		: Temperature (Sensor edge) (C): 29.0
-GPU[6]		: Temperature (Sensor junction) (C): 30.0
-GPU[6]		: Temperature (Sensor memory) (C): 29.0
-GPU[7]		: Temperature (Sensor edge) (C): 27.0
-GPU[7]		: Temperature (Sensor junction) (C): 29.0
-GPU[7]		: Temperature (Sensor memory) (C): 28.0
+GPU[0]		: Temperature (Sensor edge) (C): 27.0
+GPU[0]		: Temperature (Sensor junction) (C): 29.0
+GPU[0]		: Temperature (Sensor memory) (C): 27.0
+GPU[1]		: Temperature (Sensor edge) (C): 28.0
+GPU[1]		: Temperature (Sensor junction) (C): 29.0
+GPU[1]		: Temperature (Sensor memory) (C): 30.0
+GPU[2]		: Temperature (Sensor edge) (C): 32.0
+GPU[2]		: Temperature (Sensor junction) (C): 32.0
+GPU[2]		: Temperature (Sensor memory) (C): 29.0
+GPU[3]		: Temperature (Sensor edge) (C): 28.0
+GPU[3]		: Temperature (Sensor junction) (C): 32.0
+GPU[3]		: Temperature (Sensor memory) (C): 29.0
+GPU[4]		: Temperature (Sensor edge) (C): 27.0
+GPU[4]		: Temperature (Sensor junction) (C): 28.0
+GPU[4]		: Temperature (Sensor memory) (C): 26.0
+GPU[5]		: Temperature (Sensor edge) (C): 27.0
+GPU[5]		: Temperature (Sensor junction) (C): 29.0
+GPU[5]		: Temperature (Sensor memory) (C): 26.0
+GPU[6]		: Temperature (Sensor edge) (C): 33.0
+GPU[6]		: Temperature (Sensor junction) (C): 33.0
+GPU[6]		: Temperature (Sensor memory) (C): 31.0
+GPU[7]		: Temperature (Sensor edge) (C): 29.0
+GPU[7]		: Temperature (Sensor junction) (C): 31.0
+GPU[7]		: Temperature (Sensor memory) (C): 29.0
 ==========================================================================================
 =============================== Current clock frequencies ================================
 GPU[0]		: fclk clock level: 0: (550Mhz)
@@ -138,13 +138,13 @@ GPU[7]		: pcie clock level: 1 (8.0GT/s x16)
 GPU[0]		: Fan Level: 37 (15%)
 GPU[0]		: Fan RPM: 0
 GPU[1]		: Fan Level: 37 (15%)
-GPU[1]		: Fan RPM: 55
+GPU[1]		: Fan RPM: 237
 GPU[2]		: Fan Level: 37 (15%)
 GPU[2]		: Fan RPM: 0
 GPU[3]		: Fan Level: 37 (15%)
 GPU[3]		: Fan RPM: 0
 GPU[4]		: Fan Level: 37 (15%)
-GPU[4]		: Fan RPM: 545
+GPU[4]		: Fan RPM: 443
 GPU[5]		: Fan Level: 37 (15%)
 GPU[5]		: Fan RPM: 0
 GPU[6]		: Fan Level: 37 (15%)
@@ -253,12 +253,12 @@ GPU[7]		: 7. Available power profile (#7 of 7): BOOTUP DEFAULT*
 =================================== Power Consumption ====================================
 GPU[0]		: Current Socket Graphics Package Power (W): 18.0
 GPU[1]		: Current Socket Graphics Package Power (W): 23.0
-GPU[2]		: Current Socket Graphics Package Power (W): 19.0
-GPU[3]		: Current Socket Graphics Package Power (W): 22.0
-GPU[4]		: Current Socket Graphics Package Power (W): 15.0
+GPU[2]		: Current Socket Graphics Package Power (W): 23.0
+GPU[3]		: Current Socket Graphics Package Power (W): 23.0
+GPU[4]		: Current Socket Graphics Package Power (W): 16.0
 GPU[5]		: Current Socket Graphics Package Power (W): 15.0
 GPU[6]		: Current Socket Graphics Package Power (W): 19.0
-GPU[7]		: Current Socket Graphics Package Power (W): 22.0
+GPU[7]		: Current Socket Graphics Package Power (W): 20.0
 ==========================================================================================
 ============================== Supported clock frequencies ===============================
 GPU[0]		: 

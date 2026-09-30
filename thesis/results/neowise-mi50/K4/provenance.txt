@@ -1,4 +1,4 @@
-date=2026-09-29T04:39:07+02:00
+date=2026-09-30T04:38:40+02:00
 host=neowise-3
 node=neowise-mi50 gfx=gfx906
 sif=/home/ckunas/arcto_toolchain.sif
@@ -7,3 +7,4 @@ reps=30 warmup=3
 arcto_rc=bench/thesis-2026-10-rc1 mamute=bc4f6ec9 fletcher=b7d6e7a
 driver=unknown
 HIP_VISIBLE_DEVICES=0
+cpu_governor=performance(x96) 

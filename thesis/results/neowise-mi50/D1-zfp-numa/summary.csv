@@ -1,0 +1,3 @@
+node,bench,clock,numa,n,comp_med,comp_q1,comp_q3,dec_med,dec_q1,dec_q3,comp_med_per_process
+neowise-mi50 D1-zfp-numa,zfp,auto,free,90,13.1290,13.1149,13.1518,38.2927,38.2227,38.3959,13.1218 13.1406 13.1287
+neowise-mi50 D1-zfp-numa,zfp,auto,near,90,13.1520,13.1399,13.1641,38.2974,38.1958,38.3865,13.1434 13.1604 13.1517

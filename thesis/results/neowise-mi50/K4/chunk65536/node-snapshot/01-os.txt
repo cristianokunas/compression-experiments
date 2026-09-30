@@ -14,6 +14,6 @@ PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-poli
 UBUNTU_CODENAME=noble
 LOGO=ubuntu-logo
 
-BOOT_IMAGE=/boot/vmlinuz-6.8.0-83-generic root=UUID=52c5e9ab-3b60-4da3-8f08-15ac11bd0f7d ro console=tty0 console=ttyS0,115200 modprobe.blacklist=nouveau
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-83-generic root=UUID=460114ff-89d5-4156-8f15-f2d40f77f519 ro console=tty0 console=ttyS0,115200 modprobe.blacklist=nouveau
 
 ldd (Ubuntu GLIBC 2.39-0ubuntu8.5) 2.39

@@ -1,2 +1,2 @@
 Files,Duplicate data,Size in MB,Pages,Avg page size in KB,Max page size in KB,Ucompressed size in bytes,Compressed size in bytes,Compression ratio,Compression throughput (uncompressed) in GB/s,Decompression throughput (uncompressed) in GB/s,Compression time (ms),Decompression time (ms),Transfer H2D (ms),Transfer D2H (ms),Total time (ms),Avg chunk time (ms),Comp throughput stddev (GB/s),Decomp throughput stddev (GB/s),Comp time stddev (ms),Decomp time stddev (ms)
-1,64,60.817408,1040,58.478277,65.536000,60817408,61056774,1.00,2.37,60.81,25.712,1.000,15.731,15.793,57.235,0.024723,0.0000,0.5740,0.0003,0.0094
+1,64,60.817408,1040,58.478277,65.536000,60817408,61056774,1.00,2.38,54.12,25.589,1.124,15.663,15.724,56.975,0.024605,0.0001,7.7002,0.0006,0.1568

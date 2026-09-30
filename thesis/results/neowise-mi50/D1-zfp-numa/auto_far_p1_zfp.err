@@ -1,0 +1,2 @@
+numa_sched_setaffinity_v2_int() failed: Invalid argument
+sched_setaffinity: Invalid argument
