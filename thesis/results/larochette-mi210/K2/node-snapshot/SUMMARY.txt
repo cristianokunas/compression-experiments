@@ -1,7 +1,7 @@
-host:    larochette-1  (2026-09-22T02:18:40+02:00)
+host:    larochette-1  (2026-09-30T02:39:03+02:00)
 so:      Ubuntu 24.04.3 LTS  kernel 6.8.0-83-generic
 cpu:     INTEL(R) XEON(R) PLATINUM 8568Y+  x192
 mem:     503 GiB
-governor:powersave  smt:on
+governor:performance  smt:on
 gpu:     AMD (gfx90a)  driver amdgpu 6.14.14
 result:  /home/ckunas/thesis-2026-10/larochette-mi210/K2 em nfs:/export/home/ckunas nfs4

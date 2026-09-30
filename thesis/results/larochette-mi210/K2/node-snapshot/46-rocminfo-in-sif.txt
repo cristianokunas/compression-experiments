@@ -1,3 +1,4 @@
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
   Name:                    INTEL(R) XEON(R) PLATINUM 8568Y+   
   Marketing Name:          INTEL(R) XEON(R) PLATINUM 8568Y+   
   Vendor Name:             CPU                                
