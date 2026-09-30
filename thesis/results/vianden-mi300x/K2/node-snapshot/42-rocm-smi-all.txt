@@ -67,10 +67,10 @@ GPU[6]		: VBIOS version: 113-M3000108-103
 GPU[7]		: VBIOS version: 113-M3000108-103
 ==========================================================================================
 ====================================== Temperature =======================================
-GPU[0]		: Temperature (Sensor junction) (C): 53.0
-GPU[0]		: Temperature (Sensor memory) (C): 46.0
-GPU[1]		: Temperature (Sensor junction) (C): 45.0
-GPU[1]		: Temperature (Sensor memory) (C): 40.0
+GPU[0]		: Temperature (Sensor junction) (C): 52.0
+GPU[0]		: Temperature (Sensor memory) (C): 45.0
+GPU[1]		: Temperature (Sensor junction) (C): 44.0
+GPU[1]		: Temperature (Sensor memory) (C): 39.0
 GPU[2]		: Temperature (Sensor junction) (C): 46.0
 GPU[2]		: Temperature (Sensor memory) (C): 41.0
 GPU[3]		: Temperature (Sensor junction) (C): 53.0
@@ -87,7 +87,7 @@ GPU[7]		: Temperature (Sensor memory) (C): 40.0
 =============================== Current clock frequencies ================================
 GPU[0]		: fclk clock level: 0: (1300Mhz)
 GPU[0]		: mclk clock level: 0: (900Mhz)
-GPU[0]		: sclk clock level: S: (131Mhz)
+GPU[0]		: sclk clock level: S: (132Mhz)
 GPU[0]		: socclk clock level: S: (29Mhz)
 GPU[1]		: fclk clock level: 0: (1300Mhz)
 GPU[1]		: mclk clock level: 0: (900Mhz)
@@ -95,7 +95,7 @@ GPU[1]		: sclk clock level: S: (132Mhz)
 GPU[1]		: socclk clock level: S: (29Mhz)
 GPU[2]		: fclk clock level: 0: (1300Mhz)
 GPU[2]		: mclk clock level: 0: (900Mhz)
-GPU[2]		: sclk clock level: S: (131Mhz)
+GPU[2]		: sclk clock level: S: (132Mhz)
 GPU[2]		: socclk clock level: S: (29Mhz)
 GPU[3]		: fclk clock level: 0: (1300Mhz)
 GPU[3]		: mclk clock level: 0: (900Mhz)
@@ -111,7 +111,7 @@ GPU[5]		: sclk clock level: S: (132Mhz)
 GPU[5]		: socclk clock level: S: (29Mhz)
 GPU[6]		: fclk clock level: 0: (1300Mhz)
 GPU[6]		: mclk clock level: 0: (900Mhz)
-GPU[6]		: sclk clock level: S: (131Mhz)
+GPU[6]		: sclk clock level: S: (132Mhz)
 GPU[6]		: socclk clock level: S: (29Mhz)
 GPU[7]		: fclk clock level: 0: (1300Mhz)
 GPU[7]		: mclk clock level: 0: (900Mhz)
@@ -179,11 +179,11 @@ GPU[6]		: get_power_profiles, Not supported on the given system
 GPU[7]		: get_power_profiles, Not supported on the given system
 ==========================================================================================
 =================================== Power Consumption ====================================
-GPU[0]		: Current Socket Graphics Package Power (W): 163.0
+GPU[0]		: Current Socket Graphics Package Power (W): 162.0
 GPU[1]		: Current Socket Graphics Package Power (W): 156.0
-GPU[2]		: Current Socket Graphics Package Power (W): 157.0
+GPU[2]		: Current Socket Graphics Package Power (W): 158.0
 GPU[3]		: Current Socket Graphics Package Power (W): 159.0
-GPU[4]		: Current Socket Graphics Package Power (W): 166.0
+GPU[4]		: Current Socket Graphics Package Power (W): 165.0
 GPU[5]		: Current Socket Graphics Package Power (W): 151.0
 GPU[6]		: Current Socket Graphics Package Power (W): 159.0
 GPU[7]		: Current Socket Graphics Package Power (W): 152.0
@@ -249,7 +249,7 @@ GPU[2]		: 1: 1100Mhz
 GPU[2]		: 2: 1300Mhz
 GPU[2]		: 
 GPU[2]		: Supported sclk frequencies on GPU2
-GPU[2]		: S: 131Mhz *
+GPU[2]		: S: 132Mhz *
 GPU[2]		: 0: 500Mhz
 GPU[2]		: 1: 2100Mhz
 GPU[2]		: 
@@ -384,26 +384,26 @@ GPU[7]		:
 ==========================================================================================
 =================================== % time GPU is busy ===================================
 GPU[0]		: GPU use (%): 0
-GPU[0]		: GFX Activity: 6786645
+GPU[0]		: GFX Activity: 268490213
 GPU[1]		: GPU use (%): 0
-GPU[1]		: GFX Activity: 84219
+GPU[1]		: GFX Activity: 440986
 GPU[2]		: GPU use (%): 0
-GPU[2]		: GFX Activity: 84140
+GPU[2]		: GFX Activity: 440777
 GPU[3]		: GPU use (%): 0
-GPU[3]		: GFX Activity: 84238
+GPU[3]		: GFX Activity: 440914
 GPU[4]		: GPU use (%): 0
-GPU[4]		: GFX Activity: 84210
+GPU[4]		: GFX Activity: 438480
 GPU[5]		: GPU use (%): 0
-GPU[5]		: GFX Activity: 83198
+GPU[5]		: GFX Activity: 431839
 GPU[6]		: GPU use (%): 0
-GPU[6]		: GFX Activity: 81057
+GPU[6]		: GFX Activity: 421403
 GPU[7]		: GPU use (%): 0
-GPU[7]		: GFX Activity: 78082
+GPU[7]		: GFX Activity: 407010
 ==========================================================================================
 =================================== Current Memory Use ===================================
 GPU[0]		: GPU Memory Allocated (VRAM%): 0
 GPU[0]		: GPU Memory Read/Write Activity (%): 0
-GPU[0]		: Memory Activity: 123345
+GPU[0]		: Memory Activity: 2050186
 GPU[0]		: Avg. Memory Bandwidth: 0
 GPU[1]		: GPU Memory Allocated (VRAM%): 0
 GPU[1]		: GPU Memory Read/Write Activity (%): 0
@@ -763,22 +763,22 @@ WARNING: GPU[7]	: Voltage curve Points unsupported.
 ================================== Voltage Curve Points ==================================
 ==========================================================================================
 ==================================== Consumed Energy =====================================
-GPU[0]		: Energy counter: 42004702267
-GPU[0]		: Accumulated Energy (uJ): 642671952696.86
-GPU[1]		: Energy counter: 38478790753
-GPU[1]		: Accumulated Energy (uJ): 588725505860.15
-GPU[2]		: Energy counter: 38852858735
-GPU[2]		: Accumulated Energy (uJ): 594448746056.09
-GPU[3]		: Energy counter: 39074537003
-GPU[3]		: Accumulated Energy (uJ): 597840423598.78
-GPU[4]		: Energy counter: 40563628007
-GPU[4]		: Accumulated Energy (uJ): 620623516244.0
-GPU[5]		: Energy counter: 37016721181
-GPU[5]		: Accumulated Energy (uJ): 566355841129.68
-GPU[6]		: Energy counter: 38885841611
-GPU[6]		: Accumulated Energy (uJ): 594953384065.19
-GPU[7]		: Energy counter: 37194783359
-GPU[7]		: Accumulated Energy (uJ): 569080192487.04
+GPU[0]		: Energy counter: 179574329421
+GPU[0]		: Accumulated Energy (uJ): 2747487274392.39
+GPU[1]		: Energy counter: 138417877112
+GPU[1]		: Accumulated Energy (uJ): 2117793546214.71
+GPU[2]		: Energy counter: 139954337790
+GPU[2]		: Accumulated Energy (uJ): 2141301394881.17
+GPU[3]		: Energy counter: 141064747150
+GPU[3]		: Accumulated Energy (uJ): 2158290658300.97
+GPU[4]		: Energy counter: 146523296374
+GPU[4]		: Accumulated Energy (uJ): 2241806462469.3
+GPU[5]		: Energy counter: 133799620178
+GPU[5]		: Accumulated Energy (uJ): 2047134214243.65
+GPU[6]		: Energy counter: 140802347948
+GPU[6]		: Accumulated Energy (uJ): 2154275950460.32
+GPU[7]		: Energy counter: 134738374507
+GPU[7]		: Accumulated Energy (uJ): 2061497155656.41
 ==========================================================================================
 =============================== Current Compute Partition ================================
 GPU[0]		: Compute Partition: SPX
@@ -804,16 +804,16 @@ GPU[7]		: Memory Partition: NPS1
 GPU[0]		: Metric Version and Size (Bytes): 1.8 3872
 GPU[0]		: temperature_edge (C): N/A
 GPU[0]		: temperature_hotspot (C): 52
-GPU[0]		: temperature_mem (C): 46
+GPU[0]		: temperature_mem (C): 45
 GPU[0]		: temperature_vrgfx (C): N/A
-GPU[0]		: temperature_vrsoc (C): 51
+GPU[0]		: temperature_vrsoc (C): 50
 GPU[0]		: temperature_vrmem (C): N/A
 GPU[0]		: average_gfx_activity (%): 0
 GPU[0]		: average_umc_activity (%): 0
 GPU[0]		: average_mm_activity (%): N/A
 GPU[0]		: average_socket_power (W): N/A
-GPU[0]		: energy_accumulator (15.259uJ (2^-16)): 42004766530
-GPU[0]		: system_clock_counter (ns): 3808884548916
+GPU[0]		: energy_accumulator (15.259uJ (2^-16)): 179574382145
+GPU[0]		: system_clock_counter (ns): 13580726709625
 GPU[0]		: average_gfxclk_frequency (MHz): N/A
 GPU[0]		: average_socclk_frequency (MHz): N/A
 GPU[0]		: average_uclk_frequency (MHz): N/A
@@ -821,9 +821,9 @@ GPU[0]		: average_vclk0_frequency (MHz): N/A
 GPU[0]		: average_dclk0_frequency (MHz): N/A
 GPU[0]		: average_vclk1_frequency (MHz): N/A
 GPU[0]		: average_dclk1_frequency (MHz): N/A
-GPU[0]		: current_gfxclk (MHz): 133
+GPU[0]		: current_gfxclk (MHz): 131
 GPU[0]		: current_socclk (MHz): 30
-GPU[0]		: current_uclk (MHz): 900
+GPU[0]		: current_uclk (MHz): 901
 GPU[0]		: current_vclk0 (MHz): 29
 GPU[0]		: current_dclk0 (MHz): 22
 GPU[0]		: current_vclk1 (MHz): 29
@@ -832,36 +832,36 @@ GPU[0]		: throttle_status: N/A
 GPU[0]		: current_fan_speed (rpm): N/A
 GPU[0]		: pcie_link_width (Lanes): 16
 GPU[0]		: pcie_link_speed (0.1 GT/s): 320
-GPU[0]		: gfx_activity_acc (%): 6786645
-GPU[0]		: mem_activity_acc (%): 123345
+GPU[0]		: gfx_activity_acc (%): 268490213
+GPU[0]		: mem_activity_acc (%): 2050186
 GPU[0]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[0]		: firmware_timestamp (10ns resolution): 3902680052480
+GPU[0]		: firmware_timestamp (10ns resolution): 13652374019840
 GPU[0]		: voltage_soc (mV): N/A
 GPU[0]		: voltage_gfx (mV): N/A
 GPU[0]		: voltage_mem (mV): N/A
 GPU[0]		: indep_throttle_status: N/A
-GPU[0]		: current_socket_power (W): 163
+GPU[0]		: current_socket_power (W): 162
 GPU[0]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[0]		: gfxclk_lock_status: 0
 GPU[0]		: xgmi_link_width: 16
 GPU[0]		: xgmi_link_speed (Gbps): 32
-GPU[0]		: pcie_bandwidth_acc (GB/s): 2244831773
-GPU[0]		: pcie_bandwidth_inst (GB/s): 18
+GPU[0]		: pcie_bandwidth_acc (GB/s): 48617179270
+GPU[0]		: pcie_bandwidth_inst (GB/s): 30
 GPU[0]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[0]		: pcie_replay_count_acc (Count): 0
 GPU[0]		: pcie_replay_rover_count_acc (Count): 0
 GPU[0]		: xgmi_read_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
 GPU[0]		: xgmi_write_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
-GPU[0]		: current_gfxclks (MHz): [133, 133, 132, 132, 131, 132, 132, 132]
+GPU[0]		: current_gfxclks (MHz): [131, 131, 132, 132, 131, 132, 132, 132]
 GPU[0]		: current_socclks (MHz): [30, 28, 28, 28]
 GPU[0]		: current_vclk0s (MHz): [29, 29, 29, 29]
 GPU[0]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[0]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0]		: pcie_nak_sent_count_acc (Count): 0
 GPU[0]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[0]		: accumulation_counter (Count): 3760677
+GPU[0]		: accumulation_counter (Count): 13509981
 GPU[0]		: prochot_residency_acc (Count): 0
-GPU[0]		: ppt_residency_acc (Count): 4455
+GPU[0]		: ppt_residency_acc (Count): 102056
 GPU[0]		: socket_thm_residency_acc (Count): 0
 GPU[0]		: vr_thm_residency_acc (Count): 0
 GPU[0]		: hbm_thm_residency_acc (Count): 0
@@ -893,7 +893,7 @@ GPU[0] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[0] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [6945525, 6755964, 6761855, 6775225, 6779870, 6777214, 6766982, 6730522]
+GPU[0] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [270159186, 268098850, 268256253, 268191306, 268395459, 268388005, 268356065, 268076579]
 GPU[0] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -925,7 +925,7 @@ GPU[0] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[0] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[0] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3244542, 3244552, 3244553, 3244572, 3244573, 3244579, 3244580, 3244561]
+GPU[0] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [7593626, 7593584, 7593571, 7593656, 7593671, 7593646, 7593630, 7593673]
 GPU[0] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -933,7 +933,7 @@ GPU[0] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[0] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[0] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3244542, 3244552, 3244553, 3244572, 3244573, 3244579, 3244580, 3244561]
+GPU[0] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [7593626, 7593584, 7593571, 7593656, 7593671, 7593646, 7593630, 7593673]
 GPU[0] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[0] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -953,8 +953,8 @@ GPU[1]		: average_gfx_activity (%): 0
 GPU[1]		: average_umc_activity (%): 0
 GPU[1]		: average_mm_activity (%): N/A
 GPU[1]		: average_socket_power (W): N/A
-GPU[1]		: energy_accumulator (15.259uJ (2^-16)): 38478912451
-GPU[1]		: system_clock_counter (ns): 3808890572675
+GPU[1]		: energy_accumulator (15.259uJ (2^-16)): 138417948672
+GPU[1]		: system_clock_counter (ns): 13580729953669
 GPU[1]		: average_gfxclk_frequency (MHz): N/A
 GPU[1]		: average_socclk_frequency (MHz): N/A
 GPU[1]		: average_uclk_frequency (MHz): N/A
@@ -964,7 +964,7 @@ GPU[1]		: average_vclk1_frequency (MHz): N/A
 GPU[1]		: average_dclk1_frequency (MHz): N/A
 GPU[1]		: current_gfxclk (MHz): 132
 GPU[1]		: current_socclk (MHz): 30
-GPU[1]		: current_uclk (MHz): 900
+GPU[1]		: current_uclk (MHz): 901
 GPU[1]		: current_vclk0 (MHz): 29
 GPU[1]		: current_dclk0 (MHz): 22
 GPU[1]		: current_vclk1 (MHz): 29
@@ -973,10 +973,10 @@ GPU[1]		: throttle_status: N/A
 GPU[1]		: current_fan_speed (rpm): N/A
 GPU[1]		: pcie_link_width (Lanes): 16
 GPU[1]		: pcie_link_speed (0.1 GT/s): 320
-GPU[1]		: gfx_activity_acc (%): 84219
+GPU[1]		: gfx_activity_acc (%): 440986
 GPU[1]		: mem_activity_acc (%): 0
 GPU[1]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[1]		: firmware_timestamp (10ns resolution): 3902686387720
+GPU[1]		: firmware_timestamp (10ns resolution): 13652376367840
 GPU[1]		: voltage_soc (mV): N/A
 GPU[1]		: voltage_gfx (mV): N/A
 GPU[1]		: voltage_mem (mV): N/A
@@ -986,21 +986,21 @@ GPU[1]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[1]		: gfxclk_lock_status: 0
 GPU[1]		: xgmi_link_width: 16
 GPU[1]		: xgmi_link_speed (Gbps): 32
-GPU[1]		: pcie_bandwidth_acc (GB/s): 67760945
-GPU[1]		: pcie_bandwidth_inst (GB/s): 26
+GPU[1]		: pcie_bandwidth_acc (GB/s): 246559466
+GPU[1]		: pcie_bandwidth_inst (GB/s): 29
 GPU[1]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[1]		: pcie_replay_count_acc (Count): 0
 GPU[1]		: pcie_replay_rover_count_acc (Count): 0
 GPU[1]		: xgmi_read_data_acc (kB): [0, 1, 1, 1, 1, 0, 1, 1]
 GPU[1]		: xgmi_write_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
-GPU[1]		: current_gfxclks (MHz): [132, 132, 131, 132, 132, 132, 131, 131]
+GPU[1]		: current_gfxclks (MHz): [132, 132, 132, 132, 132, 132, 131, 131]
 GPU[1]		: current_socclks (MHz): [30, 28, 28, 28]
 GPU[1]		: current_vclk0s (MHz): [29, 29, 29, 29]
 GPU[1]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[1]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1]		: pcie_nak_sent_count_acc (Count): 0
 GPU[1]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[1]		: accumulation_counter (Count): 3755018
+GPU[1]		: accumulation_counter (Count): 13504318
 GPU[1]		: prochot_residency_acc (Count): 0
 GPU[1]		: ppt_residency_acc (Count): 0
 GPU[1]		: socket_thm_residency_acc (Count): 0
@@ -1034,7 +1034,7 @@ GPU[1] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[1] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [91384, 89235, 87361, 84938, 82933, 80516, 78655, 78728]
+GPU[1] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [475517, 465152, 455856, 444189, 434442, 422634, 414749, 415354]
 GPU[1] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1066,7 +1066,7 @@ GPU[1] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[1] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[1] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3750584, 3750600, 3750584, 3750602, 3750599, 3750595, 3750606, 3750597]
+GPU[1] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [13490671, 13490683, 13490651, 13490728, 13490732, 13490751, 13490753, 13490712]
 GPU[1] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1074,7 +1074,7 @@ GPU[1] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[1] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[1] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3750584, 3750600, 3750584, 3750602, 3750599, 3750595, 3750606, 3750597]
+GPU[1] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [13490671, 13490683, 13490651, 13490728, 13490732, 13490751, 13490753, 13490712]
 GPU[1] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[1] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1094,8 +1094,8 @@ GPU[2]		: average_gfx_activity (%): 0
 GPU[2]		: average_umc_activity (%): 0
 GPU[2]		: average_mm_activity (%): N/A
 GPU[2]		: average_socket_power (W): N/A
-GPU[2]		: energy_accumulator (15.259uJ (2^-16)): 38853044909
-GPU[2]		: system_clock_counter (ns): 3808897258564
+GPU[2]		: energy_accumulator (15.259uJ (2^-16)): 139954440049
+GPU[2]		: system_clock_counter (ns): 13580733083690
 GPU[2]		: average_gfxclk_frequency (MHz): N/A
 GPU[2]		: average_socclk_frequency (MHz): N/A
 GPU[2]		: average_uclk_frequency (MHz): N/A
@@ -1105,7 +1105,7 @@ GPU[2]		: average_vclk1_frequency (MHz): N/A
 GPU[2]		: average_dclk1_frequency (MHz): N/A
 GPU[2]		: current_gfxclk (MHz): 131
 GPU[2]		: current_socclk (MHz): 30
-GPU[2]		: current_uclk (MHz): 900
+GPU[2]		: current_uclk (MHz): 901
 GPU[2]		: current_vclk0 (MHz): 29
 GPU[2]		: current_dclk0 (MHz): 22
 GPU[2]		: current_vclk1 (MHz): 29
@@ -1114,10 +1114,10 @@ GPU[2]		: throttle_status: N/A
 GPU[2]		: current_fan_speed (rpm): N/A
 GPU[2]		: pcie_link_width (Lanes): 16
 GPU[2]		: pcie_link_speed (0.1 GT/s): 320
-GPU[2]		: gfx_activity_acc (%): 84140
+GPU[2]		: gfx_activity_acc (%): 440777
 GPU[2]		: mem_activity_acc (%): 0
 GPU[2]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[2]		: firmware_timestamp (10ns resolution): 3902693160880
+GPU[2]		: firmware_timestamp (10ns resolution): 13652380125400
 GPU[2]		: voltage_soc (mV): N/A
 GPU[2]		: voltage_gfx (mV): N/A
 GPU[2]		: voltage_mem (mV): N/A
@@ -1127,8 +1127,8 @@ GPU[2]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[2]		: gfxclk_lock_status: 0
 GPU[2]		: xgmi_link_width: 16
 GPU[2]		: xgmi_link_speed (Gbps): 32
-GPU[2]		: pcie_bandwidth_acc (GB/s): 67670921
-GPU[2]		: pcie_bandwidth_inst (GB/s): 18
+GPU[2]		: pcie_bandwidth_acc (GB/s): 246467282
+GPU[2]		: pcie_bandwidth_inst (GB/s): 32
 GPU[2]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[2]		: pcie_replay_count_acc (Count): 0
 GPU[2]		: pcie_replay_rover_count_acc (Count): 0
@@ -1141,7 +1141,7 @@ GPU[2]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[2]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2]		: pcie_nak_sent_count_acc (Count): 0
 GPU[2]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[2]		: accumulation_counter (Count): 3749416
+GPU[2]		: accumulation_counter (Count): 13498713
 GPU[2]		: prochot_residency_acc (Count): 0
 GPU[2]		: ppt_residency_acc (Count): 0
 GPU[2]		: socket_thm_residency_acc (Count): 0
@@ -1175,7 +1175,7 @@ GPU[2] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[2] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [91474, 89077, 87168, 84862, 82962, 80493, 78570, 78510]
+GPU[2] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [476199, 464447, 455002, 444009, 434779, 422644, 414592, 414547]
 GPU[2] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1207,7 +1207,7 @@ GPU[2] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[2] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[2] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3744938, 3744927, 3744953, 3744954, 3744958, 3744941, 3744947, 3744957]
+GPU[2] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [13485032, 13484964, 13485065, 13485073, 13485099, 13485025, 13485078, 13485091]
 GPU[2] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1215,7 +1215,7 @@ GPU[2] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[2] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[2] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3744938, 3744927, 3744953, 3744954, 3744958, 3744941, 3744947, 3744957]
+GPU[2] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [13485032, 13484964, 13485065, 13485073, 13485099, 13485025, 13485078, 13485091]
 GPU[2] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[2] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1235,8 +1235,8 @@ GPU[3]		: average_gfx_activity (%): 0
 GPU[3]		: average_umc_activity (%): 0
 GPU[3]		: average_mm_activity (%): N/A
 GPU[3]		: average_socket_power (W): N/A
-GPU[3]		: energy_accumulator (15.259uJ (2^-16)): 39074774368
-GPU[3]		: system_clock_counter (ns): 3808903233391
+GPU[3]		: energy_accumulator (15.259uJ (2^-16)): 141064871508
+GPU[3]		: system_clock_counter (ns): 13580736349327
 GPU[3]		: average_gfxclk_frequency (MHz): N/A
 GPU[3]		: average_socclk_frequency (MHz): N/A
 GPU[3]		: average_uclk_frequency (MHz): N/A
@@ -1245,8 +1245,8 @@ GPU[3]		: average_dclk0_frequency (MHz): N/A
 GPU[3]		: average_vclk1_frequency (MHz): N/A
 GPU[3]		: average_dclk1_frequency (MHz): N/A
 GPU[3]		: current_gfxclk (MHz): 132
-GPU[3]		: current_socclk (MHz): 29
-GPU[3]		: current_uclk (MHz): 900
+GPU[3]		: current_socclk (MHz): 30
+GPU[3]		: current_uclk (MHz): 901
 GPU[3]		: current_vclk0 (MHz): 29
 GPU[3]		: current_dclk0 (MHz): 22
 GPU[3]		: current_vclk1 (MHz): 29
@@ -1255,10 +1255,10 @@ GPU[3]		: throttle_status: N/A
 GPU[3]		: current_fan_speed (rpm): N/A
 GPU[3]		: pcie_link_width (Lanes): 16
 GPU[3]		: pcie_link_speed (0.1 GT/s): 320
-GPU[3]		: gfx_activity_acc (%): 84238
+GPU[3]		: gfx_activity_acc (%): 440914
 GPU[3]		: mem_activity_acc (%): 0
 GPU[3]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[3]		: firmware_timestamp (10ns resolution): 3902698771360
+GPU[3]		: firmware_timestamp (10ns resolution): 13652382742920
 GPU[3]		: voltage_soc (mV): N/A
 GPU[3]		: voltage_gfx (mV): N/A
 GPU[3]		: voltage_mem (mV): N/A
@@ -1268,21 +1268,21 @@ GPU[3]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[3]		: gfxclk_lock_status: 0
 GPU[3]		: xgmi_link_width: 16
 GPU[3]		: xgmi_link_speed (Gbps): 32
-GPU[3]		: pcie_bandwidth_acc (GB/s): 67561797
-GPU[3]		: pcie_bandwidth_inst (GB/s): 18
+GPU[3]		: pcie_bandwidth_acc (GB/s): 246359915
+GPU[3]		: pcie_bandwidth_inst (GB/s): 33
 GPU[3]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[3]		: pcie_replay_count_acc (Count): 0
 GPU[3]		: pcie_replay_rover_count_acc (Count): 0
 GPU[3]		: xgmi_read_data_acc (kB): [0, 1, 1, 0, 0, 1, 0, 1]
 GPU[3]		: xgmi_write_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
 GPU[3]		: current_gfxclks (MHz): [132, 132, 132, 132, 131, 132, 131, 132]
-GPU[3]		: current_socclks (MHz): [29, 28, 28, 28]
+GPU[3]		: current_socclks (MHz): [30, 28, 28, 28]
 GPU[3]		: current_vclk0s (MHz): [29, 29, 29, 29]
 GPU[3]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[3]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3]		: pcie_nak_sent_count_acc (Count): 0
 GPU[3]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[3]		: accumulation_counter (Count): 3743757
+GPU[3]		: accumulation_counter (Count): 13493051
 GPU[3]		: prochot_residency_acc (Count): 0
 GPU[3]		: ppt_residency_acc (Count): 0
 GPU[3]		: socket_thm_residency_acc (Count): 0
@@ -1316,7 +1316,7 @@ GPU[3] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[3] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [91339, 89300, 87234, 84996, 83013, 80668, 78786, 78566]
+GPU[3] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [474156, 464580, 454774, 444228, 435021, 423729, 415935, 414886]
 GPU[3] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1348,7 +1348,7 @@ GPU[3] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[3] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[3] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3739304, 3739312, 3739298, 3739306, 3739322, 3739315, 3739320, 3739319]
+GPU[3] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [13479415, 13479402, 13479428, 13479422, 13479461, 13479447, 13479489, 13479457]
 GPU[3] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1356,7 +1356,7 @@ GPU[3] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[3] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[3] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3739304, 3739312, 3739298, 3739306, 3739322, 3739315, 3739320, 3739319]
+GPU[3] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [13479415, 13479402, 13479428, 13479422, 13479461, 13479447, 13479489, 13479457]
 GPU[3] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[3] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1376,8 +1376,8 @@ GPU[4]		: average_gfx_activity (%): 0
 GPU[4]		: average_umc_activity (%): 0
 GPU[4]		: average_mm_activity (%): N/A
 GPU[4]		: average_socket_power (W): N/A
-GPU[4]		: energy_accumulator (15.259uJ (2^-16)): 40563932734
-GPU[4]		: system_clock_counter (ns): 3808909734014
+GPU[4]		: energy_accumulator (15.259uJ (2^-16)): 146523458328
+GPU[4]		: system_clock_counter (ns): 13580739487731
 GPU[4]		: average_gfxclk_frequency (MHz): N/A
 GPU[4]		: average_socclk_frequency (MHz): N/A
 GPU[4]		: average_uclk_frequency (MHz): N/A
@@ -1386,8 +1386,8 @@ GPU[4]		: average_dclk0_frequency (MHz): N/A
 GPU[4]		: average_vclk1_frequency (MHz): N/A
 GPU[4]		: average_dclk1_frequency (MHz): N/A
 GPU[4]		: current_gfxclk (MHz): 132
-GPU[4]		: current_socclk (MHz): 29
-GPU[4]		: current_uclk (MHz): 900
+GPU[4]		: current_socclk (MHz): 30
+GPU[4]		: current_uclk (MHz): 901
 GPU[4]		: current_vclk0 (MHz): 29
 GPU[4]		: current_dclk0 (MHz): 22
 GPU[4]		: current_vclk1 (MHz): 29
@@ -1396,10 +1396,10 @@ GPU[4]		: throttle_status: N/A
 GPU[4]		: current_fan_speed (rpm): N/A
 GPU[4]		: pcie_link_width (Lanes): 16
 GPU[4]		: pcie_link_speed (0.1 GT/s): 320
-GPU[4]		: gfx_activity_acc (%): 84210
+GPU[4]		: gfx_activity_acc (%): 438480
 GPU[4]		: mem_activity_acc (%): 0
 GPU[4]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[4]		: firmware_timestamp (10ns resolution): 3902704697160
+GPU[4]		: firmware_timestamp (10ns resolution): 13652385663520
 GPU[4]		: voltage_soc (mV): N/A
 GPU[4]		: voltage_gfx (mV): N/A
 GPU[4]		: voltage_mem (mV): N/A
@@ -1409,21 +1409,21 @@ GPU[4]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[4]		: gfxclk_lock_status: 0
 GPU[4]		: xgmi_link_width: 16
 GPU[4]		: xgmi_link_speed (Gbps): 32
-GPU[4]		: pcie_bandwidth_acc (GB/s): 67461230
-GPU[4]		: pcie_bandwidth_inst (GB/s): 18
+GPU[4]		: pcie_bandwidth_acc (GB/s): 246258953
+GPU[4]		: pcie_bandwidth_inst (GB/s): 26
 GPU[4]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[4]		: pcie_replay_count_acc (Count): 0
 GPU[4]		: pcie_replay_rover_count_acc (Count): 0
 GPU[4]		: xgmi_read_data_acc (kB): [0, 0, 0, 1, 1, 1, 0, 0]
 GPU[4]		: xgmi_write_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
 GPU[4]		: current_gfxclks (MHz): [132, 132, 131, 132, 132, 132, 131, 132]
-GPU[4]		: current_socclks (MHz): [29, 28, 28, 28]
+GPU[4]		: current_socclks (MHz): [30, 28, 28, 28]
 GPU[4]		: current_vclk0s (MHz): [29, 29, 29, 29]
 GPU[4]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[4]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4]		: pcie_nak_sent_count_acc (Count): 0
 GPU[4]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[4]		: accumulation_counter (Count): 3738091
+GPU[4]		: accumulation_counter (Count): 13487382
 GPU[4]		: prochot_residency_acc (Count): 0
 GPU[4]		: ppt_residency_acc (Count): 0
 GPU[4]		: socket_thm_residency_acc (Count): 0
@@ -1457,7 +1457,7 @@ GPU[4] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[4] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [91463, 89124, 87326, 84807, 82786, 80696, 78779, 78701]
+GPU[4] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [472300, 461320, 453251, 441145, 431764, 421515, 413412, 413133]
 GPU[4] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1489,7 +1489,7 @@ GPU[4] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[4] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[4] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3733281, 3733275, 3733286, 3733288, 3733289, 3733288, 3733278, 3733287]
+GPU[4] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [13473408, 13473362, 13473434, 13473432, 13473464, 13473428, 13473465, 13473441]
 GPU[4] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1497,7 +1497,7 @@ GPU[4] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[4] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[4] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3733281, 3733275, 3733286, 3733288, 3733289, 3733288, 3733278, 3733287]
+GPU[4] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [13473408, 13473362, 13473434, 13473432, 13473464, 13473428, 13473465, 13473441]
 GPU[4] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[4] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1509,7 +1509,7 @@ GPU[4] XCP[7]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/
 GPU[5]		: Metric Version and Size (Bytes): 1.8 3872
 GPU[5]		: temperature_edge (C): N/A
 GPU[5]		: temperature_hotspot (C): 44
-GPU[5]		: temperature_mem (C): 39
+GPU[5]		: temperature_mem (C): 38
 GPU[5]		: temperature_vrgfx (C): N/A
 GPU[5]		: temperature_vrsoc (C): 41
 GPU[5]		: temperature_vrmem (C): N/A
@@ -1517,8 +1517,8 @@ GPU[5]		: average_gfx_activity (%): 0
 GPU[5]		: average_umc_activity (%): 0
 GPU[5]		: average_mm_activity (%): N/A
 GPU[5]		: average_socket_power (W): N/A
-GPU[5]		: energy_accumulator (15.259uJ (2^-16)): 37017057958
-GPU[5]		: system_clock_counter (ns): 3808915818240
+GPU[5]		: energy_accumulator (15.259uJ (2^-16)): 133799798102
+GPU[5]		: system_clock_counter (ns): 13580742925480
 GPU[5]		: average_gfxclk_frequency (MHz): N/A
 GPU[5]		: average_socclk_frequency (MHz): N/A
 GPU[5]		: average_uclk_frequency (MHz): N/A
@@ -1527,8 +1527,8 @@ GPU[5]		: average_dclk0_frequency (MHz): N/A
 GPU[5]		: average_vclk1_frequency (MHz): N/A
 GPU[5]		: average_dclk1_frequency (MHz): N/A
 GPU[5]		: current_gfxclk (MHz): 132
-GPU[5]		: current_socclk (MHz): 29
-GPU[5]		: current_uclk (MHz): 900
+GPU[5]		: current_socclk (MHz): 30
+GPU[5]		: current_uclk (MHz): 901
 GPU[5]		: current_vclk0 (MHz): 29
 GPU[5]		: current_dclk0 (MHz): 22
 GPU[5]		: current_vclk1 (MHz): 29
@@ -1537,10 +1537,10 @@ GPU[5]		: throttle_status: N/A
 GPU[5]		: current_fan_speed (rpm): N/A
 GPU[5]		: pcie_link_width (Lanes): 16
 GPU[5]		: pcie_link_speed (0.1 GT/s): 320
-GPU[5]		: gfx_activity_acc (%): 83198
+GPU[5]		: gfx_activity_acc (%): 431839
 GPU[5]		: mem_activity_acc (%): 0
 GPU[5]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[5]		: firmware_timestamp (10ns resolution): 3902711819320
+GPU[5]		: firmware_timestamp (10ns resolution): 13652389799280
 GPU[5]		: voltage_soc (mV): N/A
 GPU[5]		: voltage_gfx (mV): N/A
 GPU[5]		: voltage_mem (mV): N/A
@@ -1550,7 +1550,7 @@ GPU[5]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[5]		: gfxclk_lock_status: 0
 GPU[5]		: xgmi_link_width: 16
 GPU[5]		: xgmi_link_speed (Gbps): 32
-GPU[5]		: pcie_bandwidth_acc (GB/s): 67354211
+GPU[5]		: pcie_bandwidth_acc (GB/s): 246152103
 GPU[5]		: pcie_bandwidth_inst (GB/s): 18
 GPU[5]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[5]		: pcie_replay_count_acc (Count): 0
@@ -1558,13 +1558,13 @@ GPU[5]		: pcie_replay_rover_count_acc (Count): 0
 GPU[5]		: xgmi_read_data_acc (kB): [0, 0, 0, 1, 0, 0, 1, 0]
 GPU[5]		: xgmi_write_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
 GPU[5]		: current_gfxclks (MHz): [132, 132, 132, 131, 131, 132, 131, 131]
-GPU[5]		: current_socclks (MHz): [29, 28, 28, 28]
+GPU[5]		: current_socclks (MHz): [30, 28, 28, 28]
 GPU[5]		: current_vclk0s (MHz): [29, 29, 29, 29]
 GPU[5]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[5]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5]		: pcie_nak_sent_count_acc (Count): 0
 GPU[5]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[5]		: accumulation_counter (Count): 3732017
+GPU[5]		: accumulation_counter (Count): 13481305
 GPU[5]		: prochot_residency_acc (Count): 0
 GPU[5]		: ppt_residency_acc (Count): 0
 GPU[5]		: socket_thm_residency_acc (Count): 0
@@ -1598,7 +1598,7 @@ GPU[5] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[5] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [89880, 87801, 85816, 84107, 82053, 79701, 78201, 78029]
+GPU[5] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [463213, 453400, 444244, 436113, 426373, 414798, 408654, 407915]
 GPU[5] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1630,7 +1630,7 @@ GPU[5] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[5] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[5] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3727228, 3727219, 3727237, 3727243, 3727241, 3727229, 3727247, 3727248]
+GPU[5] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [13467343, 13467313, 13467365, 13467371, 13467393, 13467361, 13467394, 13467385]
 GPU[5] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1638,7 +1638,7 @@ GPU[5] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[5] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[5] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3727228, 3727219, 3727237, 3727243, 3727241, 3727229, 3727247, 3727248]
+GPU[5] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [13467343, 13467313, 13467365, 13467371, 13467393, 13467361, 13467394, 13467385]
 GPU[5] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[5] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1658,8 +1658,8 @@ GPU[6]		: average_gfx_activity (%): 0
 GPU[6]		: average_umc_activity (%): 0
 GPU[6]		: average_mm_activity (%): N/A
 GPU[6]		: average_socket_power (W): N/A
-GPU[6]		: energy_accumulator (15.259uJ (2^-16)): 38886258545
-GPU[6]		: system_clock_counter (ns): 3808922155252
+GPU[6]		: energy_accumulator (15.259uJ (2^-16)): 140802569386
+GPU[6]		: system_clock_counter (ns): 13580746165653
 GPU[6]		: average_gfxclk_frequency (MHz): N/A
 GPU[6]		: average_socclk_frequency (MHz): N/A
 GPU[6]		: average_uclk_frequency (MHz): N/A
@@ -1668,8 +1668,8 @@ GPU[6]		: average_dclk0_frequency (MHz): N/A
 GPU[6]		: average_vclk1_frequency (MHz): N/A
 GPU[6]		: average_dclk1_frequency (MHz): N/A
 GPU[6]		: current_gfxclk (MHz): 131
-GPU[6]		: current_socclk (MHz): 29
-GPU[6]		: current_uclk (MHz): 900
+GPU[6]		: current_socclk (MHz): 30
+GPU[6]		: current_uclk (MHz): 901
 GPU[6]		: current_vclk0 (MHz): 29
 GPU[6]		: current_dclk0 (MHz): 22
 GPU[6]		: current_vclk1 (MHz): 29
@@ -1678,10 +1678,10 @@ GPU[6]		: throttle_status: N/A
 GPU[6]		: current_fan_speed (rpm): N/A
 GPU[6]		: pcie_link_width (Lanes): 16
 GPU[6]		: pcie_link_speed (0.1 GT/s): 320
-GPU[6]		: gfx_activity_acc (%): 81057
+GPU[6]		: gfx_activity_acc (%): 421403
 GPU[6]		: mem_activity_acc (%): 0
 GPU[6]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[6]		: firmware_timestamp (10ns resolution): 3902718084640
+GPU[6]		: firmware_timestamp (10ns resolution): 13652393057880
 GPU[6]		: voltage_soc (mV): N/A
 GPU[6]		: voltage_gfx (mV): N/A
 GPU[6]		: voltage_mem (mV): N/A
@@ -1691,21 +1691,21 @@ GPU[6]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[6]		: gfxclk_lock_status: 0
 GPU[6]		: xgmi_link_width: 16
 GPU[6]		: xgmi_link_speed (Gbps): 32
-GPU[6]		: pcie_bandwidth_acc (GB/s): 67248856
+GPU[6]		: pcie_bandwidth_acc (GB/s): 246047013
 GPU[6]		: pcie_bandwidth_inst (GB/s): 18
 GPU[6]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[6]		: pcie_replay_count_acc (Count): 0
 GPU[6]		: pcie_replay_rover_count_acc (Count): 0
 GPU[6]		: xgmi_read_data_acc (kB): [0, 0, 0, 0, 1, 0, 0, 0]
 GPU[6]		: xgmi_write_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
-GPU[6]		: current_gfxclks (MHz): [131, 132, 131, 131, 132, 131, 131, 132]
-GPU[6]		: current_socclks (MHz): [29, 28, 28, 28]
+GPU[6]		: current_gfxclks (MHz): [131, 132, 131, 132, 132, 132, 132, 132]
+GPU[6]		: current_socclks (MHz): [30, 28, 28, 28]
 GPU[6]		: current_vclk0s (MHz): [29, 29, 29, 29]
 GPU[6]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[6]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6]		: pcie_nak_sent_count_acc (Count): 0
 GPU[6]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[6]		: accumulation_counter (Count): 3726028
+GPU[6]		: accumulation_counter (Count): 13475313
 GPU[6]		: prochot_residency_acc (Count): 0
 GPU[6]		: ppt_residency_acc (Count): 0
 GPU[6]		: socket_thm_residency_acc (Count): 0
@@ -1739,7 +1739,7 @@ GPU[6] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[6] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [87922, 85700, 83922, 81867, 79823, 77737, 75888, 75593]
+GPU[6] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [453839, 443290, 435147, 425226, 415522, 405163, 397238, 395798]
 GPU[6] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1771,7 +1771,7 @@ GPU[6] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[6] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[6] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3721563, 3721566, 3721571, 3721578, 3721592, 3721581, 3721595, 3721594]
+GPU[6] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [13461660, 13461689, 13461677, 13461722, 13461749, 13461723, 13461742, 13461745]
 GPU[6] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1779,7 +1779,7 @@ GPU[6] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[6] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[6] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3721563, 3721566, 3721571, 3721578, 3721592, 3721581, 3721595, 3721594]
+GPU[6] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [13461660, 13461689, 13461677, 13461722, 13461749, 13461723, 13461742, 13461745]
 GPU[6] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[6] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1799,8 +1799,8 @@ GPU[7]		: average_gfx_activity (%): 0
 GPU[7]		: average_umc_activity (%): 0
 GPU[7]		: average_mm_activity (%): N/A
 GPU[7]		: average_socket_power (W): N/A
-GPU[7]		: energy_accumulator (15.259uJ (2^-16)): 37195233862
-GPU[7]		: system_clock_counter (ns): 3808928562978
+GPU[7]		: energy_accumulator (15.259uJ (2^-16)): 134738613754
+GPU[7]		: system_clock_counter (ns): 13580749670174
 GPU[7]		: average_gfxclk_frequency (MHz): N/A
 GPU[7]		: average_socclk_frequency (MHz): N/A
 GPU[7]		: average_uclk_frequency (MHz): N/A
@@ -1809,8 +1809,8 @@ GPU[7]		: average_dclk0_frequency (MHz): N/A
 GPU[7]		: average_vclk1_frequency (MHz): N/A
 GPU[7]		: average_dclk1_frequency (MHz): N/A
 GPU[7]		: current_gfxclk (MHz): 132
-GPU[7]		: current_socclk (MHz): 29
-GPU[7]		: current_uclk (MHz): 900
+GPU[7]		: current_socclk (MHz): 30
+GPU[7]		: current_uclk (MHz): 901
 GPU[7]		: current_vclk0 (MHz): 29
 GPU[7]		: current_dclk0 (MHz): 22
 GPU[7]		: current_vclk1 (MHz): 29
@@ -1819,10 +1819,10 @@ GPU[7]		: throttle_status: N/A
 GPU[7]		: current_fan_speed (rpm): N/A
 GPU[7]		: pcie_link_width (Lanes): 16
 GPU[7]		: pcie_link_speed (0.1 GT/s): 320
-GPU[7]		: gfx_activity_acc (%): 78082
+GPU[7]		: gfx_activity_acc (%): 407010
 GPU[7]		: mem_activity_acc (%): 0
 GPU[7]		: temperature_hbm (C): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[7]		: firmware_timestamp (10ns resolution): 3902723913080
+GPU[7]		: firmware_timestamp (10ns resolution): 13652396879920
 GPU[7]		: voltage_soc (mV): N/A
 GPU[7]		: voltage_gfx (mV): N/A
 GPU[7]		: voltage_mem (mV): N/A
@@ -1832,21 +1832,21 @@ GPU[7]		: vcn_activity (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[7]		: gfxclk_lock_status: 0
 GPU[7]		: xgmi_link_width: 16
 GPU[7]		: xgmi_link_speed (Gbps): 32
-GPU[7]		: pcie_bandwidth_acc (GB/s): 67148885
+GPU[7]		: pcie_bandwidth_acc (GB/s): 245946997
 GPU[7]		: pcie_bandwidth_inst (GB/s): 18
 GPU[7]		: pcie_l0_to_recov_count_acc (Count): 1
 GPU[7]		: pcie_replay_count_acc (Count): 0
 GPU[7]		: pcie_replay_rover_count_acc (Count): 0
 GPU[7]		: xgmi_read_data_acc (kB): [0, 0, 0, 0, 0, 0, 0, 0]
 GPU[7]		: xgmi_write_data_acc (kB): [0, 1, 1, 1, 1, 1, 1, 1]
-GPU[7]		: current_gfxclks (MHz): [132, 132, 132, 131, 131, 132, 132, 131]
-GPU[7]		: current_socclks (MHz): [29, 28, 28, 28]
+GPU[7]		: current_gfxclks (MHz): [132, 132, 132, 131, 131, 132, 132, 132]
+GPU[7]		: current_socclks (MHz): [30, 28, 28, 28]
 GPU[7]		: current_vclk0s (MHz): [29, 29, 29, 29]
 GPU[7]		: current_dclk0s (MHz): [22, 22, 22, 22]
 GPU[7]		: jpeg_activity (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7]		: pcie_nak_sent_count_acc (Count): 0
 GPU[7]		: pcie_nak_rcvd_count_acc (Count): 0
-GPU[7]		: accumulation_counter (Count): 3720389
+GPU[7]		: accumulation_counter (Count): 13469672
 GPU[7]		: prochot_residency_acc (Count): 0
 GPU[7]		: ppt_residency_acc (Count): 0
 GPU[7]		: socket_thm_residency_acc (Count): 0
@@ -1880,7 +1880,7 @@ GPU[7] XCP[4]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[5]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[6]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[7]	: xcp_stats.vcn_busy (%): ['N/A', 'N/A', 'N/A', 'N/A']
-GPU[7] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [84495, 82446, 80841, 78996, 77088, 74797, 72941, 73049]
+GPU[7] XCP[0]	: xcp_stats.gfx_busy_acc (Count): [437503, 427740, 420095, 411284, 402232, 390876, 382868, 383486]
 GPU[7] XCP[1]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[2]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[3]	: xcp_stats.gfx_busy_acc (Count): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1912,7 +1912,7 @@ GPU[7] XCP[4]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A'
 GPU[7] XCP[5]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[6]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[7]	: xcp_stats.gfx_below_host_limit_thm_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[7] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [3715743, 3715748, 3715749, 3715747, 3715752, 3715743, 3715758, 3715760]
+GPU[7] XCP[0]	: xcp_stats.gfx_low_utilization_acc (%): [13456568, 13456582, 13456588, 13456584, 13456635, 13456614, 13456655, 13456675]
 GPU[7] XCP[1]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[2]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[3]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
@@ -1920,7 +1920,7 @@ GPU[7] XCP[4]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/
 GPU[7] XCP[5]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[6]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[7]	: xcp_stats.gfx_low_utilization_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
-GPU[7] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [3715743, 3715748, 3715749, 3715747, 3715752, 3715743, 3715758, 3715760]
+GPU[7] XCP[0]	: xcp_stats.gfx_below_host_limit_total_acc (%): [13456568, 13456582, 13456588, 13456584, 13456635, 13456614, 13456655, 13456675]
 GPU[7] XCP[1]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[2]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']
 GPU[7] XCP[3]	: xcp_stats.gfx_below_host_limit_total_acc (%): ['N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A']

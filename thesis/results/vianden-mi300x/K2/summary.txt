@@ -1,81 +1,81 @@
 campo                      codec     ref         ratio  comp GB/s  decomp GB/s
-miranda_density            zfp-abs1e-6 39a5ee4      5.85      22.65        63.67
-miranda_density            zfp-abs1e-6 c8bee3f      5.85      43.03       132.94
-miranda_density            zfp-abs1e-7 39a5ee4      5.08      39.24        99.07
-miranda_density            zfp-abs1e-7 c8bee3f      5.08      38.77       104.94
-miranda_density            zfp-abs1e-8 39a5ee4      5.08      21.96        59.28
-miranda_density            zfp-abs1e-8 c8bee3f      5.08      36.02       108.01
-miranda_density            zfp-abs1e-9 39a5ee4      5.08      42.81       123.38
-miranda_density            zfp-abs1e-9 c8bee3f      5.08      38.93       102.12
-miranda_density            zfp-rate16 39a5ee4      2.00      67.51        77.20
-miranda_density            zfp-rate16 c8bee3f      2.00      64.47        78.26
-miranda_pressure           zfp-abs1e-6 39a5ee4      5.18      38.49       101.16
-miranda_pressure           zfp-abs1e-6 c8bee3f      5.18      40.19       116.20
-miranda_pressure           zfp-abs1e-7 39a5ee4      3.77      40.16       105.76
-miranda_pressure           zfp-abs1e-7 c8bee3f      3.77      20.17        49.83
-miranda_pressure           zfp-abs1e-8 39a5ee4      3.09      37.76        92.87
-miranda_pressure           zfp-abs1e-8 c8bee3f      3.09      23.01        46.67
-miranda_pressure           zfp-abs1e-9 39a5ee4      2.65      19.28        39.38
-miranda_pressure           zfp-abs1e-9 c8bee3f      2.65      34.76        83.85
-miranda_pressure           zfp-rate16 39a5ee4      2.00      63.20        72.61
-miranda_pressure           zfp-rate16 c8bee3f      2.00      59.73        72.20
-miranda_velocityx          zfp-abs1e-6 39a5ee4      3.88      40.35       106.10
-miranda_velocityx          zfp-abs1e-6 c8bee3f      3.88      20.17        49.84
-miranda_velocityx          zfp-abs1e-7 39a5ee4      2.88      19.55        42.11
-miranda_velocityx          zfp-abs1e-7 c8bee3f      2.88      35.93        91.20
-miranda_velocityx          zfp-abs1e-8 39a5ee4      2.46      34.92        81.46
-miranda_velocityx          zfp-abs1e-8 c8bee3f      2.46      33.84        80.96
-miranda_velocityx          zfp-abs1e-9 39a5ee4      2.18      32.79        73.62
-miranda_velocityx          zfp-abs1e-9 c8bee3f      2.18      20.94        61.59
-miranda_velocityx          zfp-rate16 39a5ee4      2.00      64.44        73.94
-miranda_velocityx          zfp-rate16 c8bee3f      2.00      50.49        63.09
-nyx_baryon_density         zfp-abs1e-6 39a5ee4      1.54      31.06        66.08
-nyx_baryon_density         zfp-abs1e-6 c8bee3f      1.54      24.20        63.89
-nyx_baryon_density         zfp-abs1e-7 39a5ee4      1.30      27.76        57.47
-nyx_baryon_density         zfp-abs1e-7 c8bee3f      1.30      27.54        57.53
-nyx_baryon_density         zfp-abs1e-8 39a5ee4      1.27      27.44        56.39
-nyx_baryon_density         zfp-abs1e-8 c8bee3f      1.27      26.06        54.16
-nyx_baryon_density         zfp-abs1e-9 39a5ee4      1.27      21.25        54.36
-nyx_baryon_density         zfp-abs1e-9 c8bee3f      1.27      27.35        56.47
-nyx_baryon_density         zfp-rate16 39a5ee4      2.00      70.82        83.66
-nyx_baryon_density         zfp-rate16 c8bee3f      2.00      68.14        83.38
-tti_wavefield              zfp-abs1e-6 39a5ee4      7.28      54.18       226.66
-tti_wavefield              zfp-abs1e-6 c8bee3f      7.28      32.86       202.45
-tti_wavefield              zfp-abs1e-7 39a5ee4      4.56      47.75       148.54
-tti_wavefield              zfp-abs1e-7 c8bee3f      4.56      47.26       148.46
-tti_wavefield              zfp-abs1e-8 39a5ee4      3.35      43.70       121.15
-tti_wavefield              zfp-abs1e-8 c8bee3f      3.35      43.39       121.06
-tti_wavefield              zfp-abs1e-9 39a5ee4      2.64      28.16        96.29
-tti_wavefield              zfp-abs1e-9 c8bee3f      2.64      28.01        96.35
-tti_wavefield              zfp-rate16 39a5ee4      2.00      70.78        81.03
-tti_wavefield              zfp-rate16 c8bee3f      2.00      70.15        81.01
+miranda_density            zfp-abs1e-6 39a5ee4      5.85      44.91       134.58
+miranda_density            zfp-abs1e-6 c8bee3f      5.85      43.40       134.79
+miranda_density            zfp-abs1e-7 39a5ee4      5.08      43.65       126.63
+miranda_density            zfp-abs1e-7 c8bee3f      5.08      41.79       124.93
+miranda_density            zfp-abs1e-8 39a5ee4      5.08      43.55       125.91
+miranda_density            zfp-abs1e-8 c8bee3f      5.08      41.85       125.60
+miranda_density            zfp-abs1e-9 39a5ee4      5.08      43.30       125.72
+miranda_density            zfp-abs1e-9 c8bee3f      5.08      42.00       125.59
+miranda_density            zfp-rate16 39a5ee4      2.00      68.74        78.77
+miranda_density            zfp-rate16 c8bee3f      2.00      65.36        79.13
+miranda_pressure           zfp-abs1e-6 39a5ee4      5.18      44.28       131.42
+miranda_pressure           zfp-abs1e-6 c8bee3f      5.18      42.80       131.92
+miranda_pressure           zfp-abs1e-7 39a5ee4      3.77      40.52       107.16
+miranda_pressure           zfp-abs1e-7 c8bee3f      3.77      39.22       107.36
+miranda_pressure           zfp-abs1e-8 39a5ee4      3.09      38.12        93.84
+miranda_pressure           zfp-abs1e-8 c8bee3f      3.09      36.84        93.73
+miranda_pressure           zfp-abs1e-9 39a5ee4      2.65      36.25        84.98
+miranda_pressure           zfp-abs1e-9 c8bee3f      2.65      35.21        84.94
+miranda_pressure           zfp-rate16 39a5ee4      2.00      63.65        73.25
+miranda_pressure           zfp-rate16 c8bee3f      2.00      60.58        73.35
+miranda_velocityx          zfp-abs1e-6 39a5ee4      3.88      41.03       108.34
+miranda_velocityx          zfp-abs1e-6 c8bee3f      3.88      39.57       107.74
+miranda_velocityx          zfp-abs1e-7 39a5ee4      2.88      37.50        92.27
+miranda_velocityx          zfp-abs1e-7 c8bee3f      2.88      36.28        92.35
+miranda_velocityx          zfp-abs1e-8 39a5ee4      2.46      35.14        82.09
+miranda_velocityx          zfp-abs1e-8 c8bee3f      2.46      34.14        82.02
+miranda_velocityx          zfp-abs1e-9 39a5ee4      2.18      33.35        74.53
+miranda_velocityx          zfp-abs1e-9 c8bee3f      2.18      32.45        74.60
+miranda_velocityx          zfp-rate16 39a5ee4      2.00      65.08        74.87
+miranda_velocityx          zfp-rate16 c8bee3f      2.00      61.88        75.07
+nyx_baryon_density         zfp-abs1e-6 39a5ee4      1.54      31.08        66.69
+nyx_baryon_density         zfp-abs1e-6 c8bee3f      1.54      30.85        66.77
+nyx_baryon_density         zfp-abs1e-7 39a5ee4      1.30      27.70        57.48
+nyx_baryon_density         zfp-abs1e-7 c8bee3f      1.30      27.53        57.50
+nyx_baryon_density         zfp-abs1e-8 39a5ee4      1.27      27.52        56.57
+nyx_baryon_density         zfp-abs1e-8 c8bee3f      1.27      27.30        56.51
+nyx_baryon_density         zfp-abs1e-9 39a5ee4      1.27      27.42        56.36
+nyx_baryon_density         zfp-abs1e-9 c8bee3f      1.27      27.31        56.50
+nyx_baryon_density         zfp-rate16 39a5ee4      2.00      70.99        84.02
+nyx_baryon_density         zfp-rate16 c8bee3f      2.00      69.94        84.17
+tti_wavefield              zfp-abs1e-6 39a5ee4      7.28      54.31       227.98
+tti_wavefield              zfp-abs1e-6 c8bee3f      7.28      53.78       226.91
+tti_wavefield              zfp-abs1e-7 39a5ee4      4.56      47.26       147.58
+tti_wavefield              zfp-abs1e-7 c8bee3f      4.56      47.59       149.12
+tti_wavefield              zfp-abs1e-8 39a5ee4      3.35      43.77       121.47
+tti_wavefield              zfp-abs1e-8 c8bee3f      3.35      43.50       121.48
+tti_wavefield              zfp-abs1e-9 39a5ee4      2.64      40.33       101.84
+tti_wavefield              zfp-abs1e-9 c8bee3f      2.64      40.03       101.90
+tti_wavefield              zfp-rate16 39a5ee4      2.00      70.51        82.01
+tti_wavefield              zfp-rate16 c8bee3f      2.00      69.82        81.70
 
 == zfp (linha unica por config) ==
-  39a5ee4_zfp-abs1e-6_miranda_density                  ratio    5.85  comp   22.92 GB/s  decomp   62.34 GB/s  maxerr 2.3842e-07  PSNR 159.72 dB
-  39a5ee4_zfp-abs1e-6_miranda_pressure                 ratio    5.18  comp   37.17 GB/s  decomp   96.40 GB/s  maxerr 2.8312e-07  PSNR 163.59 dB
-  39a5ee4_zfp-abs1e-6_miranda_velocityx                ratio    3.88  comp   40.30 GB/s  decomp  105.53 GB/s  maxerr 2.9802e-07  PSNR 162.30 dB
-  39a5ee4_zfp-abs1e-6_nyx_baryon_density               ratio    1.54  comp   26.77 GB/s  decomp   61.94 GB/s  maxerr 2.9802e-07  PSNR 162.51 dB
-  39a5ee4_zfp-abs1e-6_tti_wavefield                    ratio    7.28  comp   47.26 GB/s  decomp  211.25 GB/s  maxerr 3.5018e-07  PSNR 116.13 dB
-  39a5ee4_zfp-abs1e-7_miranda_density                  ratio    5.08  comp   37.14 GB/s  decomp   92.34 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
-  39a5ee4_zfp-abs1e-7_miranda_pressure                 ratio    3.77  comp   37.53 GB/s  decomp  104.94 GB/s  maxerr 1.1921e-07  PSNR 186.66 dB
-  39a5ee4_zfp-abs1e-7_miranda_velocityx                ratio    2.88  comp   18.69 GB/s  decomp   41.60 GB/s  maxerr 1.1921e-07  PSNR 185.81 dB
-  39a5ee4_zfp-abs1e-7_nyx_baryon_density               ratio    1.30  comp   25.50 GB/s  decomp   56.93 GB/s  maxerr 2.3842e-07  PSNR 188.00 dB
-  39a5ee4_zfp-abs1e-7_tti_wavefield                    ratio    4.56  comp   45.72 GB/s  decomp  147.83 GB/s  maxerr 1.7164e-08  PSNR 137.75 dB
-  39a5ee4_zfp-abs1e-8_miranda_density                  ratio    5.08  comp   23.18 GB/s  decomp   55.73 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
-  39a5ee4_zfp-abs1e-8_miranda_pressure                 ratio    3.09  comp   35.94 GB/s  decomp   82.48 GB/s  maxerr 1.1921e-07  PSNR 197.76 dB
-  39a5ee4_zfp-abs1e-8_miranda_velocityx                ratio    2.46  comp   32.29 GB/s  decomp   72.03 GB/s  maxerr 1.1921e-07  PSNR 193.96 dB
-  39a5ee4_zfp-abs1e-8_nyx_baryon_density               ratio    1.27  comp   26.86 GB/s  decomp   49.88 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
-  39a5ee4_zfp-abs1e-8_tti_wavefield                    ratio    3.35  comp   37.16 GB/s  decomp  118.56 GB/s  maxerr 2.3283e-09  PSNR 155.30 dB
-  39a5ee4_zfp-abs1e-9_miranda_density                  ratio    5.08  comp   42.70 GB/s  decomp  122.44 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
-  39a5ee4_zfp-abs1e-9_miranda_pressure                 ratio    2.65  comp   22.63 GB/s  decomp   43.95 GB/s  maxerr 1.1921e-07  PSNR 198.54 dB
-  39a5ee4_zfp-abs1e-9_miranda_velocityx                ratio    2.18  comp   27.50 GB/s  decomp   63.57 GB/s  maxerr 1.1921e-07  PSNR 194.27 dB
-  39a5ee4_zfp-abs1e-9_nyx_baryon_density               ratio    1.27  comp   23.29 GB/s  decomp   49.57 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
-  39a5ee4_zfp-abs1e-9_tti_wavefield                    ratio    2.64  comp   28.84 GB/s  decomp   97.28 GB/s  maxerr 4.6566e-10  PSNR 173.23 dB
-  39a5ee4_zfp-rate16_miranda_density                   ratio    2.00  comp   57.49 GB/s  decomp   57.22 GB/s  maxerr 2.8610e-06  PSNR 157.65 dB
-  39a5ee4_zfp-rate16_miranda_pressure                  ratio    2.00  comp   63.12 GB/s  decomp   72.50 GB/s  maxerr 7.7486e-06  PSNR 160.06 dB
-  39a5ee4_zfp-rate16_miranda_velocityx                 ratio    2.00  comp   49.08 GB/s  decomp   54.47 GB/s  maxerr 1.9073e-06  PSNR 165.91 dB
-  39a5ee4_zfp-rate16_nyx_baryon_density                ratio    2.00  comp   66.98 GB/s  decomp   83.63 GB/s  maxerr 5.5254e-05  PSNR 136.19 dB
-  39a5ee4_zfp-rate16_tti_wavefield                     ratio    2.00  comp   67.28 GB/s  decomp   80.68 GB/s  maxerr 3.1432e-07  PSNR 134.14 dB
+  39a5ee4_zfp-abs1e-6_miranda_density                  ratio    5.85  comp   44.85 GB/s  decomp  133.17 GB/s  maxerr 2.3842e-07  PSNR 159.72 dB
+  39a5ee4_zfp-abs1e-6_miranda_pressure                 ratio    5.18  comp   44.22 GB/s  decomp  130.33 GB/s  maxerr 2.8312e-07  PSNR 163.59 dB
+  39a5ee4_zfp-abs1e-6_miranda_velocityx                ratio    3.88  comp   40.70 GB/s  decomp  107.82 GB/s  maxerr 2.9802e-07  PSNR 162.30 dB
+  39a5ee4_zfp-abs1e-6_nyx_baryon_density               ratio    1.54  comp   29.54 GB/s  decomp   57.87 GB/s  maxerr 2.9802e-07  PSNR 162.51 dB
+  39a5ee4_zfp-abs1e-6_tti_wavefield                    ratio    7.28  comp   51.41 GB/s  decomp  225.65 GB/s  maxerr 3.5018e-07  PSNR 116.13 dB
+  39a5ee4_zfp-abs1e-7_miranda_density                  ratio    5.08  comp   43.55 GB/s  decomp  126.02 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
+  39a5ee4_zfp-abs1e-7_miranda_pressure                 ratio    3.77  comp   40.45 GB/s  decomp  106.82 GB/s  maxerr 1.1921e-07  PSNR 186.66 dB
+  39a5ee4_zfp-abs1e-7_miranda_velocityx                ratio    2.88  comp   37.44 GB/s  decomp   91.88 GB/s  maxerr 1.1921e-07  PSNR 185.81 dB
+  39a5ee4_zfp-abs1e-7_nyx_baryon_density               ratio    1.30  comp   24.96 GB/s  decomp   55.12 GB/s  maxerr 2.3842e-07  PSNR 188.00 dB
+  39a5ee4_zfp-abs1e-7_tti_wavefield                    ratio    4.56  comp   45.19 GB/s  decomp  139.86 GB/s  maxerr 1.7164e-08  PSNR 137.75 dB
+  39a5ee4_zfp-abs1e-8_miranda_density                  ratio    5.08  comp   43.47 GB/s  decomp  125.01 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
+  39a5ee4_zfp-abs1e-8_miranda_pressure                 ratio    3.09  comp   38.03 GB/s  decomp   93.39 GB/s  maxerr 1.1921e-07  PSNR 197.76 dB
+  39a5ee4_zfp-abs1e-8_miranda_velocityx                ratio    2.46  comp   35.10 GB/s  decomp   81.79 GB/s  maxerr 1.1921e-07  PSNR 193.96 dB
+  39a5ee4_zfp-abs1e-8_nyx_baryon_density               ratio    1.27  comp   26.72 GB/s  decomp   45.47 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
+  39a5ee4_zfp-abs1e-8_tti_wavefield                    ratio    3.35  comp   43.02 GB/s  decomp  110.32 GB/s  maxerr 2.3283e-09  PSNR 155.30 dB
+  39a5ee4_zfp-abs1e-9_miranda_density                  ratio    5.08  comp   43.23 GB/s  decomp  124.37 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
+  39a5ee4_zfp-abs1e-9_miranda_pressure                 ratio    2.65  comp   36.19 GB/s  decomp   84.62 GB/s  maxerr 1.1921e-07  PSNR 198.54 dB
+  39a5ee4_zfp-abs1e-9_miranda_velocityx                ratio    2.18  comp   33.29 GB/s  decomp   74.31 GB/s  maxerr 1.1921e-07  PSNR 194.27 dB
+  39a5ee4_zfp-abs1e-9_nyx_baryon_density               ratio    1.27  comp   26.30 GB/s  decomp   50.15 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
+  39a5ee4_zfp-abs1e-9_tti_wavefield                    ratio    2.64  comp   38.90 GB/s  decomp   96.76 GB/s  maxerr 4.6566e-10  PSNR 173.23 dB
+  39a5ee4_zfp-rate16_miranda_density                   ratio    2.00  comp   68.65 GB/s  decomp   76.84 GB/s  maxerr 2.8610e-06  PSNR 157.65 dB
+  39a5ee4_zfp-rate16_miranda_pressure                  ratio    2.00  comp   63.60 GB/s  decomp   73.11 GB/s  maxerr 7.7486e-06  PSNR 160.06 dB
+  39a5ee4_zfp-rate16_miranda_velocityx                 ratio    2.00  comp   65.00 GB/s  decomp   74.63 GB/s  maxerr 1.9073e-06  PSNR 165.91 dB
+  39a5ee4_zfp-rate16_nyx_baryon_density                ratio    2.00  comp   69.82 GB/s  decomp   82.11 GB/s  maxerr 5.5254e-05  PSNR 136.19 dB
+  39a5ee4_zfp-rate16_tti_wavefield                     ratio    2.00  comp   66.03 GB/s  decomp   80.35 GB/s  maxerr 3.1432e-07  PSNR 134.14 dB
   a2902c6_zfp-abs1e-6_miranda_density                  ratio    5.85  comp   39.90 GB/s  decomp  112.60 GB/s  maxerr 2.3842e-07  PSNR 159.72 dB
   a2902c6_zfp-abs1e-6_miranda_pressure                 ratio    5.18  comp   21.52 GB/s  decomp   58.55 GB/s  maxerr 2.8312e-07  PSNR 163.59 dB
   a2902c6_zfp-abs1e-6_miranda_velocityx                ratio    3.88  comp   35.80 GB/s  decomp   84.98 GB/s  maxerr 2.9802e-07  PSNR 162.30 dB
@@ -101,28 +101,28 @@ tti_wavefield              zfp-rate16 c8bee3f      2.00      70.15        81.01
   a2902c6_zfp-rate16_miranda_velocityx                 ratio    2.00  comp   47.94 GB/s  decomp   48.62 GB/s  maxerr 1.9073e-06  PSNR 165.91 dB
   a2902c6_zfp-rate16_nyx_baryon_density                ratio    2.00  comp   66.06 GB/s  decomp   68.41 GB/s  maxerr 5.5254e-05  PSNR 136.19 dB
   a2902c6_zfp-rate16_tti_wavefield                     ratio    2.00  comp   64.72 GB/s  decomp   73.64 GB/s  maxerr 3.1432e-07  PSNR 134.14 dB
-  c8bee3f_zfp-abs1e-6_miranda_density                  ratio    5.85  comp   42.94 GB/s  decomp  131.71 GB/s  maxerr 2.3842e-07  PSNR 159.72 dB
-  c8bee3f_zfp-abs1e-6_miranda_pressure                 ratio    5.18  comp   38.36 GB/s  decomp  113.81 GB/s  maxerr 2.8312e-07  PSNR 163.59 dB
-  c8bee3f_zfp-abs1e-6_miranda_velocityx                ratio    3.88  comp   20.02 GB/s  decomp   47.93 GB/s  maxerr 2.9802e-07  PSNR 162.30 dB
-  c8bee3f_zfp-abs1e-6_nyx_baryon_density               ratio    1.54  comp   24.75 GB/s  decomp   57.18 GB/s  maxerr 2.9802e-07  PSNR 162.51 dB
-  c8bee3f_zfp-abs1e-6_tti_wavefield                    ratio    7.28  comp   35.15 GB/s  decomp  154.36 GB/s  maxerr 3.5018e-07  PSNR 116.13 dB
-  c8bee3f_zfp-abs1e-7_miranda_density                  ratio    5.08  comp   37.63 GB/s  decomp   98.71 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
-  c8bee3f_zfp-abs1e-7_miranda_pressure                 ratio    3.77  comp   20.06 GB/s  decomp   49.33 GB/s  maxerr 1.1921e-07  PSNR 186.66 dB
-  c8bee3f_zfp-abs1e-7_miranda_velocityx                ratio    2.88  comp   35.89 GB/s  decomp   88.22 GB/s  maxerr 1.1921e-07  PSNR 185.81 dB
-  c8bee3f_zfp-abs1e-7_nyx_baryon_density               ratio    1.30  comp   25.44 GB/s  decomp   55.99 GB/s  maxerr 2.3842e-07  PSNR 188.00 dB
-  c8bee3f_zfp-abs1e-7_tti_wavefield                    ratio    4.56  comp   40.71 GB/s  decomp  147.69 GB/s  maxerr 1.7164e-08  PSNR 137.75 dB
-  c8bee3f_zfp-abs1e-8_miranda_density                  ratio    5.08  comp   31.53 GB/s  decomp  107.40 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
-  c8bee3f_zfp-abs1e-8_miranda_pressure                 ratio    3.09  comp   23.37 GB/s  decomp   54.47 GB/s  maxerr 1.1921e-07  PSNR 197.76 dB
-  c8bee3f_zfp-abs1e-8_miranda_velocityx                ratio    2.46  comp   32.84 GB/s  decomp   76.59 GB/s  maxerr 1.1921e-07  PSNR 193.96 dB
-  c8bee3f_zfp-abs1e-8_nyx_baryon_density               ratio    1.27  comp   19.29 GB/s  decomp   25.40 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
-  c8bee3f_zfp-abs1e-8_tti_wavefield                    ratio    3.35  comp   39.25 GB/s  decomp  104.21 GB/s  maxerr 2.3283e-09  PSNR 155.30 dB
-  c8bee3f_zfp-abs1e-9_miranda_density                  ratio    5.08  comp   37.55 GB/s  decomp   96.82 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
-  c8bee3f_zfp-abs1e-9_miranda_pressure                 ratio    2.65  comp   32.97 GB/s  decomp   73.37 GB/s  maxerr 1.1921e-07  PSNR 198.54 dB
-  c8bee3f_zfp-abs1e-9_miranda_velocityx                ratio    2.18  comp   18.42 GB/s  decomp   45.48 GB/s  maxerr 1.1921e-07  PSNR 194.27 dB
-  c8bee3f_zfp-abs1e-9_nyx_baryon_density               ratio    1.27  comp   25.33 GB/s  decomp   55.96 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
-  c8bee3f_zfp-abs1e-9_tti_wavefield                    ratio    2.64  comp   29.44 GB/s  decomp   97.36 GB/s  maxerr 4.6566e-10  PSNR 173.23 dB
-  c8bee3f_zfp-rate16_miranda_density                   ratio    2.00  comp   43.25 GB/s  decomp   56.33 GB/s  maxerr 2.8610e-06  PSNR 157.65 dB
-  c8bee3f_zfp-rate16_miranda_pressure                  ratio    2.00  comp   50.21 GB/s  decomp   49.34 GB/s  maxerr 7.7486e-06  PSNR 160.06 dB
-  c8bee3f_zfp-rate16_miranda_velocityx                 ratio    2.00  comp   49.13 GB/s  decomp   51.20 GB/s  maxerr 1.9073e-06  PSNR 165.91 dB
-  c8bee3f_zfp-rate16_nyx_baryon_density                ratio    2.00  comp   64.21 GB/s  decomp   77.68 GB/s  maxerr 5.5254e-05  PSNR 136.19 dB
-  c8bee3f_zfp-rate16_tti_wavefield                     ratio    2.00  comp   68.24 GB/s  decomp   73.44 GB/s  maxerr 3.1432e-07  PSNR 134.14 dB
+  c8bee3f_zfp-abs1e-6_miranda_density                  ratio    5.85  comp   43.27 GB/s  decomp  133.76 GB/s  maxerr 2.3842e-07  PSNR 159.72 dB
+  c8bee3f_zfp-abs1e-6_miranda_pressure                 ratio    5.18  comp   42.67 GB/s  decomp  130.93 GB/s  maxerr 2.8312e-07  PSNR 163.59 dB
+  c8bee3f_zfp-abs1e-6_miranda_velocityx                ratio    3.88  comp   39.53 GB/s  decomp  107.16 GB/s  maxerr 2.9802e-07  PSNR 162.30 dB
+  c8bee3f_zfp-abs1e-6_nyx_baryon_density               ratio    1.54  comp   27.98 GB/s  decomp   65.81 GB/s  maxerr 2.9802e-07  PSNR 162.51 dB
+  c8bee3f_zfp-abs1e-6_tti_wavefield                    ratio    7.28  comp   52.47 GB/s  decomp  210.93 GB/s  maxerr 3.5018e-07  PSNR 116.13 dB
+  c8bee3f_zfp-abs1e-7_miranda_density                  ratio    5.08  comp   38.51 GB/s  decomp  123.44 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
+  c8bee3f_zfp-abs1e-7_miranda_pressure                 ratio    3.77  comp   39.15 GB/s  decomp  106.97 GB/s  maxerr 1.1921e-07  PSNR 186.66 dB
+  c8bee3f_zfp-abs1e-7_miranda_velocityx                ratio    2.88  comp   36.24 GB/s  decomp   92.04 GB/s  maxerr 1.1921e-07  PSNR 185.81 dB
+  c8bee3f_zfp-abs1e-7_nyx_baryon_density               ratio    1.30  comp   25.69 GB/s  decomp   52.69 GB/s  maxerr 2.3842e-07  PSNR 188.00 dB
+  c8bee3f_zfp-abs1e-7_tti_wavefield                    ratio    4.56  comp   45.96 GB/s  decomp  146.59 GB/s  maxerr 1.7164e-08  PSNR 137.75 dB
+  c8bee3f_zfp-abs1e-8_miranda_density                  ratio    5.08  comp   41.77 GB/s  decomp  124.95 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
+  c8bee3f_zfp-abs1e-8_miranda_pressure                 ratio    3.09  comp   36.82 GB/s  decomp   93.22 GB/s  maxerr 1.1921e-07  PSNR 197.76 dB
+  c8bee3f_zfp-abs1e-8_miranda_velocityx                ratio    2.46  comp   32.66 GB/s  decomp   81.32 GB/s  maxerr 1.1921e-07  PSNR 193.96 dB
+  c8bee3f_zfp-abs1e-8_nyx_baryon_density               ratio    1.27  comp   26.03 GB/s  decomp   50.12 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
+  c8bee3f_zfp-abs1e-8_tti_wavefield                    ratio    3.35  comp   41.06 GB/s  decomp  120.78 GB/s  maxerr 2.3283e-09  PSNR 155.30 dB
+  c8bee3f_zfp-abs1e-9_miranda_density                  ratio    5.08  comp   39.20 GB/s  decomp  123.66 GB/s  maxerr 1.1921e-07  PSNR 184.09 dB
+  c8bee3f_zfp-abs1e-9_miranda_pressure                 ratio    2.65  comp   35.17 GB/s  decomp   84.62 GB/s  maxerr 1.1921e-07  PSNR 198.54 dB
+  c8bee3f_zfp-abs1e-9_miranda_velocityx                ratio    2.18  comp   32.23 GB/s  decomp   74.43 GB/s  maxerr 1.1921e-07  PSNR 194.27 dB
+  c8bee3f_zfp-abs1e-9_nyx_baryon_density               ratio    1.27  comp   26.49 GB/s  decomp   46.70 GB/s  maxerr 2.3842e-07  PSNR 190.51 dB
+  c8bee3f_zfp-abs1e-9_tti_wavefield                    ratio    2.64  comp   38.28 GB/s  decomp   95.61 GB/s  maxerr 4.6566e-10  PSNR 173.23 dB
+  c8bee3f_zfp-rate16_miranda_density                   ratio    2.00  comp   64.40 GB/s  decomp   78.37 GB/s  maxerr 2.8610e-06  PSNR 157.65 dB
+  c8bee3f_zfp-rate16_miranda_pressure                  ratio    2.00  comp   60.47 GB/s  decomp   73.26 GB/s  maxerr 7.7486e-06  PSNR 160.06 dB
+  c8bee3f_zfp-rate16_miranda_velocityx                 ratio    2.00  comp   61.84 GB/s  decomp   74.89 GB/s  maxerr 1.9073e-06  PSNR 165.91 dB
+  c8bee3f_zfp-rate16_nyx_baryon_density                ratio    2.00  comp   63.94 GB/s  decomp   80.46 GB/s  maxerr 5.5254e-05  PSNR 136.19 dB
+  c8bee3f_zfp-rate16_tti_wavefield                     ratio    2.00  comp   63.72 GB/s  decomp   79.78 GB/s  maxerr 3.1432e-07  PSNR 134.14 dB
