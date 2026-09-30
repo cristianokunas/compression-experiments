@@ -1,11 +1,11 @@
 smt: on
 boost:  no_turbo: 0
-policy0: governor=powersave cur=800000 min=800000 max=3800000
-policy1: governor=powersave cur=800000 min=800000 max=3800000
-policy10: governor=powersave cur=800000 min=800000 max=3800000
-policy100: governor=powersave cur=800000 min=800000 max=3800000
-policy101: governor=powersave cur=800000 min=800000 max=3800000
-policy102: governor=powersave cur=800000 min=800000 max=3800000
-policy103: governor=powersave cur=800000 min=800000 max=3800000
-policy104: governor=powersave cur=800000 min=800000 max=3800000
+policy0: governor=performance cur=800000 min=800000 max=3800000
+policy1: governor=performance cur=800000 min=800000 max=3800000
+policy10: governor=performance cur=800000 min=800000 max=3800000
+policy100: governor=performance cur=800000 min=800000 max=3800000
+policy101: governor=performance cur=800000 min=800000 max=3800000
+policy102: governor=performance cur=3386185 min=800000 max=3800000
+policy103: governor=performance cur=800000 min=800000 max=3800000
+policy104: governor=performance cur=800000 min=800000 max=3800000
 (politicas: 208)
