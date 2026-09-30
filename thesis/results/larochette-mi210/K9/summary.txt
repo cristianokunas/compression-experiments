@@ -1,23 +1,23 @@
 == vazao de compressao (mediana [Q1-Q3]) ==
-  777135f                 33.65 GB/s  [33.64 - 33.68]  n=30
-  512834e                 34.42 GB/s  [34.40 - 34.43]  n=30  1.023x vs anterior
-  7ef2ea4                 52.41 GB/s  [52.39 - 52.44]  n=30  1.523x vs anterior
-  e48d24c                 79.65 GB/s  [79.61 - 79.71]  n=30  1.520x vs anterior
-  d7a572b                 91.41 GB/s  [91.36 - 91.44]  n=30  1.148x vs anterior
-  f05fa5f                 91.39 GB/s  [91.33 - 91.42]  n=30  1.000x vs anterior
-  8fa0cd5                 91.40 GB/s  [91.37 - 91.42]  n=30  1.000x vs anterior
-  de53021                 91.42 GB/s  [91.37 - 91.45]  n=30  1.000x vs anterior
-  bfbe09a                 92.12 GB/s  [92.07 - 92.15]  n=30  1.008x vs anterior
-  9dd9203                105.44 GB/s  [105.40 - 105.50]  n=30  1.145x vs anterior
-  c375cab                110.81 GB/s  [110.75 - 110.86]  n=30  1.051x vs anterior
-  725a536                120.30 GB/s  [120.22 - 120.34]  n=30  1.086x vs anterior
-  b489c28                117.93 GB/s  [117.88 - 117.97]  n=30  0.980x vs anterior
-  4e87813                116.67 GB/s  [116.61 - 116.71]  n=30  0.989x vs anterior
-  8f05c42                116.77 GB/s  [116.72 - 116.81]  n=30  1.001x vs anterior
-  4498adf                116.75 GB/s  [116.65 - 116.84]  n=30  1.000x vs anterior
-  9da953c                116.75 GB/s  [116.72 - 116.79]  n=30  1.000x vs anterior
-  ddf1fd0                117.93 GB/s  [117.88 - 117.97]  n=30  1.010x vs anterior
-  5c60be3                117.31 GB/s  [117.27 - 117.38]  n=30  0.995x vs anterior
+  777135f                 33.66 GB/s  [33.63 - 33.68]  n=30
+  512834e                 34.40 GB/s  [34.38 - 34.43]  n=30  1.022x vs anterior
+  7ef2ea4                 52.42 GB/s  [52.40 - 52.43]  n=30  1.524x vs anterior
+  e48d24c                 79.64 GB/s  [79.61 - 79.68]  n=30  1.519x vs anterior
+  d7a572b                 91.39 GB/s  [91.34 - 91.42]  n=30  1.148x vs anterior
+  f05fa5f                 91.38 GB/s  [91.32 - 91.42]  n=30  1.000x vs anterior
+  8fa0cd5                 91.37 GB/s  [91.34 - 91.40]  n=30  1.000x vs anterior
+  de53021                 91.36 GB/s  [91.31 - 91.38]  n=30  1.000x vs anterior
+  bfbe09a                 92.09 GB/s  [92.03 - 92.12]  n=30  1.008x vs anterior
+  9dd9203                105.43 GB/s  [105.37 - 105.49]  n=30  1.145x vs anterior
+  c375cab                110.81 GB/s  [110.73 - 110.86]  n=30  1.051x vs anterior
+  725a536                120.29 GB/s  [120.25 - 120.35]  n=30  1.086x vs anterior
+  b489c28                117.83 GB/s  [117.78 - 117.88]  n=30  0.980x vs anterior
+  4e87813                116.65 GB/s  [116.61 - 116.72]  n=30  0.990x vs anterior
+  8f05c42                116.80 GB/s  [116.73 - 116.84]  n=30  1.001x vs anterior
+  4498adf                116.72 GB/s  [116.67 - 116.79]  n=30  0.999x vs anterior
+  9da953c                116.73 GB/s  [116.65 - 116.79]  n=30  1.000x vs anterior
+  ddf1fd0                117.90 GB/s  [117.82 - 117.97]  n=30  1.010x vs anterior
+  5c60be3                117.34 GB/s  [117.27 - 117.39]  n=30  0.995x vs anterior
   ganho total 5c60be3 / 777135f: 3.49x
 
 == portao: bytes exatos por arquivo da escada ==
