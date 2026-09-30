@@ -1,12 +1,12 @@
 == vazao de compressao (mediana [Q1-Q3]) ==
-  8c9d684                  2.34 GB/s  [2.33 - 2.49]  n=30
-  61a3e6c                  5.66 GB/s  [5.66 - 5.66]  n=30  2.421x vs anterior
-  998ea9a                  8.96 GB/s  [8.96 - 8.96]  n=30  1.584x vs anterior
-  5658ba5                 58.98 GB/s  [58.78 - 59.12]  n=30  6.580x vs anterior
-  a1c1328                 80.54 GB/s  [80.27 - 80.58]  n=30  1.366x vs anterior
-  33b3909                 80.45 GB/s  [80.37 - 80.54]  n=30  0.999x vs anterior
-  5c60be3                 80.54 GB/s  [80.38 - 80.63]  n=30  1.001x vs anterior
-  ganho total 5c60be3 / 8c9d684: 34.45x
+  8c9d684                  2.34 GB/s  [2.33 - 2.34]  n=30
+  61a3e6c                  5.68 GB/s  [5.68 - 5.68]  n=30  2.432x vs anterior
+  998ea9a                  9.00 GB/s  [9.00 - 9.00]  n=30  1.583x vs anterior
+  5658ba5                 59.17 GB/s  [58.98 - 59.37]  n=30  6.576x vs anterior
+  a1c1328                 80.74 GB/s  [80.64 - 80.92]  n=30  1.364x vs anterior
+  33b3909                 80.80 GB/s  [80.60 - 80.87]  n=30  1.001x vs anterior
+  5c60be3                 80.79 GB/s  [80.69 - 80.94]  n=30  1.000x vs anterior
+  ganho total 5c60be3 / 8c9d684: 34.58x
 
 == portao: bytes exatos por arquivo da escada ==
   !! synth_binary_1mb             8c9d684=20921225 61a3e6c=20931365 998ea9a=20931365 5658ba5=20931365 a1c1328=20931365 33b3909=20931365 5c60be3=20931365
