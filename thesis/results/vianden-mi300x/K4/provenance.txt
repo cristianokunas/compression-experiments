@@ -1,4 +1,4 @@
-date=2026-09-29T23:42:31+02:00
+date=2026-09-30T02:31:26+02:00
 host=vianden-1
 node=vianden-mi300x gfx=gfx942
 sif=/home/ckunas/arcto_toolchain.sif
@@ -7,3 +7,4 @@ reps=30 warmup=3
 arcto_rc=bench/thesis-2026-10-rc1 mamute=bc4f6ec9 fletcher=b7d6e7a
 driver=unknown
 HIP_VISIBLE_DEVICES=0
+cpu_governor=performance(x208) 

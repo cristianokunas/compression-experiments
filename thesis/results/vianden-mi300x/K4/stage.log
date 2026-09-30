@@ -106,3 +106,85 @@ ERRO: nenhum resultado produzido (veja o log acima)
 [01:32:52 vianden-mi300x] K4 ht=256 chunk=8192: 30 runs
 [01:38:50 vianden-mi300x] K4 ht=128 chunk=8192: 30 runs
 [01:44:22 vianden-mi300x] K4 ht=64 chunk=8192: 30 runs
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+HIP OK 20
+[snapshot-node] escrito em /home/ckunas/thesis-2026-10/vianden-mi300x/K4/chunk65536/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[02:34:51 vianden-mi300x] K4 ht=16384 chunk=65536: 30 runs
+[02:36:23 vianden-mi300x] K4 ht=8192 chunk=65536: 30 runs
+[02:37:59 vianden-mi300x] K4 ht=4096 chunk=65536: 30 runs
+[02:39:35 vianden-mi300x] K4 ht=2048 chunk=65536: 30 runs
+[02:41:10 vianden-mi300x] K4 ht=1024 chunk=65536: 30 runs
+[02:42:41 vianden-mi300x] K4 ht=512 chunk=65536: 30 runs
+[02:44:15 vianden-mi300x] K4 ht=256 chunk=65536: 30 runs
+[02:45:48 vianden-mi300x] K4 ht=128 chunk=65536: 30 runs
+[02:47:20 vianden-mi300x] K4 ht=64 chunk=65536: 30 runs
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+HIP OK 20
+[snapshot-node] escrito em /home/ckunas/thesis-2026-10/vianden-mi300x/K4/chunk8192/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[02:54:30 vianden-mi300x] K4 ht=16384 chunk=8192: 30 runs
+[02:58:36 vianden-mi300x] K4 ht=8192 chunk=8192: 30 runs
+[03:02:41 vianden-mi300x] K4 ht=4096 chunk=8192: 30 runs
+[03:06:56 vianden-mi300x] K4 ht=2048 chunk=8192: 30 runs
+[03:11:23 vianden-mi300x] K4 ht=1024 chunk=8192: 30 runs
+[03:15:47 vianden-mi300x] K4 ht=512 chunk=8192: 30 runs
+[03:19:51 vianden-mi300x] K4 ht=256 chunk=8192: 30 runs
+[03:23:56 vianden-mi300x] K4 ht=128 chunk=8192: 30 runs
+[03:28:17 vianden-mi300x] K4 ht=64 chunk=8192: 30 runs

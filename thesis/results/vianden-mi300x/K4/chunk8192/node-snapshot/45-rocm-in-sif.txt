@@ -9,12 +9,12 @@ AMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project r
 Device  Node  IDs              Temp        Power     Partitions          SCLK    MCLK    Fan  Perf  PwrCap  VRAM%  GPU%  
 [3m              (DID,     GUID)  (Junction)  (Socket)  (Mem, Compute, ID)                                                  [0m
 ==========================================================================================================================
-0       2     0x74a1,   55354  53.0°C      164.0W    NPS1, SPX, 0        131Mhz  900Mhz  0%   auto  750.0W  0%     0%    
-1       3     0x74a1,   41632  44.0°C      155.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
-2       4     0x74a1,   47045  46.0°C      157.0W    NPS1, SPX, 0        131Mhz  900Mhz  0%   auto  750.0W  0%     0%    
-3       5     0x74a1,   60169  53.0°C      159.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
-4       6     0x74a1,   56024  52.0°C      165.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
-5       7     0x74a1,   705    44.0°C      150.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
+0       2     0x74a1,   55354  55.0°C      166.0W    NPS1, SPX, 0        131Mhz  900Mhz  0%   auto  750.0W  0%     0%    
+1       3     0x74a1,   41632  45.0°C      156.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
+2       4     0x74a1,   47045  46.0°C      158.0W    NPS1, SPX, 0        131Mhz  900Mhz  0%   auto  750.0W  0%     0%    
+3       5     0x74a1,   60169  54.0°C      160.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
+4       6     0x74a1,   56024  52.0°C      166.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
+5       7     0x74a1,   705    44.0°C      151.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
 6       8     0x74a1,   59108  53.0°C      159.0W    NPS1, SPX, 0        131Mhz  900Mhz  0%   auto  750.0W  0%     0%    
 7       9     0x74a1,   10985  46.0°C      152.0W    NPS1, SPX, 0        132Mhz  900Mhz  0%   auto  750.0W  0%     0%    
 ==========================================================================================================================
