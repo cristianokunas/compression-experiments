@@ -6,8 +6,8 @@ import csv, glob, os, sys, statistics as st, collections
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 def q(v, p):
     v = sorted(v); i = (len(v) - 1) * p; lo = int(i); hi = min(lo + 1, len(v) - 1); return v[lo] + (v[hi] - v[lo]) * (i - lo)
-for f in sorted(glob.glob(f"{ROOT}/*/D1-zfp-numa/perrep.csv")):
-    node = f.split("/")[-3]; d = collections.defaultdict(lambda: collections.defaultdict(list))
+for f in sorted(glob.glob(f"{ROOT}/*/D[0-9]*-*/perrep.csv")):
+    node = f.split("/")[-3] + " " + f.split("/")[-2]; d = collections.defaultdict(lambda: collections.defaultdict(list))
     for r in csv.DictReader(open(f)):
         if r["Tag"] == "Tag": continue
         mode, cond, proc, bench = r["Tag"].split("_")

@@ -46,6 +46,14 @@ rm -f "$OUT/perrep.csv"
 # teto da faixa valida de sclk do no (MI300X 2100 MHz, MI210 1700 MHz): fora da faixa o rocm-smi recusa
 SCLK=${SCLK:-$(rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showsclkrange 2>/dev/null | sed -n 's/.*Valid sclk range: *[0-9]*Mhz *- *\([0-9]*\)Mhz.*/\1/p' | head -1)}
 SCLK=${SCLK:-2100}; echo "sclk_det=$SCLK" >> "$OUT/provenance.txt"
+# GOVS (opcional): governador de CPU como fator externo (D4). vianden e larochette vem em powersave
+# (intel_pstate, nucleos ociosos a 800 MHz) e o tempo do zfp inclui copia feita pela CPU.
+GOV0=$(cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor 2>/dev/null)
+echo "cpu_governor_inicial=$GOV0" >> "$OUT/provenance.txt"
+setgov() { local f; for f in /sys/devices/system/cpu/cpufreq/policy*/scaling_governor; do echo "$1" | sudo -n tee "$f" >/dev/null; done
+  echo "cpu_governor=$(sort /sys/devices/system/cpu/cpufreq/policy*/scaling_governor | uniq -c | tr -s ' ' | tr '\n' ';')" >> "$OUT/provenance.txt"; }
+for GOV in ${GOVS:-asis}; do
+GT=""; [ "$GOV" != asis ] && { setgov "$GOV"; GT="+$GOV"; sleep 3; }
 for MODE in ${MODES:-auto det}; do
   if [ $MODE = det ]; then sudo -n rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --setperfdeterminism "$SCLK" 2>&1 | grep -iE "determinism|error|not supported" | head -2
   else sudo -n rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --resetperfdeterminism 2>&1 | grep -iE "determinism|error|not supported" | head -2; fi
@@ -60,7 +68,7 @@ for MODE in ${MODES:-auto det}; do
         c[0-9]) PIN="numactl --cpunodebind=${COND:1:1}" ;; m[0-9]) PIN="numactl --membind=${COND:1:1}" ;;
         *) echo "condicao desconhecida: $COND" >&2; continue ;; esac
       for BENCH in ${BENCHES:-zfp lz4 cascaded}; do
-        T="${MODE}_${COND}_p${P}_${BENCH}"
+        T="${MODE}${GT}_${COND}_p${P}_${BENCH}"
         # zfp: buffer de host paginavel (como o K2); zfppin: -D, buffer de host pinned (hipHostMalloc)
         case $BENCH in
           zfp)    CMD="$B/bin/benchmark_zfp_single -f '$TTI' -3 $DIMS -m fixed_accuracy -r 1e-6 -w 3 -i $REPS -c" ;;
@@ -79,5 +87,7 @@ for MODE in ${MODES:-auto det}; do
     done
   done
 done
+done
+[ -n "${GOVS:-}" ] && [ -n "$GOV0" ] && setgov "$GOV0"   # devolve o governador que o no tinha
 sudo -n rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --resetperfdeterminism >/dev/null 2>&1
 date -Is > "$OUT/.done"
