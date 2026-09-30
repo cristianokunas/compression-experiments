@@ -50,7 +50,8 @@ cd "$WORK/arcto"
 { echo "date=$(date -Is)"; echo "host=$(hostname)"; echo "gfx=$GFX_ARCH"; echo "sif=$SIF"
   echo "rocm=$(inSIF 'cat /opt/rocm/.info/version')"; echo "refs=$REFS"; echo "reps=$REPS"
   echo "manifest_sha=$(sha256sum "$MF" | cut -d' ' -f1)"
-  echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"; } > "$OUTDIR/provenance.txt"
+  echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"
+  echo "cpu_governor=$(sort /sys/devices/system/cpu/cpufreq/policy*/scaling_governor 2>/dev/null | uniq -c | awk '{printf "%s(x%s) ", $2, $1}')"; } > "$OUTDIR/provenance.txt"
 
 for REF in $REFS; do
   git checkout -q "$REF" || { echo "checkout falhou: $REF" >&2; exit 1; }

@@ -53,6 +53,16 @@ log() { echo "[$(date +%H:%M:%S) $NODE] $*"; }
 run() { if $DRY; then echo "  (dry) $*"; else "$@"; fi; }
 inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" "$SIF" bash -c "$1"; }
 todo() { log "TODO ($1): $2"; return 3; }
+# Governador de CPU (protocolo desde 30/09/2026, diagnostico D4 na MI300X): os nos do G5K vem em powersave
+# (intel_pstate, nucleos ociosos a 800 MHz) e o tempo do zfp inclui copia feita pela CPU, que cai em patamares
+# por processo (54, 33 e 29 GB/s). Com performance o zfp fica em 54.5 GB/s (IQR 0.8 %); LZ4 e Cascaded nao mudam.
+# CPU_GOVERNOR no perfil do no e aplicado com sudo antes dos estagios; sem a variavel, o no fica como esta.
+cpu_governor_now() { sort /sys/devices/system/cpu/cpufreq/policy*/scaling_governor 2>/dev/null | uniq -c | awk '{printf "%s(x%s) ", $2, $1}'; }
+if [ -n "${CPU_GOVERNOR:-}" ] && ! $DRY; then
+  for GF in /sys/devices/system/cpu/cpufreq/policy*/scaling_governor; do echo "$CPU_GOVERNOR" | sudo -n tee "$GF" >/dev/null 2>&1; done
+  case "$(cpu_governor_now)" in "$CPU_GOVERNOR(x"*") "|"$CPU_GOVERNOR(x"*) log "governador de CPU: $(cpu_governor_now)" ;;
+    *) echo "governador de CPU pedido ($CPU_GOVERNOR) nao aplicado: $(cpu_governor_now)" >&2; exit 1 ;; esac
+fi
 
 RUNTIME_BIN=$(command -v singularity || command -v apptainer || true)
 if ! $DRY; then
@@ -74,7 +84,7 @@ stage_begin() { # nome
   $DRY || { echo "date=$(date -Is)"; echo "host=$(hostname)"; echo "node=$NODE gfx=$GFX"; echo "sif=$SIF"
     echo "stage=$1"; echo "reps=$REPS warmup=$WARMUP"; echo "arcto_rc=$ARCTO_RC_TAG mamute=$MAMUTE_PIN fletcher=$FLETCHER_PIN"
     echo "driver=$(git -C "$CE" rev-parse --short HEAD 2>/dev/null || echo unknown)"
-    echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"; } > "$STAGE_DIR/provenance.txt"
+    echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"; echo "cpu_governor=$(cpu_governor_now)"; } > "$STAGE_DIR/provenance.txt"
   return 0
 }
 stage_end() { # nome rc
