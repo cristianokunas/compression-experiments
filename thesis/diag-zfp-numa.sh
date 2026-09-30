@@ -46,23 +46,35 @@ rm -f "$OUT/perrep.csv"
 # teto da faixa valida de sclk do no (MI300X 2100 MHz, MI210 1700 MHz): fora da faixa o rocm-smi recusa
 SCLK=${SCLK:-$(rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showsclkrange 2>/dev/null | sed -n 's/.*Valid sclk range: *[0-9]*Mhz *- *\([0-9]*\)Mhz.*/\1/p' | head -1)}
 SCLK=${SCLK:-2100}; echo "sclk_det=$SCLK" >> "$OUT/provenance.txt"
-for MODE in auto det; do
+for MODE in ${MODES:-auto det}; do
   if [ $MODE = det ]; then sudo -n rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --setperfdeterminism "$SCLK" 2>&1 | grep -iE "determinism|error|not supported" | head -2
   else sudo -n rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --resetperfdeterminism 2>&1 | grep -iE "determinism|error|not supported" | head -2; fi
   sleep 5
   { echo "== modo $MODE"; rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showperflevel 2>&1 | grep "GPU\["; rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showclocks 2>&1 | grep -i "sclk"; } >> "$OUT/provenance.txt"
   for P in $(seq 1 "$PROCS"); do
     for COND in ${CONDS:-free near far}; do
+      # cNmM separa os dois lados da afinidade: CPU no no N, memoria no no M (D3)
       case $COND in free) PIN="" ;; near) PIN="numactl --cpunodebind=$NEAR --membind=$NEAR" ;;
-        far) PIN="numactl --cpunodebind=$FAR --membind=$FAR" ;; esac
-      for BENCH in zfp lz4 cascaded; do
+        far) PIN="numactl --cpunodebind=$FAR --membind=$FAR" ;;
+        c[0-9]m[0-9]) PIN="numactl --cpunodebind=${COND:1:1} --membind=${COND:3:1}" ;;
+        c[0-9]) PIN="numactl --cpunodebind=${COND:1:1}" ;; m[0-9]) PIN="numactl --membind=${COND:1:1}" ;;
+        *) echo "condicao desconhecida: $COND" >&2; continue ;; esac
+      for BENCH in ${BENCHES:-zfp lz4 cascaded}; do
         T="${MODE}_${COND}_p${P}_${BENCH}"
-        if [ $BENCH = zfp ]; then CMD="$B/bin/benchmark_zfp_single -f '$TTI' -3 $DIMS -m fixed_accuracy -r 1e-6 -w 3 -i $REPS -c"
-        else CMD="$B/bin/benchmark_${BENCH}_chunked -f '$TTI' -p 65536 -w 3 -i $REPS -c true -g 0"; fi
+        # zfp: buffer de host paginavel (como o K2); zfppin: -D, buffer de host pinned (hipHostMalloc)
+        case $BENCH in
+          zfp)    CMD="$B/bin/benchmark_zfp_single -f '$TTI' -3 $DIMS -m fixed_accuracy -r 1e-6 -w 3 -i $REPS -c" ;;
+          zfppin) CMD="$B/bin/benchmark_zfp_single -f '$TTI' -3 $DIMS -m fixed_accuracy -r 1e-6 -w 3 -i $REPS -c -D" ;;
+          *)      CMD="$B/bin/benchmark_${BENCH}_chunked -f '$TTI' -p 65536 -w 3 -i $REPS -c true -g 0" ;;
+        esac
+        # amostra em que CPU (psr) o benchmark esta rodando: diz em que no NUMA o processo "free" caiu
+        case $BENCH in zfp*) EXE=benchmark_zfp_single ;; *) EXE="benchmark_${BENCH}_chunked" ;; esac   # o comm do kernel trunca em 15 caracteres
+        ( while sleep 0.5; do ps -o psr= -C "${EXE:0:15}" 2>/dev/null | head -1; done > "$OUT/$T.psr" ) & SAMPLER=$!
         $PIN "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" -B "$SDRBENCH_DATA" "$SIF" bash -c \
           "cd $W && LD_LIBRARY_PATH=$B/lib:/opt/rocm/lib ARCTO_PER_REP_CSV=$OUT/perrep.csv ARCTO_PER_REP_TAG=$T $CMD" \
           > "$OUT/$T.csv" 2> "$OUT/$T.err"
-        echo "[$(date +%H:%M:%S)] $T rc=$? sclk=$(rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showclocks 2>/dev/null | awk '/sclk/ {print $NF; exit}')"
+        RC=$?; kill $SAMPLER 2>/dev/null; wait $SAMPLER 2>/dev/null
+        echo "[$(date +%H:%M:%S)] $T rc=$RC psr=$(sort -n "$OUT/$T.psr" | uniq -c | sort -rn | awk 'NR<=3 {printf "%s(x%s) ", $2, $1}') sclk=$(rocm-smi -d "${HIP_VISIBLE_DEVICES:-0}" --showclocks 2>/dev/null | awk '/sclk/ {print $NF; exit}')"
       done
     done
   done
