@@ -1,0 +1,7 @@
+node,bench,clock,numa,n,comp_med,comp_q1,comp_q3,dec_med,dec_q1,dec_q3,comp_med_per_process
+neowise-mi50 D4-zfp-governor,cascaded,auto+performance,free,150,45.6080,45.5001,45.6409,126.7982,123.5441,130.4579,45.6113 45.6102 45.6021 45.4480 45.6209
+neowise-mi50 D4-zfp-governor,cascaded,auto+schedutil,free,150,45.5681,45.4059,45.6530,128.6927,124.6910,131.8320,45.6022 45.4501 45.6285 45.5724 45.4157
+neowise-mi50 D4-zfp-governor,lz4,auto+performance,free,150,26.1048,25.9952,26.1996,96.4126,94.3122,98.5271,26.2697 26.1568 26.0159 26.0022 26.0757
+neowise-mi50 D4-zfp-governor,lz4,auto+schedutil,free,150,26.3119,26.2030,26.4814,94.4367,93.5594,96.5978,26.9879 26.0985 26.3067 26.2634 26.3953
+neowise-mi50 D4-zfp-governor,zfp,auto+performance,free,150,13.1377,13.1209,13.1491,38.3017,38.2114,38.3848,13.1424 13.1325 13.1360 13.1320 13.1400
+neowise-mi50 D4-zfp-governor,zfp,auto+schedutil,free,150,13.1362,13.1140,13.1461,38.2960,38.2083,38.3971,13.1232 13.1478 13.1415 13.1057 13.1315
