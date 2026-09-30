@@ -1,0 +1,10 @@
+date=2026-09-30T02:34:27-03:00
+host=sdumont2nd4010
+node=mi300a gfx=gfx942
+sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif
+stage=K4
+reps=30 warmup=3
+arcto_rc=bench/thesis-2026-10-rc1 mamute=bc4f6ec9 fletcher=b7d6e7a
+driver=unknown
+HIP_VISIBLE_DEVICES=0
+cpu_governor=performance(x48) 

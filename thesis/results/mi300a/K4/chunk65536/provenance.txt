@@ -1,0 +1,10 @@
+date=2026-09-30T02:34:33-03:00
+host=sdumont2nd4010
+gfx=gfx942
+sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif
+rocm=HIP version: 7.0.51831-a3e329ad8
+source=/petrobr/parceirosbr/home/cristiano.kunas/thesis-2026-10/bundles/arcto-thesis.bundle
+commits_file=/petrobr/parceirosbr/home/cristiano.kunas/ce/thesis/commits-hashtable.txt
+reps=1 chunk=65536 input=tests/data/tti_rsf_64x64x64_t050.bin dup=512
+HIP_VISIBLE_DEVICES=0
+cpu_governor=performance(x48) 
