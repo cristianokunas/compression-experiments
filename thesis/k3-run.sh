@@ -21,7 +21,7 @@ W="$SCRATCH/k3-work"; DATA="$SCRATCH/k3-data"; mkdir -p "$OUT" "$W" "$DATA"
 inSIF() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" ${SDRBENCH_DATA:+-B "$SDRBENCH_DATA"} "$SIF" bash -c "$1"; }
 python3 "$HERE/k3-gen.py" "$DATA" --sizes-mb $SIZES > "$OUT/gen.log" 2>&1 || { tail -3 "$OUT/gen.log"; exit 1; }
 [ -d "$W/arcto/.git" ] || git clone -q "$BUNDLE" "$W/arcto"
-{ echo "date=$(date -Is)"; echo "host=$(hostname) node=$NODE gfx=$GFX"; echo "refs=$REFS reps=$REPS sizes_mb=$SIZES"; echo "sif=$SIF"; } > "$OUT/provenance.txt"
+{ echo "date=$(date -Is)"; echo "host=$(hostname) node=$NODE gfx=$GFX"; echo "refs=$REFS reps=$REPS sizes_mb=$SIZES"; echo "sif=$SIF"; echo "cpu_governor=$(sort /sys/devices/system/cpu/cpufreq/policy*/scaling_governor 2>/dev/null | uniq -c | awk '{printf "%s(x%s) ", $2, $1}')"; } > "$OUT/provenance.txt"
 for REF in $REFS; do
   git -C "$W/arcto" checkout -q "$REF" || { echo "checkout falhou: $REF"; exit 1; }
   [ -e "$W/arcto/third_party/zfp/CMakeLists.txt" ] || git -C "$W/arcto" submodule update --init third_party/zfp

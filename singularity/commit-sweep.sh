@@ -129,7 +129,8 @@ hipcc --offload-arch='"$GFX_ARCH"' /tmp/hipmin.hip -o /tmp/hipmin 2>/dev/null &&
   echo "sif=$SIF"; echo "rocm=$(inSIF "cat $ROCMP/.info/version 2>/dev/null || hipcc --version | head -1")"
   echo "source=$SRC"; echo "commits_file=$COMMITS"
   echo "reps=$REPS chunk=$CHUNK input=$INPUT_REL dup=$DUP"
-  echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"; } > "$OUTDIR/provenance.txt"
+  echo "HIP_VISIBLE_DEVICES=$HIP_VISIBLE_DEVICES"
+  echo "cpu_governor=$(sort /sys/devices/system/cpu/cpufreq/policy*/scaling_governor 2>/dev/null | uniq -c | awk '{printf "%s(x%s) ", $2, $1}')"; } > "$OUTDIR/provenance.txt"
 
 # --- the sweep ---------------------------------------------------------------
 IDX=0
