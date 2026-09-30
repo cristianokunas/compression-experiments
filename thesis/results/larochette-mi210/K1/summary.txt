@@ -1,0 +1,33 @@
+campo                      codec     ref         ratio  comp GB/s  decomp GB/s
+miranda_density            cascaded  39a5ee4      1.00     115.78       260.40
+miranda_density            cascaded  c8bee3f      1.00      33.15       169.06
+miranda_density            lz4       39a5ee4      1.36       4.58        10.10
+miranda_density            lz4       c8bee3f      1.61       1.18        12.38
+miranda_density            snappy    39a5ee4      1.62       2.78        18.19
+miranda_density            snappy    c8bee3f      1.62       2.77        16.67
+miranda_pressure           cascaded  39a5ee4      1.00     113.60       263.38
+miranda_pressure           cascaded  c8bee3f      1.00      32.65       200.15
+miranda_pressure           lz4       39a5ee4      1.00      67.88       179.57
+miranda_pressure           lz4       c8bee3f      1.00       2.23       111.41
+miranda_pressure           snappy    39a5ee4      0.99      25.47       129.48
+miranda_pressure           snappy    c8bee3f      0.99      25.52       112.64
+miranda_velocityx          cascaded  39a5ee4      1.00     113.58       265.83
+miranda_velocityx          cascaded  c8bee3f      1.00      32.65       199.00
+miranda_velocityx          lz4       39a5ee4      1.00      71.31       190.58
+miranda_velocityx          lz4       c8bee3f      1.00       2.27       106.46
+miranda_velocityx          snappy    39a5ee4      0.99      25.53       132.56
+miranda_velocityx          snappy    c8bee3f      0.99      25.60       114.09
+nyx_baryon_density         cascaded  39a5ee4      1.00     117.12       325.37
+nyx_baryon_density         cascaded  c8bee3f      1.00      33.66       237.66
+nyx_baryon_density         lz4       39a5ee4      1.00      80.51       217.85
+nyx_baryon_density         lz4       c8bee3f      1.00       2.32       123.87
+nyx_baryon_density         snappy    39a5ee4      0.99      26.51       139.45
+nyx_baryon_density         snappy    c8bee3f      0.99      26.61       119.98
+tti_wavefield              cascaded  39a5ee4      1.03     111.22       336.00
+tti_wavefield              cascaded  c8bee3f      1.03      35.44       225.16
+tti_wavefield              lz4       39a5ee4      1.04      65.72       167.44
+tti_wavefield              lz4       c8bee3f      1.04       2.37       101.68
+tti_wavefield              snappy    39a5ee4      1.03      25.47       114.86
+tti_wavefield              snappy    c8bee3f      1.03      25.50       100.28
+
+== zfp (linha unica por config) ==
