@@ -1,0 +1,10 @@
+date=2026-09-30T03:27:20+02:00
+host=neowise-3
+gfx=gfx906
+sif=/home/ckunas/arcto_toolchain.sif
+rocm=7.0.1
+source=/home/ckunas/thesis-2026-10/bundles/arcto-thesis.bundle
+commits_file=/home/ckunas/ce/thesis/commits-cascaded.txt
+reps=30 chunk=65536 input=tests/data/tti_rsf_64x64x64_t050.bin dup=512
+HIP_VISIBLE_DEVICES=0
+cpu_governor=performance(x96) 
