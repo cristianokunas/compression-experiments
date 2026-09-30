@@ -22,9 +22,18 @@ def load(files, pat, gpu, source):
 ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args()
 rows = []; have = set()
 P = r"ht(?P<ht>\d+)_c(?P<chunk>\d+)_r(?P<rep>\d+)\.csv"
+# Todas as corridas do K4 de um no entram (K4/, K4-run1/, ...) e tambem os processos do D5 (mesmos binarios e
+# mesma linha de comando): a mediana e do conjunto de processos, sem escolher corrida. O ponto de 16384 entradas
+# tem niveis por processo (D5 na MI300X: 13.3, 12.3 e 11.5 GB/s, em fracao que muda com o tempo).
+PD5 = r"ht(?P<ht>\d+)_rd(?P<rd>\d+)_r(?P<rep>\d+)\.csv"
 for node, gpu in GPU.items():
-    fs = glob.glob(f"{HERE}/results/{node}/K4/runs/ht*_c*_r*.csv")
-    if fs: rows += load(fs, P, gpu, "K4"); have.add(gpu)
+    for i, rd in enumerate(sorted(glob.glob(f"{HERE}/results/{node}/K4*/runs"))):
+        r = load(glob.glob(f"{rd}/ht*_c*_r*.csv"), P, gpu, "K4")
+        for x in r: x["rep"] += 1000 * i
+        if r: rows += r; have.add(gpu)
+    r = load(glob.glob(f"{HERE}/results/{node}/D5-process-modes/runs/ht*_rd*_r*.csv"), PD5, gpu, "K4")
+    for x in r: x["rep"] += 100000
+    rows += r
 C = f"{CE}/experiments/ht-occupancy"
 for gpu, d in [("MI300A", "campaign-mi300a-2026-09-14-htsweep/runs"), ("MI300X", "campaign-mi300x-2026-09-14-htsweep/runs")]:
     if gpu not in have: rows += load(glob.glob(f"{C}/{d}/ht*_c*_r*.csv"), P, gpu, "2026-09-14"); have.add(gpu)

@@ -1,0 +1,6 @@
+date=2026-09-30T03:30:41+02:00
+host=vianden-1
+node=vianden-mi300x
+procs=30 rounds=2 warmup=3
+cpu_governor=performance(x208) 
+HIP_VISIBLE_DEVICES=0
