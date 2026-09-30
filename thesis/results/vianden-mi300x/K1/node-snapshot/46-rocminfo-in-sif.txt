@@ -1,3 +1,4 @@
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
   Name:                    Intel(R) Xeon(R) Platinum 8470     
   Marketing Name:          Intel(R) Xeon(R) Platinum 8470     
   Vendor Name:             CPU                                

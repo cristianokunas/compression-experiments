@@ -14,6 +14,6 @@ PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-poli
 UBUNTU_CODENAME=noble
 LOGO=ubuntu-logo
 
-BOOT_IMAGE=/boot/vmlinuz-6.8.0-83-generic root=UUID=f4a84959-3f11-4e03-8797-fcbfaa80a00d ro console=tty0 console=ttyS0,115200 nvme_core.multipath=off nvme_core.multipath=off intel_iommu=on iommu=pt pci=realloc=off modprobe.blacklist=nouveau
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-83-generic root=UUID=f4ef27f2-7300-460e-8ca2-ba39276a9292 ro console=tty0 console=ttyS0,115200 nvme_core.multipath=off nvme_core.multipath=off intel_iommu=on iommu=pt pci=realloc=off modprobe.blacklist=nouveau
 
 ldd (Ubuntu GLIBC 2.39-0ubuntu8.5) 2.39
