@@ -67,3 +67,12 @@ they are recorded in the annotations of the `arcto` tags
 | ICCSA 2026 artifact | `github.com/cristianokunas/iccsa-2026` — paper at [10.1007/978-3-032-30491-9_23](https://doi.org/10.1007/978-3-032-30491-9_23) |
 | Optimization paper artifact | `github.com/cristianokunas/arcto-optim` — four campaigns: three profiling, one ZFP fidelity |
 | Abandoned but *valid* results | `negative-results/` in this repository |
+
+## 2026-12-22: notes and scripts moved out of `arcto`
+
+`arcto` keeps only code and how to run it. Its `docs/` (campaign notes, experiment logs, static
+reviews, the optimization map and its renderer) and `tools/snappy/` (derivation of the Snappy
+`len3` mask table) were copied here from the tree of `arcto@70ff600` into
+`experiments/arcto-docs/`, then removed from the `arcto` main together with its `CLAUDE.md`.
+The git history of those files remains in `arcto` (reachable from the tags of August to
+October 2026) and in the local mirror backup `arcto-mirror-2026-12-22.zip`.
